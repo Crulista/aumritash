@@ -179,6 +179,30 @@
 
         .brand { display: none; }
 
+        /* ── After "Know more": play it, or read it ── */
+        .way { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.88); font-family: 'VT323', monospace; text-transform: uppercase; opacity: 0; transition: opacity 0.35s steps(4); }
+        .way[hidden] { display: none; }
+        .way.on { opacity: 1; }
+        .way-q { font-size: clamp(1.7rem, 5.5vw, 3rem); letter-spacing: 0.2em; color: var(--red); text-align: center; text-shadow: 0 0 18px rgba(255, 26, 26, 0.45); }
+        .way-opts { display: flex; gap: 1.4rem; width: min(860px, 100%); }
+        .way-opt { position: relative; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.6rem 1.5rem 1.3rem; color: var(--white); text-decoration: none; border: 2px solid var(--white); background: rgba(0, 0, 0, 0.6);
+            transform: translateY(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s; }
+        .way.on .way-opt { transform: none; opacity: 1; }
+        .way.on .way-opt:nth-child(2) { transition-delay: 0.08s; }
+        .way-k { font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1; letter-spacing: 0.18em; }
+        .way-d { font-size: 1.2rem; letter-spacing: 0.08em; line-height: 1.3; color: rgba(242, 242, 242, 0.6); text-transform: none; font-family: 'VT323', monospace; }
+        .way-go { margin-top: auto; padding-top: 0.6rem; font-size: 1.2rem; letter-spacing: 0.2em; color: rgba(242, 242, 242, 0.45); }
+        .way-last { position: absolute; top: -0.75rem; right: 1rem; padding: 0 0.5rem; background: #000; font-size: 1rem; letter-spacing: 0.18em; color: var(--red); }
+        .way-opt:hover, .way-opt:focus-visible, .way-opt.armed { background: var(--white); color: #000; outline: none; }
+        .way-opt:hover .way-d, .way-opt:focus-visible .way-d, .way-opt.armed .way-d { color: rgba(0, 0, 0, 0.7); }
+        .way-opt:hover .way-go, .way-opt:focus-visible .way-go, .way-opt.armed .way-go { color: var(--red); }
+        .way-opt:active { background: var(--red); border-color: var(--red); }
+        .way-back { font-family: 'VT323', monospace; font-size: 1.25rem; letter-spacing: 0.2em; color: rgba(242, 242, 242, 0.5); background: none; border: 0; cursor: pointer; text-transform: uppercase; }
+        .way-back:hover, .way-back:focus-visible { color: var(--white); outline: none; }
+        @media (max-width: 640px) { .way-opts { flex-direction: column; gap: 1rem; } .way-opt { padding: 1.2rem 1.2rem 1rem; } .way { gap: 1.4rem; } }
+        @media (prefers-reduced-motion: reduce) { .way, .way-opt { transition: none; } }
+
         body.flooded .corner:not(.active) { opacity: 0.4; }
 
         /* LinkedIn: the button turns into LinkedIn */
@@ -356,6 +380,24 @@
         <span class="sub">// VISIT</span>
     </a>
 
+    <!-- After "Know more": how they want to see it -->
+    <section class="way" id="way" hidden role="dialog" aria-modal="true" aria-labelledby="wayQ">
+        <p class="way-q" id="wayQ">How do you want to know me?</p>
+        <div class="way-opts">
+            <a class="way-opt" href="more/" data-way="play">
+                <span class="way-k">Play</span>
+                <span class="way-d">A short dark-fantasy game. Pick a character, light the flame, choose a path.</span>
+                <span class="way-go">&gt; Enter</span>
+            </a>
+            <a class="way-opt" href="read/" data-way="read">
+                <span class="way-k">Read</span>
+                <span class="way-d">The work, the games and the stories. No game.</span>
+                <span class="way-go">&gt; Enter</span>
+            </a>
+        </div>
+        <button class="way-back" id="wayBack" type="button">&lt; Back</button>
+    </section>
+
     <!-- Bottom right: Know more -->
     <a class="corner br" data-state="more" href="more/" aria-label="Know more about Aumritash">
         <span class="btn">Know more...</span>
@@ -489,13 +531,10 @@
                     return;
                 }
                 if (corner.getAttribute('href') === '#') { e.preventDefault(); glitch(300); hit(); return; }
-                // Know more: glitch, cut to black, then go to the chapter select
-                if (corner.dataset.state === 'more' && !e.defaultPrevented && !reduce) {
+                // Know more: a glitch, then the question of how they want to see it
+                if (corner.dataset.state === 'more' && !e.defaultPrevented) {
                     e.preventDefault();
-                    glitch(700);
-                    hit();
-                    body.classList.add('leaving');
-                    setTimeout(() => { location.href = corner.href; }, 650);
+                    openWay();
                 }
             });
         });
@@ -503,6 +542,60 @@
         // Coming back to this page (from the other tab, or with Back): nothing is left half-pressed
         addEventListener('pageshow', () => { if (armed) { arm(null); setState('idle', null); } });
         document.addEventListener('visibilitychange', () => { if (!document.hidden && armed) { arm(null); setState('idle', null); } });
+
+        // ── Play or read: asked every time "Know more" is chosen; the last answer is marked ──
+        const wayEl = document.getElementById('way');
+        const opts = [...wayEl.querySelectorAll('.way-opt')];
+        let wayArmed = null;
+        function openWay() {
+            if (!wayEl.hidden) return;
+            glitch(500);
+            hit();
+            let last = null;
+            try { last = localStorage.getItem('aumritash-way'); } catch (e) {}
+            const net = navigator.connection;
+            const lean = net && (net.saveData || /(^|-)2g$|3g/.test(net.effectiveType || ''));
+            opts.forEach(o => {
+                o.querySelectorAll('.way-last').forEach(x => x.remove());
+                o.classList.remove('armed');
+                if (last === o.dataset.way) { const t = document.createElement('span'); t.className = 'way-last'; t.textContent = 'Last time'; o.appendChild(t); }
+                o.style.order = lean && o.dataset.way === 'read' ? -1 : '';
+            });
+            wayArmed = null;
+            wayEl.hidden = false;
+            requestAnimationFrame(() => requestAnimationFrame(() => wayEl.classList.add('on')));
+            if (!touch) (opts.find(o => o.dataset.way === last) || opts[0]).focus({ preventScroll: true });
+        }
+        function closeWay() {
+            wayEl.classList.remove('on');
+            setTimeout(() => { wayEl.hidden = true; }, reduce ? 0 : 300);
+            setState('idle', null);
+        }
+        opts.forEach(o => o.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const way = o.dataset.way;
+            try { localStorage.setItem('aumritash-way', way); } catch (er) {}
+            try { window.track && window.track('way', way); } catch (er) {}
+            if (reduce) { location.href = o.href; return; }
+            o.classList.add('armed');
+            glitch(700);
+            hit();
+            body.classList.add('leaving');
+            setTimeout(() => { location.href = o.href; }, 650);
+        }));
+        document.getElementById('wayBack').addEventListener('click', e => { e.stopPropagation(); closeWay(); });
+        wayEl.addEventListener('click', e => { if (e.target === wayEl) closeWay(); });
+        addEventListener('keydown', e => {
+            if (wayEl.hidden) return;
+            if (e.key === 'Escape') closeWay();
+            else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+                const i = opts.indexOf(document.activeElement);
+                opts[(i + 1) % opts.length].focus();
+                e.preventDefault();
+            }
+        });
+        addEventListener('pageshow', e => { if (e.persisted && !wayEl.hidden) { wayEl.hidden = true; wayEl.classList.remove('on'); body.classList.remove('leaving'); } });
 
         // ── Glitch + flicker timers ──
         let glitchUntil = 0, flickerUntil = 0;

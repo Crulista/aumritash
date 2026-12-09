@@ -9,7 +9,7 @@
     const A = new URL('.', me.src).href;                                                        // the assets folder
     const SETS = {
         flame: [
-            A + '../more/', A + 'chapter.css',
+            A + '../more/', A + 'chapter.css', A + '../read/', A + 'bg/work.webp', A + 'bg/games.webp', A + 'bg/stories.webp',
             THREE + 'build/three.module.js',
             A + 'characters.js', A + 'sfx.js',
             THREE + 'examples/jsm/loaders/GLTFLoader.js', THREE + 'examples/jsm/utils/BufferGeometryUtils.js',

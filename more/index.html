@@ -188,6 +188,10 @@
         .begin:hover, .begin:focus-visible { background: #ffcf8a; color: #1a0a00; }
 
         /* "What are you called?": asked once, after the origin is chosen */
+        .just-read { display: block; margin-top: 0.9rem; font-family: var(--pixel); font-size: 1.15rem; letter-spacing: 0.16em; color: var(--dim); text-decoration: none; text-transform: uppercase; }
+        .just-read:hover, .just-read:focus-visible { color: var(--text); outline: none; }
+        .read-instead { position: fixed; right: 1.5rem; bottom: 4rem; z-index: 10; }
+        @media (max-width: 700px) { .read-instead { right: 1rem; bottom: 3.6rem; } }
         .naming { position: fixed; inset: 0; z-index: 22; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #000; }
         .naming[hidden] { display: none; }
         .naming form { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; width: min(420px, 100%); text-align: center; }
@@ -403,6 +407,7 @@
             </div>
             <p class="lore" id="lore"></p>
             <button class="btn begin" id="begin">Begin</button>
+            <a class="just-read" href="../read/" data-read>Rather just read? &gt;</a>
         </div>
     </section>
 
@@ -429,6 +434,7 @@
     <a class="path sealed" id="pathTower" href="#" hidden><span class="t">???</span><span class="d">Sealed</span></a>
 
     <button class="btn small change" id="change" hidden>Change origin</button>
+    <a class="btn small read-instead" id="readInstead" href="../read/" data-read hidden>Just read</a>
     <button class="btn small sound" id="sound" hidden aria-pressed="true">♪ Sound on</button>
     <p class="credit">Characters &amp; animations: Quaternius (CC0)</p>
 
@@ -1165,6 +1171,7 @@
         $('pathsTitle').textContent = who ? `CHOOSE A PATH, ${who.toUpperCase()}` : 'CHOOSE A PATH';
         $('pathsTitle').hidden = false;
         $('change').hidden = false;
+        $('readInstead').hidden = false;
         PATHS.forEach((p, n) => { p.el.style.animationDelay = (quick ? n * 0.08 : 0.7 + n * 0.45) + 's'; p.el.hidden = false; });
         selectPath(0);
     }
@@ -1207,7 +1214,7 @@
             mode = 'leaving';
             PATHS.forEach(q => q.el.classList.add(q === PATHS[i] ? 'going' : 'gone'));
             $('pathsTitle').hidden = true;
-            $('change').hidden = true;
+            $('change').hidden = true; $('readInstead').hidden = true;
             $('notice').textContent = 'Something at the top has been waiting for you.';
             $('notice').classList.add('red');
             $('notice').hidden = false;
@@ -1229,7 +1236,7 @@
         leaveTo = route.shift();
         PATHS.forEach(q => q.el.classList.add(q === p ? 'going' : 'gone'));
         $('pathsTitle').hidden = true;
-        $('change').hidden = true;
+        $('change').hidden = true; $('readInstead').hidden = true;
         $('caption').textContent = line;
         $('caption').hidden = false;
         $('caption').style.opacity = 1;
@@ -1241,6 +1248,8 @@
         setTimeout(() => { location.href = p.el.href; }, (again ? 1150 : 2200) * wait + 50);
     }
 
+    // Rather just read: remember it, so the chapters point back at the hub
+    document.querySelectorAll('[data-read]').forEach(a => a.addEventListener('click', () => { store.set('aumritash-way', 'read'); track('way', 'read (from flame)'); }));
     $('change').onclick = () => {
         store.del(STORE_KINDLED);
         store.del(STORE_ORIGIN);
