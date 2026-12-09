@@ -913,6 +913,9 @@ export function create(ctx) {
         async intro(shot) {
             const P = ctx.P;
             shot.each(dt => update(dt));
+            // The music follows the picture: each of these is called as the thing itself happens
+            const cue = (name, ...a) => { if (!shot.skipped) sx(name, ...a); };
+            cue('prelude', 'watcher');
             DK.open = 0; DK.turn = 0; DK.bright = 0.35;
             readPose(POSE.rest, poseTo); poseRate = 6;
             // 1. Its feet, the heel of the scythe
@@ -923,7 +926,7 @@ export function create(ctx) {
             readPose(POSE.plant, poseTo); poseRate = 34;
             await shot.wait(0.12);
             if (!shot.skipped) {
-                sfx.thud(); sfx.rumble(1.6); sx('cineHit'); ctx.shake(0.9);
+                sfx.thud(); sfx.rumble(1.6); sx('cineHit'); sx('accent', 1.3); ctx.shake(0.9);
                 shot.slow(0.4);
                 ctx.dust(W.scythe.position.x, W.scythe.position.z, 14, '#7a6a60');
                 ctx.spark(W.scythe.position.x, 0.3, W.scythe.position.z, 2.4, '#ff8a5a');
@@ -936,6 +939,7 @@ export function create(ctx) {
             await shot.move(rel(3.1, -1.9, 2.6), rel(0, 0, 5.6), 1.7, { fov: 64 });
             // 2. The visitor, small, far below
             shot.cam(rel(-2.4, -2.9, 10.2), [P.x, 0.5, P.z], { fov: 50 });
+            cue('accent', 0.7);
             shot.say(LINES.intro[1], 1.5);
             shot.move(rel(-2.1, -2.6, 9.6), [P.x, 0.6, P.z], 1.4, { fov: 46 });
             await shot.wait(1.4);
@@ -943,12 +947,15 @@ export function create(ctx) {
             const cx = (B.x + P.x) / 2, cz = (B.z + P.z) / 2;
             shot.cam([cx + 7, 30, cz + 15], [cx, 0, cz - 1], { fov: 58 });
             DK.open = 1; DK.turn = 0; DK.bright = 0.5;
+            cue('accent', 0.6);
             if (!shot.skipped) sfx.eye(0.5, -0.6);
             shot.move([cx + 5, 27, cz + 13], [cx, 0, cz - 1], 2.6, { fov: 54 });
             await shot.wait(0.9);
             // ...and all at once, every one of them turns to the roof
             DK.turn = 1; DK.bright = 1; DK.flare = 0.8;
             if (!shot.skipped) { sfx.eye(1.6, -0.7); sfx.eye(1.6, 0.7); sfx.eye(1.2, 0); sfx.rumble(1.2); ctx.shake(0.3); }
+            // Every eye on the roof: from here it climbs (1.5 s, the whip to its face, 1.25 s) to the name
+            cue('accent', 1); cue('build', 3.0);
             shot.say(LINES.intro[2], 1.6);
             await shot.wait(1.5);
             // 4. Whip back to its face
@@ -960,10 +967,12 @@ export function create(ctx) {
             // Its own two eyes flare, and the name lands like a blow
             gazeFlare = 1; flare = 1;
             if (!shot.skipped) { sfx.roar(1.6); sfx.thud(); ctx.flash('#ff2a1a', 0.25); ctx.shake(0.7); }
+            cue('accent', 1.4); cue('fill', 1.2);
             shot.say(LINES.intro[3], 1.3);
             shot.move([head.x + fs * 4.8 + fc * 0.45, head.y - 0.3, head.z + fc * 4.8 - fs * 0.45], [head.x, head.y - 0.1, head.z], 2.8, { fov: 26 });
             await shot.wait(1.25);
             if (!shot.skipped) { sfx.thud(); sx('cineHit'); ctx.shake(0.6); }
+            cue('drop', 'watcher');
             await shot.card('THE WATCHER', 'what was built, and what collapsed', 1.9);
             // However it ended (skipped or not), it stands ready and the dark is watching
             readPose(POSE.rest, poseTo); readPose(POSE.rest, pose);
@@ -991,8 +1000,8 @@ export function create(ctx) {
                 posture += kind === 'heavy' ? 15 : kind === 'art' ? 22 : kind === 'riposte' ? 0 : 7;
                 if (posture >= 100) { staggered = true; throwOpen(); }
             }
-            if (before > HP * 0.5 && B.hp <= HP * 0.5) { barkT = 0; say(LINES.half, 2.2, 0.3); barkT = 7; ctx.score.intensity(0.5); }
-            if (before > HP * 0.22 && B.hp <= HP * 0.22) { barkT = 0; say(LINES.low, 2.2, 0.3); barkT = 7; ctx.score.intensity(0.9); }
+            if (before > HP * 0.5 && B.hp <= HP * 0.5) { barkT = 0; say(LINES.half, 2.2, 0.3); barkT = 7; ctx.score.intensity(0.5); sx('surge'); }
+            if (before > HP * 0.22 && B.hp <= HP * 0.22) { barkT = 0; say(LINES.low, 2.2, 0.3); barkT = 7; ctx.score.intensity(0.9); sx('surge'); }
             return { dealt: before - B.hp, staggered, dead: false };
         },
         // Its blow was turned aside: it recoils (the swing it was making is over), and its posture takes the shock

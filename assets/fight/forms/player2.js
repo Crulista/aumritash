@@ -1239,6 +1239,9 @@ export function create(ctx) {
         const over = [5.6, 5.6, 6.3, 6.3, 7.0, 7.0];
         const fired = new Set();
         const once = k => (fired.has(k) ? false : (fired.add(k), true));
+        // The music follows the picture: each of these is called as the thing itself happens
+        const cue = (name, ...a) => { if (!shot.skipped) snd(name, null, ...a); };
+        cue('prelude', 'player2');
         function climbAt(dt) {
             let r, y, p;
             if (T < 4.6) { r = 15.6; y = -2.8 + Math.sin(T * 1.3) * 0.06; p = -1.15; }
@@ -1268,6 +1271,7 @@ export function create(ctx) {
                         ctx.spark(path[2].x, 0.4, path[2].z, 2.4, '#e8d8c8');
                         snd('stab', () => { sfx.thud(); sfx.tick(); });
                         sfx.rumble(1.2);
+                        cue('accent', i ? 1.2 : 1);
                     }
                     const k = Math.max(0, 1 - (T - t2) * 3);
                     L.foot.x += Math.sin(T * 60) * 0.05 * k;
@@ -1319,6 +1323,7 @@ export function create(ctx) {
         for (const s of [-3, 0, 2.5]) ctx.dust(at(12.3, s, 0).x, at(12.3, s, 0).z, 4, '#8a7d72');
         await shot.until(() => T >= 1.5);
         ctx.shake(0.6);
+        cue('accent', 0.6);
         // 2. At the wall, side on: a leg comes up over it
         shot.cam(at(9.2, 4.6, 0.32).toArray(), look(12.9, 0.9, 1.7), { fov: 52 });
         await shot.until(() => T >= 2.9);
@@ -1334,6 +1339,8 @@ export function create(ctx) {
         // The eye opens
         lidTo = 1; litTo = 1;
         if (!shot.skipped) { ctx.flash('rgba(255,40,20,0.35)', 0.4); sfx.roar(2.6); ctx.shake(0.7); }
+        // The eye is open: 2.75 s from here to its name
+        cue('accent', 1.4); cue('build', 2.7);
         shot.move(at(END - 6.2, -1.4, 0.7).toArray(), look(END - 2.2, 0, 1.5), 1.4, { fov: 54 });
         await shot.until(() => T >= 7.85);
         shot.say('PRESS START.', 1.6);
@@ -1341,12 +1348,14 @@ export function create(ctx) {
         // 4. High above the tower: it fills half the roof, the visitor a speck before it
         const mx = (P.x + ux * END) / 2, mz = (P.z + uz * END) / 2;
         shot.cam(behind(5, 7, 16), [mx, 0, mz], { fov: 50 });
+        cue('fill', 1.28);                       // three beats at 140, ending on the name
         shot.move(behind(6, 8.5, 19), [mx, 0, mz], 1.8);
         shot.say(`NEW GAME, ${NAME}.`, 1.7);
         await shot.until(() => T >= 10.3);
         // 5. Under its eye, looking up; its name
         shot.cam(at(END - 7.4, 3.6, 0.5).toArray(), look(END - 1.2, 0, 2.2), { fov: 58 });
         if (!shot.skipped) { sfx.roar(1.8); ctx.shake(0.6); snd('titleHit', () => sfx.thud()); }
+        cue('drop', 'player2');
         await shot.card('THE PLAYER', SUB, 2.1);
         // However it ended (played or skipped): standing on the roof, every foot down, eye half-lidded
         T = 99;

@@ -1088,7 +1088,7 @@ void main() {
     }
     function acts() {
         const next = B.hp <= 33 ? 3 : B.hp <= 66 ? 2 : 1;
-        if (next > B.act) { B.act = next; checkpoint = next === 2 ? 66 : 33; bark(next === 2 ? 'act2' : 'act3', true); sfx.roar(2); ctx.score.stinger && ctx.score.stinger('phase'); }
+        if (next > B.act) { B.act = next; checkpoint = next === 2 ? 66 : 33; bark(next === 2 ? 'act2' : 'act3', true); sfx.roar(2); if (ctx.score.surge) ctx.score.surge(); }
         if (ctx.score.intensity) ctx.score.intensity(clamp01((100 - B.hp) / 85));
         if (B.hp <= 15 && !B.stand && B.state !== 'last' && B.state !== 'down') { clearMine(); begin('last'); }
     }
@@ -1270,7 +1270,7 @@ void main() {
             if (B.state === 'spent') { look.wingTo = mix(0.25, 1, clamp01((B.t - 2) / 6)); look.haloTo = look.wingTo; }
             if (B.t > len) { if (B.state === 'spent') { look.wingTo = 1; look.haloTo = 1; } settle(1.0); }
         } else if (B.state === 'last') {
-            if (first('go')) { LAST.live = true; LAST.t = 0; LAST.R = 12; LAST.gap = aim + Math.PI + (rand() < 0.5 ? 1.3 : -1.3); bark('last', true); sfx.roar(3); fx('skyEye'); ctx.score.stinger && ctx.score.stinger('phase'); eye.flare = 0.8; }
+            if (first('go')) { LAST.live = true; LAST.t = 0; LAST.R = 12; LAST.gap = aim + Math.PI + (rand() < 0.5 ? 1.3 : -1.3); bark('last', true); sfx.roar(3); fx('skyEye'); if (ctx.score.surge) { ctx.score.intensity(1); ctx.score.surge(); } eye.flare = 0.8; }
             tx = 0; tz = 0; maxV = 4;
             B.altTo = 5.2;
             hands('cast'); look.spreadTo = 1.4; look.cast = 1;
@@ -1455,22 +1455,24 @@ void main() {
         const H = (y) => [B.x, y, B.z];
         const said = {};
         const once = (k, cond) => { if (cond && !said[k]) { said[k] = true; return true; } return false; };
+        // The music follows the picture: each of these is called as the thing itself happens
+        const cue = (name, ...a) => { if (!shot.skipped) fx(name, ...a); };
         shot.each((dt, t) => {
             intro.t = t;
-            if (once('f1', t > 0.3)) { fx('pageFlutter'); sfx.whoosh(); }
-            if (once('f2', t > 2.4)) { fx('pageFlutter'); sfx.rumble(3); ctx.shake(0.3); }
+            if (once('f1', t > 0.3)) { fx('pageFlutter'); sfx.whoosh(); cue('prelude', 'author'); }
+            if (once('f2', t > 2.4)) { fx('pageFlutter'); sfx.rumble(3); ctx.shake(0.3); cue('accent', 0.6); }
             if (once('l1', t > 2.7)) shot.say('THE LAST CHAPTER OPENS.', 2.2);
             eye.reveal = ramp(t, 4.7, 5.9); eye.red = ramp(t, 4.6, 6.2); eye.open = ramp(t, 5.3, 6.6);
             eye.pupil = mix(1.8, 0.65, ramp(t, 6.4, 7.0));
-            if (once('eye', t > 4.8)) { fx('skyEye'); sfx.rumble(3.5); ctx.shake(0.5); }
+            if (once('eye', t > 4.8)) { fx('skyEye'); sfx.rumble(3.5); ctx.shake(0.5); cue('accent', 1.2); }
             if (once('l2', t > 5.9)) shot.say('AND THE VISITOR LOOKED UP.', 2.4);
             if (t > 7.4) intro.fold = t - 7.4;
-            if (once('fold', t > 7.4)) { sfx.whoosh(); fx('pageFlutter'); }
+            if (once('fold', t > 7.4)) { sfx.whoosh(); fx('pageFlutter'); cue('build', 3.9); }
             if (once('l3', t > 7.8)) shot.say(`${ctx.heroName || 'VISITOR'}. I HAVE WRITTEN YOUR END.`, 2.4);
             cut.value = t < 7.6 ? 99 : mix(F.y + 6.5, F.y - 3, ramp(t, 7.6, 9.6));
             if (t > 9.0) { look.spreadTo = t < 10.2 ? 1.3 : 1; }
-            if (once('wings', t > 9.0)) { fx('wingBeat'); sfx.thud(); shot.slow(0.4); for (let k = 0; k < 14; k++) drop(B.x + (rand() - 0.5) * 6, F.y + 3 + rand() * 2, B.z + (rand() - 0.5) * 6, (rand() - 0.5) * 3, 1, (rand() - 0.5) * 3); }
-            if (once('hush', t > 10.0)) { shot.slow(1); sfx.setDrone(false); if (ctx.score.stop) ctx.score.stop(0.4); }
+            if (once('wings', t > 9.0)) { cue('accent', 1.3); fx('wingBeat'); sfx.thud(); shot.slow(0.4); for (let k = 0; k < 14; k++) drop(B.x + (rand() - 0.5) * 6, F.y + 3 + rand() * 2, B.z + (rand() - 0.5) * 6, (rand() - 0.5) * 3, 1, (rand() - 0.5) * 3); }
+            if (once('hush', t > 10.0)) { shot.slow(1); sfx.setDrone(false); if (ctx.score.hush) ctx.score.hush(); else if (ctx.score.stop) ctx.score.stop(0.4); }
             if (t > 10.2) look.faceTo = 1;
             update0(dt);
         });
@@ -1501,6 +1503,7 @@ void main() {
         shot.move([B.x - ux * 2.0 + sx * 0.3, fy - 0.7, B.z - uz * 2.0 + sz * 0.3], [B.x, fy + 0.05, B.z], 2.2);
         await shot.wait(0.3);
         if (!shot.skipped) { fx('titleHit'); sfx.thud(); sfx.setDrone(true); ctx.shake(0.4); }
+        cue('drop', 'author');
         await shot.card('THE AUTHOR', 'what was written, and what was torn out', 1.9);
         // However it ended (played out or skipped), the figure is whole, the eye is open
         sfx.setDrone(true);

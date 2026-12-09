@@ -5,6 +5,17 @@
 //   intensity(k)    0..1, how hard things are going; brings in the theme's upper layers (it also builds a little by itself)
 //   stop()          the fight is over, or was left
 //
+// Entrances. A form's cut-scene calls these as its own events happen, so the music lands on the picture however the
+// frames fall; nothing here is on a timer of its own except the build, which holds at its top until the drop.
+//   prelude(formId) the cut-scene has begun: the theme's bed only (its long notes, and a pulse), quiet
+//   accent(size)    a blow in the theme's key on something the picture does (a cut, a foot coming down, an eye opening)
+//   build(seconds)  the run-up: a rising swell and a drum roll that quickens, reaching its top after `seconds`
+//   fill(seconds)   a short run of drums, in the theme's tempo, into the drop
+//   hush()          everything stops dead: the breath before the name
+//   drop(formId)    the name lands: the build is cut, one great blow, and the theme starts on its first beat with
+//                   every layer playing, settling back over half a minute to what the fight asks for
+//   surge()         mid-fight (a new phase): a blow, and the upper layers come in for a while
+//
 // Sound effects for the forms and the visitor, all safe to call at any time (before sound is unlocked, while muted,
 // hundreds of times a minute: each one has a minimum gap and there is a cap on how many play at once):
 //   swing('light' | 'heavy'), clang(), flesh(), parry(), guard(), roll(), heal(), stomp(size), stab(), whirr(seconds),
@@ -12,8 +23,8 @@
 //   skyEye(), titleHit(), glint(), fire(), orb()
 //
 // It plays through the page's sound (sfx.audio()), so the sound toggle and the hidden-tab pause apply to it as well.
-// Each theme is a small sequencer: a grid of steps (sixteenth notes) scheduled a third of a second ahead, a chord
-// progression, and four layers. Layer 0 always plays; layers 1-3 fade in as intensity rises.
+// Each theme is a small sequencer: a grid of steps scheduled a third of a second ahead, a chord progression, a tune,
+// and four layers. Layer 0 always plays; layers 1-3 fade in as intensity rises.
 
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -28,111 +39,151 @@ const VOWEL = {
 };
 
 // ── The three themes ──
-// prog: one chord per bar. r is the bass note, q the chord's third above it (3 minor, 4 major), c a voicing (MIDI notes).
+// Each is written for an orchestra and a choir: low strings striding underneath, timpani, a men's choir holding the
+// harmony, horns carrying the tune, and at full force sopranos on the tune an octave up, brass, cymbals and rolls.
+// prog: one chord per bar. r is the bass note, c a voicing (MIDI notes). A tune is a list per bar of
+// [step, note, length in steps]; the horns play it one and two octaves down, the sopranos where it is written.
+const timpNote = r => 40 + (((r - 40) % 12) + 12) % 12;
+const tune = (T, bar, pos, fn) => { for (const n of T[bar % T.length]) if (n[0] === pos) fn(n[1], n[2]); };
 
-// THE WATCHER: D minor, 72 a minute, 4/4. Low strings, a war drum on one and three, a bell tolling every other bar.
-const W_MEL = [   // the high strings' lament, per bar: [step, note, length in steps]
-    [[0, 69, 16]], [[0, 70, 8], [8, 69, 8]], [[0, 67, 16]], [[0, 64, 8], [8, 73, 8]],
-    [[0, 74, 16]], [[0, 70, 8], [8, 67, 8]], [[0, 70, 8], [8, 69, 8]], [[0, 73, 8], [8, 69, 8]],
+// THE WATCHER: D minor, a fast three in a bar (132 crotchets a minute), sixteen bars. The basses stride in quavers,
+// the upper strings shake above them, and the horns have a long arching tune that the choir takes up.
+const W_TUNE = [
+    [[0, 74, 8], [8, 77, 4]], [[0, 81, 12]], [[0, 82, 4], [4, 81, 4], [8, 79, 4]], [[0, 76, 8], [8, 73, 4]],
+    [[0, 74, 8], [8, 77, 4]], [[0, 82, 8], [8, 79, 4]], [[0, 81, 4], [4, 79, 4], [8, 76, 4]], [[0, 73, 12]],
+    [[0, 77, 8], [8, 81, 4]], [[0, 84, 8], [8, 79, 4]], [[0, 82, 4], [4, 79, 4], [8, 74, 4]], [[0, 76, 12]],
+    [[0, 86, 8], [8, 84, 4]], [[0, 82, 8], [8, 77, 4]], [[0, 79, 4], [4, 76, 4], [8, 73, 4]], [[0, 76, 6], [6, 73, 6]],
 ];
-const W_OST = [0, 12, 7, 12, 0, 12, -1, 7];   // the cellos' eighth-note figure over the bass (-1 = the chord's third)
+const W_STRIDE = [0, 7, 12, 7, 12, 7];        // the basses' quavers over the root
+const W_Dm = { r: 38, c: [62, 65, 69] }, W_Bb = { r: 34, c: [62, 65, 70] }, W_A = { r: 33, c: [61, 64, 69] }, W_Gm = { r: 31, c: [62, 67, 70] },
+    W_F = { r: 41, c: [60, 65, 69] }, W_C = { r: 36, c: [60, 64, 67] }, W_A7 = { r: 33, c: [61, 64, 67] };
 const WATCHER = {
-    bpm: 72, gain: 0.7, div: 4, spb: 16, wet: 0.5, key: 38,
-    prog: [
-        { r: 38, q: 3, c: [50, 53, 57] }, { r: 34, q: 4, c: [50, 53, 58] }, { r: 31, q: 3, c: [50, 55, 58] }, { r: 33, q: 4, c: [49, 52, 57] },
-        { r: 38, q: 3, c: [50, 53, 57] }, { r: 39, q: 4, c: [51, 55, 58] }, { r: 31, q: 3, c: [50, 55, 58] }, { r: 33, q: 4, c: [49, 52, 57] },
-    ],
+    bpm: 132, gain: 0.85, div: 4, spb: 12, wet: 0.55, key: 38,
+    prog: [W_Dm, W_Dm, W_Bb, W_A, W_Dm, W_Gm, W_A, W_A7, W_F, W_C, W_Gm, W_A, W_Dm, W_Bb, W_Gm, W_A],
     pads: [
-        { l: 0, n: 5, cut: 620, vol: 0.05, det: 8, notes: ch => [ch.r, ch.r + 12, ...ch.c] },          // basses and cellos, bowed long
-        { l: 3, n: 3, formant: 'oh', vol: 0.3, det: 6, vib: 6, notes: ch => ch.c.map(m => m - 12) },   // a low choir when it is enraged
+        { l: 0, n: 4, cut: 600, vol: 0.05, det: 8, notes: ch => [ch.r, ch.r + 12, ch.r + 19, ch.c[0] - 12] },        // basses and cellos, bowed long
+        { l: 0, n: 2, formant: 'oh', vol: 0.24, det: 7, vib: 6, notes: ch => [ch.c[0] - 12, ch.c[2] - 12] },             // the men, holding the harmony
+        { l: 3, n: 2, formant: 'ah', vol: 0.28, det: 7, vib: 8, notes: ch => [ch.c[1], ch.c[2]] },                       // the women, when it is enraged
     ],
+    // arriving: a heartbeat, and the bell
+    pre(I, t, bar, pos, ch) {
+        if (pos === 0) I.drum(0, t, 0.36, 44, 1.2);
+        if (pos === 3) I.drum(0, t, 0.2, 40, 0.9);
+        if (pos === 0 && bar % 4 === 1) I.bell(0, t, 62, 0.07, 1.4);
+    },
     play(I, t, bar, pos, ch, on, s) {
-        if (pos === 0) I.drum(0, t, 0.48, 50, 1.1);
-        if (pos === 8) I.drum(0, t, 0.3, 56, 0.7);
-        if (pos % 4 === 0) I.bow(0, t, ch.r + 12, s * 1.3, pos === 0 ? 0.07 : 0.045, 800, 0.006);
-        if (pos === 0 && bar % 2 === 0) I.bell(0, t, 62, 0.09, 1);
+        if (pos % 2 === 0) I.bow(0, t, ch.r + 12 + W_STRIDE[pos >> 1], s * 1.7, pos === 0 ? 0.075 : 0.05, 1100, 0.004);
+        if (pos === 0) I.timp(0, t, timpNote(ch.r), 0.3);
+        if (pos === 8 && bar % 2) I.timp(0, t, timpNote(ch.r + 7), 0.17);
+        if (pos === 0 && bar % 8 === 0) I.bell(0, t, 62, 0.08, 1.2);
         if (on[1]) {
-            if (pos % 2 === 0) { const iv = W_OST[pos >> 1]; I.bow(1, t, ch.r + 12 + (iv < 0 ? ch.q + 12 : iv), s * 1.4, 0.045, 1500, 0.004); }
-            if (pos === 14 || (pos === 6 && bar % 2)) I.drum(1, t, 0.26, 62, 0.4);
+            if (pos % 4 === 0) I.bow(1, t, ch.c[[2, 1, 2][pos >> 2]] + 12, s * 3.9, 0.03, 2800, 0.02, 2);          // the upper strings, shaking
+            if (pos === 8) I.drum(1, t, 0.22, 90, 0.2);
         }
         if (on[2]) {
-            for (const [p, m, l] of W_MEL[bar % 8]) if (p === pos) I.bow(2, t, m, s * l * 0.95, 0.04, 2600, 0.4, 1);
-            if (bar % 4 === 3 && pos >= 12) I.drum(2, t, 0.2 + (pos - 12) * 0.045, 95 - (pos - 12) * 9, 0.28);
+            tune(W_TUNE, bar, pos, (m, l) => I.horn(2, t, [m - 24, m - 12], s * l * 0.96, 0.055, 0.05));
+            if (pos === 0 && bar % 4 === 0) I.crash(2, t, 0.07);
+            if (pos === 8 && bar % 4 === 3) I.roll(2, t, timpNote(ch.r), s * 4, 0.3);
         }
         if (on[3]) {
-            if (pos === 0) I.brass(3, t, [ch.r + 12, ch.r + 19, ch.r + 24], s * 5, 0.04, 0.04);
-            if (pos === 10) I.brass(3, t, [ch.r + 12, ch.r + 19], s * 2, 0.038, 0.02);
-            if (pos === 3 || pos === 6 || pos === 11) I.drum(3, t, 0.24, 54, 0.5);
+            tune(W_TUNE, bar, pos, (m, l) => I.sing(3, t, [m], s * l * 0.96, 0.24, 'ah', 0.1));
+            if (pos === 0) { I.brass(3, t, [ch.r + 12, ch.r + 19, ch.r + 24], s * 3, 0.05, 0.02); I.drum(3, t, 0.5, 44, 0.9); }
+            if (pos === 8) I.drum(3, t, 0.3, 50, 0.5);
         }
     },
 };
 
-// THE PLAYER: E minor, 140 a minute, 4/4. Chugging strings, taiko on a 3+3+2 kick, a clatter of ticks, and under it all
-// a square-wave arpeggio, as if an old console were being crushed. After its revival it plays faster and a step higher.
-const P_MEL = [[79, 78], [76, 71], [72, 76], [74, 78], [79, 81], [83, 79], [77, 76], [75, 78]];
+// THE PLAYER: E minor, 140 a minute, 4/4. The machine it is: chugging strings, taiko on a 3+3+2 kick, a clatter of
+// ticks. Over that the men chant on the kicks, the horns have a climbing tune, and the sopranos take it at the top.
+const P_TUNE = [
+    [[0, 76, 6], [6, 79, 6], [12, 83, 4]], [[0, 81, 8], [8, 79, 4], [12, 78, 4]], [[0, 79, 6], [6, 76, 6], [12, 72, 4]], [[0, 74, 8], [8, 78, 8]],
+    [[0, 76, 6], [6, 79, 6], [12, 83, 4]], [[0, 86, 8], [8, 83, 8]], [[0, 84, 6], [6, 81, 6], [12, 76, 4]], [[0, 75, 8], [8, 78, 4], [12, 83, 4]],
+];
 const P_CHUG = new Set([0, 2, 3, 4, 6, 8, 10, 11, 12, 14]);
 const P_ARP = [0, 1, 2, 3, 4, 5, 4, 3];
 const PLAYER = {
-    bpm: 140, gain: 1, div: 4, spb: 16, wet: 0.22, key: 40,
+    bpm: 140, gain: 1, div: 4, spb: 16, wet: 0.3, key: 40,
     prog: [
-        { r: 40, q: 3, c: [52, 55, 59] }, { r: 40, q: 3, c: [52, 55, 59] }, { r: 36, q: 4, c: [52, 55, 60] }, { r: 38, q: 4, c: [50, 54, 57] },
-        { r: 40, q: 3, c: [52, 55, 59] }, { r: 40, q: 3, c: [52, 55, 59] }, { r: 41, q: 4, c: [53, 57, 60] }, { r: 35, q: 4, c: [51, 54, 59] },
+        { r: 40, c: [64, 67, 71] }, { r: 40, c: [64, 67, 71] }, { r: 36, c: [64, 67, 72] }, { r: 38, c: [62, 66, 69] },
+        { r: 40, c: [64, 67, 71] }, { r: 43, c: [62, 67, 71] }, { r: 45, c: [64, 69, 72] }, { r: 35, c: [63, 66, 71] },
     ],
     pads: [
-        { l: 0, n: 3, cut: 480, vol: 0.04, det: 9, notes: ch => [ch.r, ch.r + 12, ch.c[1]] },
+        { l: 0, n: 3, cut: 480, vol: 0.04, det: 9, notes: ch => [ch.r, ch.r + 12, ch.c[1] - 12] },
+        { l: 1, n: 2, formant: 'oh', vol: 0.2, det: 7, vib: 5, notes: ch => [ch.c[0] - 12, ch.c[2] - 12] },           // the men
+        { l: 3, n: 2, formant: 'ah', vol: 0.24, det: 7, vib: 8, notes: ch => [ch.c[1], ch.c[2]] },                       // the women
     ],
+    // arriving: a clock, something winding up
+    pre(I, t, bar, pos, ch, s) {
+        if (pos % 2 === 0) I.tick(0, t, pos % 8 === 0 ? 0.05 : 0.026);
+        if (pos === 0 || (pos === 10 && bar % 2)) I.drum(0, t, 0.3, 50, 0.5);
+        if (pos % 8 === 0) I.bow(0, t, ch.r + 12, s * 1.6, 0.04, 700, 0.004);
+    },
     play(I, t, bar, pos, ch, on, s) {
         if (P_CHUG.has(pos)) I.bow(0, t, ch.r + 12, s * 0.75, pos % 4 === 0 ? 0.07 : 0.045, 1000, 0.003);
         if (pos === 0 || pos === 6 || pos === 10 || (pos === 14 && bar % 2)) I.drum(0, t, pos === 0 ? 0.55 : 0.38, 56, 0.32);
-        I.tick(0, t, (pos % 2 ? 0.012 : 0.022) + Math.random() * 0.014);
-        if (Math.random() < 0.08) I.tick(0, t + s * 0.5, 0.018);
+        if (pos === 0) I.horn(0, t, [ch.r + 12, ch.r + 19], s * 6, 0.035, 0.03);                     // low brass, under everything
+        if (pos % 2 === 0 || Math.random() < 0.3) I.tick(0, t, (pos % 2 ? 0.014 : 0.024) + Math.random() * 0.014);
         if (on[1]) {
             if (pos === 4 || pos === 12) I.snare(1, t, 0.18);
-            const k = P_ARP[pos % 8];
-            I.chip(1, t, ch.c[k % 3] + 12 * (1 + ((k / 3) | 0)), s * 0.85, 0.018);
+            if (pos % 2 === 0) { const k = P_ARP[(pos >> 1) % 8]; I.chip(1, t, ch.c[k % 3] + 12 * ((k / 3) | 0), s * 1.7, 0.014); }
+            if (pos === 0 || pos === 6 || pos === 10) I.sing(1, t, [ch.c[0] - 12], s * 1.7, 0.26, 'oh', 0.02);   // the chant
         }
         if (on[2]) {
-            if (pos === 0 || pos === 6 || pos === 12) I.brass(2, t, [ch.r + 12, ch.r + 19, ch.r + 24], s * 1.5, 0.045, 0.01);
+            tune(P_TUNE, bar, pos, (m, l) => I.horn(2, t, [m - 24, m - 12], s * l * 0.95, 0.055, 0.03));
+            if (pos === 0 || pos === 6 || pos === 12) I.brass(2, t, [ch.r + 12, ch.r + 19, ch.r + 24], s * 1.5, 0.04, 0.01);
+            if (pos === 0 && bar % 4 === 0) I.crash(2, t, 0.07);
             if (bar % 4 === 3 && pos >= 12) I.drum(2, t, 0.26, 130 - (pos - 12) * 18, 0.2);
         }
         if (on[3]) {
-            if (pos === 0 || pos === 8) I.bow(3, t, P_MEL[bar % 8][pos >> 3], s * 7.6, 0.035, 3200, 0.05, 2);
+            tune(P_TUNE, bar, pos, (m, l) => I.sing(3, t, [m], s * l * 0.95, 0.22, 'ah', 0.06));
             if (pos === 4 || pos === 8 || pos === 12) I.drum(3, t, 0.3, 60, 0.25);
-            if (pos % 2) I.tick(3, t, 0.018);
+            if (pos === 8 && bar % 4 === 3) I.roll(3, t, timpNote(ch.r), s * 8, 0.3);
         }
     },
 };
 
-// THE AUTHOR: B minor, a slow 6/8 (46 dotted crotchets a minute). A choir of formant-filtered saws and high strings,
-// a harp-like arpeggio for the pulse, soft timpani; at full force brass, war drums and a soaring line on top.
+// THE AUTHOR: B minor, a slow six in a bar (52 dotted crotchets a minute), sixteen bars. A choir and an organ under
+// it from the first note, a harp for the pulse; the sopranos have the tune, and at full force the horns join them,
+// with brass, war drums and cymbals.
+const A_TUNE = [
+    [[0, 78, 6], [6, 74, 6]], [[0, 79, 9], [9, 78, 3]], [[0, 81, 6], [6, 78, 6]], [[0, 76, 12]],
+    [[0, 78, 6], [6, 83, 6]], [[0, 86, 9], [9, 83, 3]], [[0, 79, 6], [6, 76, 6]], [[0, 78, 9], [9, 82, 3]],
+    [[0, 81, 6], [6, 86, 6]], [[0, 85, 9], [9, 81, 3]], [[0, 83, 6], [6, 78, 6]], [[0, 79, 12]],
+    [[0, 88, 6], [6, 86, 6]], [[0, 83, 6], [6, 78, 6]], [[0, 79, 6], [6, 76, 3], [9, 74, 3]], [[0, 73, 6], [6, 70, 6]],
+];
 const A_CELLO = [[50, 49], [47, 50], [45, 54], [52, 49], [47, 50], [55, 54], [52, 55], [54, 49]];
-const A_MEL = [[78, 74], [79, 78], [81, 78], [76, 73], [74, 78], [83, 81], [79, 76], [78, 73]];
-const timpNote = r => 40 + (((r - 40) % 12) + 12) % 12;
+const A_Bm = { r: 35, c: [54, 59, 62, 66] }, A_G = { r: 43, c: [55, 59, 62, 67] }, A_D = { r: 38, c: [54, 57, 62, 66] }, A_A = { r: 45, c: [52, 57, 61, 64] },
+    A_Em = { r: 40, c: [55, 59, 64, 67] }, A_Fs = { r: 42, c: [54, 58, 61, 66] };
 const AUTHOR = {
-    bpm: 46, gain: 0.7, div: 6, spb: 12, wet: 0.62, key: 35,
-    prog: [
-        { r: 35, c: [54, 59, 62, 66] }, { r: 43, c: [55, 59, 62, 67] }, { r: 38, c: [54, 57, 62, 66] }, { r: 45, c: [52, 57, 61, 64] },
-        { r: 35, c: [54, 59, 62, 66] }, { r: 43, c: [55, 59, 62, 67] }, { r: 40, c: [55, 59, 64, 67] }, { r: 42, c: [54, 58, 61, 66] },
-    ],
+    bpm: 52, gain: 0.8, div: 6, spb: 12, wet: 0.65, key: 35,
+    prog: [A_Bm, A_G, A_D, A_A, A_Bm, A_G, A_Em, A_Fs, A_D, A_A, A_Bm, A_G, A_Em, A_Bm, A_Em, A_Fs],
     pads: [
-        { l: 0, n: 4, formant: 'ah', vol: 0.2, det: 7, vib: 7, notes: ch => ch.c },                      // the choir
+        { l: 0, n: 4, formant: 'ah', vol: 0.2, det: 7, vib: 7, notes: ch => ch.c },                        // the choir
+        { l: 0, n: 2, cut: 1300, vol: 0.04, det: 3, notes: ch => [ch.r, ch.r + 12] },                      // the organ's pedal
         { l: 0, n: 2, cut: 4000, vol: 0.016, det: 6, vib: 9, notes: ch => [ch.c[3] + 12, ch.c[2] + 12] },  // high strings
         { l: 1, n: 2, cut: 500, vol: 0.04, det: 8, notes: ch => [ch.r, ch.r + 12] },                       // basses
         { l: 2, n: 2, cut: 5000, vol: 0.014, det: 5, vib: 10, notes: ch => [ch.c[3] + 24, ch.c[1] + 24] }, // the highest strings
     ],
+    // arriving: the choir alone, and a harp far off
+    pre(I, t, bar, pos, ch) {
+        if (pos === 0) I.pluck(0, t, ch.r + 24, 0.05);
+        if (pos === 6) I.pluck(0, t, ch.c[2] + 12, 0.035);
+    },
     play(I, t, bar, pos, ch, on, s) {
         const c = ch.c;
         if (pos % 2 === 0) { const i = pos >> 1; I.pluck(0, t, [ch.r + 24, c[1] + 12, c[2] + 12, c[3] + 12, c[2] + 12, c[1] + 12][i], i === 0 ? 0.06 : 0.042); }
-        if (pos === 0) I.timp(0, t, timpNote(ch.r), 0.22);
+        if (pos === 0) I.timp(0, t, timpNote(ch.r), 0.24);
         if (on[1] && (pos === 0 || pos === 6)) I.bow(1, t, A_CELLO[bar % 8][pos / 6], s * 5.8, 0.045, 1300, 0.45, 1);
         if (on[2]) {
+            tune(A_TUNE, bar, pos, (m, l) => I.sing(2, t, [m], s * l * 0.97, 0.26, 'ah', 0.16));
             if (pos === 6) I.timp(2, t, timpNote(ch.r), 0.18);
-            if (bar % 4 === 3 && pos >= 8) I.timp(2, t, timpNote(ch.r), 0.07 + (pos - 8) * 0.045);
+            if (pos === 6 && bar % 4 === 3) I.roll(2, t, timpNote(ch.r), s * 6, 0.28);
             if (pos === 3 || pos === 9) I.glint(2, t, c[3] + 24, 0.026);
         }
         if (on[3]) {
-            if (pos === 0) I.brass(3, t, [ch.r + 12, c[1], c[2]], s * 11, 0.03, 0.7);
-            if (pos === 0 || pos === 6) { I.bow(3, t, A_MEL[bar % 8][pos / 6], s * 5.8, 0.04, 3600, 0.3, 1); I.drum(3, t, 0.3, 48, 1.0); }
+            tune(A_TUNE, bar, pos, (m, l) => { I.horn(3, t, [m - 24, m - 12], s * l * 0.97, 0.055, 0.12); I.bow(3, t, m, s * l * 0.97, 0.03, 3600, 0.2, 1); });
+            if (pos === 0) { I.brass(3, t, [ch.r + 12, c[1], c[2]], s * 11, 0.03, 0.7); if (bar % 4 === 0) I.crash(3, t, 0.07); }
+            if (pos === 0 || pos === 6) I.drum(3, t, 0.3, 48, 1.0);
             if (pos === 10 || pos === 11) I.drum(3, t, 0.22, 70, 0.3);
         }
     },
@@ -339,6 +390,48 @@ function engine(ac, dest, noise, offline = false) {
             play(v, o, t, end);
         }
     }
+    // Horns: rounder than the brass, for a tune
+    function horn(dest, t, ms, len, vol, att) {
+        const v = voice(dest), lp = bq(v, 'lowpass', 220, 0.9);
+        const end = held(v.g.gain, t, vol, att, len, 0.22);
+        lp.frequency.setValueAtTime(220, t);
+        lp.frequency.exponentialRampToValueAtTime(1250, t + att + 0.1);
+        lp.frequency.setTargetAtTime(820, t + att + 0.1, 0.35);
+        lp.connect(v.g);
+        for (const m of ms) for (const dt of [-4, 4]) {
+            const o = osc(v, 'sawtooth', mf(m));
+            o.detune.value = dt;
+            o.connect(lp);
+            play(v, o, t, end);
+        }
+    }
+    // Voices singing a note or a chord on a vowel: saws with a slow vibrato through that vowel's formants
+    function sing(dest, t, ms, len, vol, vowel = 'ah', att = 0.12) {
+        const v = voice(dest), V = VOWEL[vowel], into = gn(v, 1);
+        const end = held(v.g.gain, t, vol, att, len, 0.3);
+        V.f.forEach((fq, i) => { const b = bq(v, 'bandpass', fq, fq / 100), bg = gn(v, V.a[i]); into.connect(b).connect(bg).connect(v.g); });
+        const vib = len > 0.4, lfo = vib ? osc(v, 'sine', 5.2) : null, vg = vib ? gn(v, 10) : null;
+        if (vib) { lfo.connect(vg); play(v, lfo, t, end); }
+        for (const m of ms) for (const dt of [-8, 8]) {
+            const o = osc(v, 'sawtooth', mf(m));
+            o.detune.value = dt;
+            if (vg) vg.connect(o.detune);
+            o.connect(into);
+            play(v, o, t, end);
+        }
+    }
+    // A cymbal crash
+    function crash(dest, t, vol, len = 2.4) {
+        const v = voice(dest), s = nz(v), hp = bq(v, 'highpass', 3800, 0.6);
+        const end = strike(v.g.gain, t, vol, 0.004, len);
+        s.connect(hp).connect(v.g);
+        play(v, s, t, end);
+    }
+    // A timpani roll that swells to its end
+    function roll(dest, t, m, len, vol) {
+        const f = mf(m), n = Math.max(3, Math.round(len / 0.075));
+        for (let i = 0; i < n; i++) { const x = i / (n - 1); drum(dest, t + len * x, vol * (0.3 + 0.7 * x * x), f, 0.3); }
+    }
     function chip(dest, t, m, len, vol) {
         const v = voice(dest), o = osc(v, 'square', mf(m));
         const end = strike(v.g.gain, t, vol, 0.002, len);
@@ -431,6 +524,10 @@ function engine(ac, dest, noise, offline = false) {
             tick: (l, t, vol) => tick(L(l), t, vol),
             bell: (l, t, m, vol, dk) => bell(L(l), t, T(m), vol, dk),
             brass: (l, t, ms, len, vol, att) => brass(L(l), t, ms.map(T), len, vol, att),
+            horn: (l, t, ms, len, vol, att) => horn(L(l), t, ms.map(T), len, vol, att),
+            sing: (l, t, ms, len, vol, vowel, att) => sing(L(l), t, ms.map(T), len, vol, vowel, att),
+            crash: (l, t, vol, len) => crash(L(l), t, vol, len),
+            roll: (l, t, m, len, vol) => roll(L(l), t, T(m), len, vol),
             chip: (l, t, m, len, vol) => chip(L(l), t, T(m), len, vol),
             pluck: (l, t, m, vol) => pluck(L(l), t, T(m), vol),
             glint: (l, t, m, vol) => glint(L(l), t, T(m), vol),
@@ -453,11 +550,17 @@ function engine(ac, dest, noise, offline = false) {
             }
             th.started = true;
         }
-        if (!muted) D.play(th.I, t, bar, pos, ch, th.lv.map(x => x > 0.01), s);
+        if (muted) return;
+        if (th.held) { if (D.pre) D.pre(th.I, t, bar, pos, ch, s); }
+        else D.play(th.I, t, bar, pos, ch, th.lv.map(x => x > 0.01), s);
     }
     // How hard the theme plays: what the fight asked for, or a slow build of its own, whichever is more
     function level(th, instant) {
-        const t = now(), e = clamp01(Math.max(th.k, Math.min(0.5, (t - th.t0) / 120)) + th.boost);
+        if (th.held) return;        // still arriving: the bed only
+        const t = now();
+        // The lift after a drop or a surge: all the way up, then falling away
+        const hy = th.hype ? th.hype.k * clamp01(1 - (t - th.hype.t0) / th.hype.dur) : 0;
+        const e = clamp01(Math.max(th.k, Math.min(0.5, (t - th.t0) / 120)) + th.boost + hy);
         for (let i = 1; i < 4; i++) {
             const want = smooth(LAYER_AT[i] - 0.1, LAYER_AT[i] + 0.05, e);
             if (Math.abs(want - th.lv[i]) < 0.01) continue;
@@ -475,6 +578,7 @@ function engine(ac, dest, noise, offline = false) {
         for (const p of th.pads) p.stop(t + sec + 0.1);
         th.v.end = t + sec + 0.1;
         if (cur === th) cur = null;
+        endRiser(t, false);
     }
     // Schedule everything due before `horizon`
     function tick_(horizon) {
@@ -492,9 +596,127 @@ function engine(ac, dest, noise, offline = false) {
     }
     function start(id, fadeIn = 2.2) {
         if (!THEMES[id]) return;
-        if (cur && cur.id === id) return;
+        // Already here: playing, or still on its bed because the entrance was skipped before the name landed
+        if (cur && cur.id === id) { if (cur.held) drop(id, true); return; }
         retire(cur, 2.5);
         cur = theme(id, fadeIn);
+    }
+
+    // ═════════════ Entrances ═════════════
+    let riser = null;             // the build that is sounding now
+    function endRiser(t, fast) {
+        if (!riser) return;
+        const r = riser;
+        riser = null;
+        hold(r.v.g.gain, t);
+        r.v.g.gain.setTargetAtTime(0, t, fast ? 0.012 : 0.12);
+        for (const s of r.srcs) { try { s.stop(t + (fast ? 0.12 : 0.6)); } catch (e) { /* already stopped */ } }
+    }
+    function prelude(id) {
+        if (!THEMES[id] || (cur && cur.id === id)) return;
+        retire(cur, 1.5);
+        cur = theme(id, 2.4);
+        cur.held = true;
+        const t = now() + 0.05, g = cur.v.g.gain;
+        g.cancelScheduledValues(t);
+        g.setValueAtTime(0, t);
+        g.setTargetAtTime(cur.D.gain * 0.6, t, 0.8);
+    }
+    // A blow in the key: drum, timpani, and for the big ones a stab of brass
+    function accent(size = 1) {
+        if (!ready() || !gate('st-accent', 0.09)) return;
+        const t = now() + 0.01, k = key();
+        drum(music, t, Math.min(0.85, 0.42 * size), 46, 0.5 + 0.5 * size);
+        timp(music, t, timpNote(k), Math.min(0.4, 0.2 * size));
+        if (size >= 1) brass(music, t, [k + 12, k + 19], 0.35 + 0.25 * size, 0.03 * size, 0.012);
+        if (size >= 1.2) bell(music, t, k + 24, 0.045, 1.2);
+    }
+    function build(seconds = 3) {
+        if (!ready()) return;
+        const t = now() + 0.02, k = key(), sec = Math.max(0.6, seconds);
+        endRiser(t, true);
+        const v = voice(music, 0.35), srcs = [];
+        // air, opening upward
+        const s = nz(v), bp = bq(v, 'bandpass', 300, 1.4), sg = gn(v, 0);
+        sweep(bp.frequency, t, 260, 5200, sec);
+        sg.gain.setValueAtTime(0.0001, t);
+        sg.gain.exponentialRampToValueAtTime(0.11, t + sec);
+        s.connect(bp).connect(sg).connect(v.g);
+        // strings sliding up to the octave, shaking
+        const lp = bq(v, 'lowpass', 400, 0.8), og = gn(v, 0);
+        sweep(lp.frequency, t, 400, 4200, sec);
+        og.gain.setValueAtTime(0.0001, t);
+        og.gain.exponentialRampToValueAtTime(0.05, t + sec);
+        const trem = osc(v, 'sine', 11), tg = gn(v, 0.018);
+        trem.connect(tg).connect(og.gain);
+        for (const m of [k + 12, k + 19, k + 24]) {
+            const o = osc(v, 'sawtooth', mf(m));
+            o.detune.setValueAtTime(-1200, t);
+            o.detune.linearRampToValueAtTime(0, t + sec);
+            o.connect(lp);
+            srcs.push(o);
+        }
+        lp.connect(og).connect(v.g);
+        srcs.push(s, trem);
+        const end = t + sec + 6;                  // it holds at the top until the drop; this is only the backstop
+        v.g.gain.setValueAtTime(1, t);
+        v.g.gain.setTargetAtTime(0, t + sec + 3.5, 0.6);
+        for (const src of srcs) play(v, src, t, end);
+        // a roll that quickens: sparse at first, a blur by the end
+        const n = Math.round(8 + sec * 5);
+        for (let i = 0; i < n; i++) {
+            const x = i / (n - 1);
+            drum(v.g, t + sec * Math.sqrt(x), 0.12 + 0.3 * x, 58 + 40 * x, 0.22);
+        }
+        riser = { v, srcs };
+    }
+    function fill(seconds = 1.3) {
+        if (!ready()) return;
+        const t = now() + 0.01, beat = cur ? 60 / (cur.D.bpm * cur.tempo) : 0.43;
+        const n = Math.max(2, Math.round(seconds / (beat / 2)));
+        const dest = riser ? riser.v.g : music;
+        for (let i = 0; i < n; i++) {
+            const x = i / n;
+            drum(dest, t + i * (seconds / n), 0.34 + 0.3 * x, 120 - 55 * x, 0.2);
+            if (i % 2) snare(dest, t + i * (seconds / n), 0.12 + 0.12 * x);
+        }
+    }
+    function hush() {
+        const t = now() + 0.01;
+        endRiser(t, true);
+        if (cur) { hold(cur.v.g.gain, t); cur.v.g.gain.setTargetAtTime(0, t, 0.03); }
+    }
+    function drop(id, soft = false) {
+        if (!THEMES[id]) return;
+        const t = now() + 0.02;
+        endRiser(t, true);
+        if (!cur || cur.id !== id) { retire(cur, 0.6); cur = theme(id, 0.05); }
+        const th = cur, g = th.v.g.gain;
+        th.held = false;
+        th.step = 0; th.next = t; th.t0 = t;
+        hold(g, t);
+        g.setTargetAtTime(th.D.gain, t, soft ? 0.5 : 0.025);
+        th.hype = soft ? { t0: t, dur: 14, k: 0.45 } : { t0: t, dur: 30, k: 1 };
+        level(th, !soft);
+        if (soft || !ready()) return;
+        // The blow itself
+        const k = key();
+        drum(music, t, 0.9, 40, 1.8);
+        drum(music, t, 0.5, 66, 0.5);
+        timp(music, t, timpNote(k), 0.4);
+        brass(music, t, [k + 12, k + 19, k + 24, k + 31], 1.3, 0.06, 0.012);
+        bell(music, t, k + 24, 0.07, 1.6);
+        const v = voice(music, 0.4), s = nz(v), hp = bq(v, 'highpass', 2500);
+        strike(v.g.gain, t, 0.12, 0.004, 1.4);
+        s.connect(hp).connect(v.g);
+        play(v, s, t, t + 1.5);
+    }
+    function surge() {
+        if (!cur || cur.held) return;
+        const t = now();
+        cur.hype = { t0: t, dur: 16, k: 0.7 };
+        level(cur);
+        accent(1.3);
     }
     function stop(sec = 2.5) { retire(cur, sec); }
     function intensity(k, instant) {
@@ -934,12 +1156,13 @@ function engine(ac, dest, noise, offline = false) {
 
     return {
         fx, start, stop, stinger, intensity, stats,
+        prelude, accent, build, fill, hush, drop, surge,
         tick: tick_,
         at(t) { clock = t; },
         // tests only: silence the layers not in `keep` (an array of layer numbers)
         solo(keep) { if (cur) cur.L.forEach((g, i) => { if (!keep.includes(i)) g.gain.setValueAtTime(0, now()); }); },
         set muted(m) { muted = !!m; },
-        get theme() { return cur && { id: cur.id, step: cur.step, tempo: cur.tempo, trans: cur.trans, layers: cur.lv.slice() }; },
+        get theme() { return cur && { id: cur.id, step: cur.step, tempo: cur.tempo, trans: cur.trans, layers: cur.lv.slice(), held: !!cur.held }; },
     };
 }
 
@@ -978,6 +1201,10 @@ export function createScore(sfx) {
             try { const e = live(); if (e) e.stinger(name); } catch (err) { console.warn('[score]', err); }
         },
     };
+    // Entrances: the theme is wanted from the moment its bed starts, so the pump leaves it alone
+    api.prelude = formId => { if (!THEMES[formId]) return; want = formId; wake(); safe(e => e.prelude(formId))(); };
+    api.drop = formId => { if (!THEMES[formId]) return; want = formId; wake(); safe(e => e.drop(formId))(); };
+    for (const name of ['accent', 'build', 'fill', 'hush', 'surge']) api[name] = safe((e, ...a) => e[name](...a));
     for (const name of ['swing', 'clang', 'flesh', 'parry', 'guard', 'roll', 'heal', 'stomp', 'stab', 'whirr', 'ping', 'scrape', 'crash',
         'pageFlutter', 'inkBeam', 'tileCrack', 'tileFall', 'wingBeat', 'skyEye', 'titleHit', 'glint', 'fire', 'orb']) {
         api[name] = safe((e, ...a) => e.fx[name](...a));
@@ -986,7 +1213,27 @@ export function createScore(sfx) {
     // ── Tests by construction (nothing in the fight calls these) ──
     api.debug = {
         stats: () => E && { voices: E.stats.voices, nodes: E.stats.nodes, theme: E.theme },
-        effects: () => Object.keys(api).filter(k => !['start', 'stop', 'intensity', 'stinger', 'debug'].includes(k)),
+        effects: () => Object.keys(api).filter(k => !['start', 'stop', 'intensity', 'stinger', 'debug', 'prelude', 'drop', 'accent', 'build', 'fill', 'hush', 'surge'].includes(k)),
+        // An entrance rendered offline: bed from 0, accents, a build, a hush, the drop, then the theme. Levels in dBFS
+        // for the bed, the top of the build, and the eight seconds after the drop.
+        async entrance(formId = 'watcher', dropAt = 8, seconds = 20, sound = false) {
+            const sr = 44100, oac = new OfflineAudioContext(2, sr * seconds, sr);
+            const e = engine(oac, oac.destination, makeNoise(oac), true);
+            const plan = [[0, () => e.prelude(formId)], [2, () => e.accent(1)], [dropAt - 3, () => { e.accent(1.3); e.build(3); }],
+                [dropAt - 1.3, () => e.fill(1.3)], [dropAt, () => e.drop(formId)], [dropAt + 9, () => e.surge()]];
+            let pi = 0;
+            const layersAt = {};
+            for (let c = 0; c < seconds; c += 0.05) {
+                e.at(c);
+                while (pi < plan.length && plan[pi][0] <= c) plan[pi++][1]();
+                e.tick(Math.min(seconds, c + 0.35));
+                for (const at of [dropAt - 1, dropAt + 1, dropAt + 8]) if (Math.abs(c - at) < 0.026 && e.theme) layersAt[at - dropAt] = e.theme.layers.map(x => +x.toFixed(2)).join(',') + (e.theme.held ? ' held' : '');
+            }
+            const buf = await oac.startRendering();
+            if (sound) return buf;          // to listen to it
+            const part = (a, b) => { let peak = 0, sum = 0, n = 0; for (let ch = 0; ch < buf.numberOfChannels; ch++) { const d = buf.getChannelData(ch); for (let i = Math.floor(a * sr); i < Math.min(d.length, b * sr); i++) { const x = Math.abs(d[i]); if (x > peak) peak = x; sum += x * x; n++; } } return { peak: +(20 * Math.log10(peak || 1e-9)).toFixed(1), rms: +(20 * Math.log10(Math.sqrt(sum / n) || 1e-9)).toFixed(1) }; };
+            return { bed: part(0.5, dropAt - 3), build: part(dropAt - 1, dropAt), drop: part(dropAt, dropAt + 0.6), theme: part(dropAt + 1, dropAt + 8), layersAt, nodes: e.stats.nodes };
+        },
         // Render a theme at a fixed intensity into an OfflineAudioContext; report peak and RMS in dBFS.
         // raw = true leaves out the soft ceiling, to see how hot the mix itself is.
         async render(formId = 'watcher', seconds = 30, k = 1, raw = false, keep = null) {
