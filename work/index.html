@@ -193,8 +193,17 @@
         /* Stories start folded: the title card opens and closes the acts */
         .story-card[role="button"] { cursor: pointer; transition: border-color 0.2s ease; }
         .story-card[role="button"]:hover, .story-card[role="button"]:focus-visible { border-color: var(--red); outline: none; }
-        .toggle-hint { font-family: var(--pixel); font-size: 1.25rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text); margin-top: 0.9rem; }
-        .story-card:hover .toggle-hint { color: var(--red); }
+        /* The hint is drawn as a real button, so nobody has to guess the card opens */
+        .toggle-hint { margin-top: 1.1rem; }
+        .toggle-hint .when-closed { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--pixel); font-size: 1.25rem; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; background: rgba(255, 26, 26, 0.16); border: 1px solid var(--red); padding: 0.55rem 1.1rem 0.5rem 0.9rem; box-shadow: 0 0 0 0 rgba(255, 26, 26, 0.55); animation: knock 2.4s ease-out infinite; transition: background 0.2s ease, color 0.2s ease; }
+        .toggle-hint .arrow { display: inline-block; color: var(--red); animation: nudge 1.2s steps(2) infinite; }
+        .story-card:hover .toggle-hint .when-closed, .story-card:focus-visible .toggle-hint .when-closed { background: var(--red); color: #050505; animation: none; }
+        .story-card:hover .toggle-hint .arrow, .story-card:focus-visible .toggle-hint .arrow { color: #050505; }
+        .story-card img.bg { transition: transform 0.6s ease, filter 0.6s ease; }
+        .story-card:hover img.bg { transform: scale(1.04); filter: saturate(0.95) brightness(0.65); }
+        @keyframes knock { 0% { box-shadow: 0 0 0 0 rgba(255, 26, 26, 0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 26, 26, 0); } }
+        @keyframes nudge { 50% { transform: translateX(4px); } }
+        @media (prefers-reduced-motion: reduce) { .toggle-hint .when-closed, .toggle-hint .arrow { animation: none; } }
         .toggle-hint .when-open, .story.open .toggle-hint .when-closed { display: none; }
         .story.open .toggle-hint .when-open { display: inline; }
         /* Going in: the card grows to fill the screen, then the story opens as a reader, one act to a page */
@@ -327,7 +336,7 @@
                     <p class="kicker">STORY I · 2024 — 2026</p>
                     <h2>TILL THE LIGHTS WENT OUT</h2>
                     <p class="sub">Leagues ApS, Copenhagen. A small Danish team running a gaming platform, a media house and the UK &amp; Nordics League of Legends championship. I was there from the first week to the very last day.</p>
-                    <p class="toggle-hint"><span class="when-closed">▶ Enter the story</span></p>
+                    <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
             <div class="story-body" id="leagues-body">
@@ -470,7 +479,7 @@
                     <p class="kicker">STORY II · 2020 — 2026</p>
                     <h2>FROM A DISCORD SERVER TO A STARTUP</h2>
                     <p class="sub">CaptainSide, Bengaluru. Co-Founder &amp; COO. Two Iron-ranked friends, one Discord server, and six years later a company helping players find their next game.</p>
-                    <p class="toggle-hint"><span class="when-closed">▶ Enter the story</span></p>
+                    <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
             <div class="story-body" id="captainside-body">
@@ -583,7 +592,7 @@
                     <p class="kicker">STORY III · MAY 2026 — NOW</p>
                     <h2>FIND YOUR SMART</h2>
                     <p class="sub">dubdub, Bengaluru. A swipe-based trivia and puzzle app, and the next chapter.</p>
-                    <p class="toggle-hint"><span class="when-closed">▶ Enter the story</span></p>
+                    <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
             <div class="story-body" id="dubdub-body">
