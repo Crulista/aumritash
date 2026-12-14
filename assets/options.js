@@ -12,8 +12,30 @@
     motion();
     os.addEventListener('change', motion);
     document.addEventListener('DOMContentLoaded', () => {
-        const host = document.querySelector('.site-options');
-        if (!host) return;
+        const nav = document.querySelector('.site-options');
+        if (!nav) return;
+        let host = nav;
+        // The game pages already have an in-game audio switch.
+        if (!document.getElementById('sound')) {
+            const opener = document.createElement('button');
+            opener.type = 'button';
+            opener.className = 'settings-open';
+            opener.setAttribute('aria-haspopup', 'dialog');
+            opener.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 3h4V1h4v2h10v2H8v2H4V5H0zm0 5h10V6h4v2h4v2h-4v2h-4v-2H0zm0 5h4v-2h4v2h10v2H8v2H4v-2H0z"/></svg><span>Settings</span>';
+            nav.append(opener);
+            const dialog = document.createElement('dialog');
+            dialog.className = 'preferences';
+            dialog.setAttribute('aria-labelledby', 'settingsTitle');
+            dialog.innerHTML = '<h2 id="settingsTitle">SETTINGS</h2><div class="controls"></div><p>Sound applies to the game. Motion controls decorative effects across the site.</p><form method="dialog"><button class="settings-close">Done</button></form>';
+            document.body.append(dialog);
+            host = dialog.querySelector('.controls');
+            opener.onclick = () => dialog.showModal();
+            dialog.addEventListener('click', e => {
+                if (e.target !== dialog) return;
+                const b = dialog.getBoundingClientRect();
+                if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
+            });
+        }
         function toggle(label, on, action) {
             const button = document.createElement('button');
             button.type = 'button';

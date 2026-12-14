@@ -5,6 +5,8 @@
     <script src="../assets/dead.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/work/portrait.webp" as="image">
     <title>Aumritash Maitra — Product, Growth &amp; Gaming Portfolio</title>
     <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/fonts/local.css">
@@ -389,7 +391,6 @@
                 <a href="#captainside/6"><b>500K+</b>Peak weekly active users on r/CaptainSide</a>
             </nav>
             <div class="actions">
-                <a href="../profile/" data-action="profile">Profile &amp; achievements →</a>
                 <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="btn small">Get in touch</a>
                 <a href="https://www.linkedin.com/in/aumritashmaitra/" data-action="linkedin">LinkedIn ↗</a>
                 <a href="https://x.com/Crulista1" data-action="x" aria-label="X ↗ — Aumritash Maitra">X ↗</a>
@@ -399,7 +400,7 @@
         <!-- ═══════════ STORY I: LEAGUES ═══════════ -->
         <section class="story" id="leagues">
             <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
-                <img class="bg" fetchpriority="high" src="../assets/work/leagues-disrupt-key.jpg" width="1400" height="733" alt="NLC 2025 key art: 'We don't make stories'">
+                <picture><source media="(max-width:540px)" srcset="../assets/work/leagues-small.webp"><img class="bg" fetchpriority="high" src="../assets/work/leagues-disrupt-key.jpg" srcset="../assets/work/leagues-small.webp 720w, ../assets/work/leagues-disrupt-key.jpg 1600w" sizes="(max-width: 1040px) 100vw, 976px" width="1400" height="733" alt="NLC 2025 key art: 'We don't make stories'"></picture>
                 <div class="inner">
                     <p class="kicker">STORY I · 2024 — 2026</p>
                     <h2>TILL THE LIGHTS WENT OUT</h2>
@@ -543,7 +544,7 @@
         <!-- ═══════════ STORY II: CAPTAINSIDE ═══════════ -->
         <section class="story" id="captainside">
             <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
-                <img class="bg" style="filter: saturate(0.8) brightness(0.38);" src="../assets/work/captainside-collage.jpg" width="1600" height="900" alt="CaptainSide videos: Borderlands 4, the Clash of Clans Masters Cup, the VALORANT roster reveal and a Fall Guys game night">
+                <img class="bg" loading="lazy" style="filter: saturate(0.8) brightness(0.38);" src="../assets/work/captainside-collage.jpg" width="1600" height="900" alt="CaptainSide videos: Borderlands 4, the Clash of Clans Masters Cup, the VALORANT roster reveal and a Fall Guys game night">
                 <div class="inner">
                     <p class="kicker">STORY II · 2020 — 2026</p>
                     <h2>FROM A DISCORD SERVER TO A STARTUP</h2>
@@ -659,7 +660,7 @@
         <!-- ═══════════ STORY III: DUBDUB ═══════════ -->
         <section class="story" id="dubdub">
             <div class="story-card dub-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
-                <img class="dub-art" src="../assets/work/dubdub-screens.png" width="1000" height="788" alt="Dubby in sunglasses next to a phone showing a #1 trophy">
+                <img class="dub-art" loading="lazy" src="../assets/work/dubdub-screens.png" width="1000" height="788" alt="Dubby in sunglasses next to a phone showing a #1 trophy">
                 <div class="inner">
                     <p class="kicker">STORY III · MAY 2026 — NOW</p>
                     <h2>FIND YOUR SMART</h2>
@@ -689,7 +690,7 @@
 
 
 
-        <div class="actions"><a href="../profile/#achievements">Achievement room</a><a href="../building/">Building this world</a><a href="../privacy/">Visitor privacy</a></div>
+        <div class="actions"><a href="../building/">Building this world</a><a href="../privacy/">Visitor privacy</a></div>
         <section class="ask" data-topic="The Work" data-prompt="Ask me anything about the work."></section>
 
         <nav class="chapter-nav">

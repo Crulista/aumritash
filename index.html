@@ -339,7 +339,7 @@
     <canvas id="screen" aria-hidden="true"></canvas>
 
     <p class="name identity">AUMRITASH MAITRA<span>PRODUCT · GROWTH · GAMING</span></p>
-    <nav class="site-options title-options" aria-label="Portfolio and preferences"><a href="work/">View work ↗</a><a href="profile/">Profile</a></nav>
+    <nav class="site-options title-options" aria-label="Preferences"></nav>
     <p class="caption" id="caption">I SEE YOU</p>
 
     <div class="style" id="style" aria-hidden="true">
@@ -357,10 +357,10 @@
         <span class="sub">// CONNECT</span>
     </a>
 
-    <!-- Top right: still being decided -->
-    <a class="corner tr" data-state="tbd" href="#" aria-label="??? // Locked — Coming soon">
-        <span class="btn">???</span>
-        <span class="sub">// LOCKED</span>
+    <!-- Direct path for visitors here for the portfolio -->
+    <a class="corner tr" href="work/">
+        <span class="btn">View work</span>
+        <span class="sub">// PORTFOLIO</span>
     </a>
 
     <!-- Bottom left: dubdub -->
@@ -412,7 +412,7 @@
     <script>
     (() => {
         const canvas = document.getElementById('screen');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: false });
         const body = document.body;
         const captionEl = document.getElementById('caption');
         let reduce = window.reducedMotion;
@@ -486,7 +486,7 @@
             state = name;
             stateSince = performance.now();
             body.className = 'state-' + name + (FLOODS[name] ? ' flooded' : '') + (body.classList.contains('leaving') ? ' leaving' : '');
-            document.querySelectorAll('.corner').forEach(c => c.classList.toggle('active', c === corner));
+            document.querySelectorAll('.corner[data-state]').forEach(c => c.classList.toggle('active', c === corner));
             if (FLOODS[name]) {
                 const r = corner.getBoundingClientRect();
                 flood.color = FLOODS[name];
@@ -523,13 +523,13 @@
             corner.classList.add('armed');
             if (corner.getAttribute('href') !== '#') sub.textContent = '> TAP AGAIN TO OPEN';
         }
-        document.querySelectorAll('.corner').forEach(corner => {
+        document.querySelectorAll('.corner[data-state]').forEach(corner => {
             corner.addEventListener('mouseenter', () => { if (!byFinger()) setState(corner.dataset.state, corner); });
             corner.addEventListener('mouseleave', () => { if (!byFinger()) setState('idle', null); });
             corner.addEventListener('focus', () => { if (!byFinger()) setState(corner.dataset.state, corner); });
             corner.addEventListener('blur', () => { if (!byFinger()) setState('idle', null); });
             corner.addEventListener('click', e => {
-                if (byFinger() && armed !== corner) {
+                if (byFinger() && armed !== corner && corner.dataset.state !== 'more') {
                     e.preventDefault();
                     setState(corner.dataset.state, corner);
                     arm(corner);
@@ -640,6 +640,9 @@
         }
 
         // ── Drawing helpers ──
+        refreshNoise();
+        const grain = ctx.createPattern(noise, 'repeat');
+
         function almond(x, y, W, H) {
             ctx.beginPath();
             ctx.moveTo(x - W, y);
@@ -962,12 +965,19 @@
         }
 
         // ── Main loop ──
-        let zoom = 1, grin = 0, last = performance.now(), frameNo = 0, wander = null, nextWander = 0;
+        let zoom = 1, grin = 0, last = performance.now(), wander = null, nextWander = 0;
 
+        // Render promptly on input. At rest only the ambient effects need updates.
+        let request = 0, timer = 0;
+        function queueFrame() {
+            clearTimeout(timer);
+            if (!document.hidden && !request) request = requestAnimationFrame(frame);
+        }
         function frame(now) {
+            request = 0;
+            if (document.hidden) return;
             const dt = Math.min(0.25, (now - last) / 1000);
             last = now;
-            frameNo++;
             // Time-based easing, so slow devices animate at the same speed
             const ease = rate => 1 - Math.exp(-dt * rate);
             const idleSec = (now - lastMove) / 1000;
@@ -977,7 +987,7 @@
             if (captionEl.textContent !== cap) captionEl.textContent = cap;
 
             // The face creeps closer while you sit still
-            const zoomTarget = state === 'idle' && idleSec > 6 ? Math.min(1.4, 1 + (idleSec - 6) * 0.035) : 1;
+            const zoomTarget = !reduce && state === 'idle' && idleSec > 6 ? Math.min(1.4, 1 + (idleSec - 6) * 0.035) : 1;
             zoom += (zoomTarget - zoom) * ease(zoomTarget > zoom ? 0.6 : 15);
             grin += ((state === 'more' ? 1 : 0) - grin) * ease(state === 'more' ? 7 : 18);
             flood.p += (flood.target - flood.p) * ease(8);
@@ -993,7 +1003,7 @@
             ctx.globalAlpha = 1;
             ctx.fillStyle = '#040303';
             ctx.fillRect(0, 0, cw, ch);
-            const pulse = 0.22 + 0.1 * Math.sin(now / 700) + (state === 'more' ? 0.2 + 0.1 * Math.sin(now / 90) : 0);
+            const pulse = reduce ? 0.22 : 0.22 + 0.1 * Math.sin(now / 700) + (state === 'more' ? 0.2 + 0.1 * Math.sin(now / 90) : 0);
             const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch) * 0.75);
             bg.addColorStop(0, `rgba(110, 0, 8, ${pulse})`);
             bg.addColorStop(0.6, `rgba(40, 0, 4, ${pulse * 0.6})`);
@@ -1017,7 +1027,8 @@
 
             // Where to look
             let look = pointer;
-            if (!look || idleSec > 4) {
+            if (reduce) look = {x:cx, y:cy};
+            else if (!look || idleSec > 4) {
                 if (!wander || now > nextWander) {
                     wander = { x: Math.random() * cw, y: Math.random() * ch };
                     nextWander = now + 1500 + Math.random() * 2500;
@@ -1075,7 +1086,7 @@
                     ctx.fill();
                 }
 
-                const blink = blinkAmount(now);
+                const blink = reduce ? 0 : blinkAmount(now);
                 const near = pointer ? Math.hypot(pointer.x - cx, pointer.y - cy) : 999;
                 // Pupils shrink to pinpricks as the cursor gets close
                 const pupil = state === 'more' ? 0.6 * u : Math.min(2.2 * u, 0.8 * u + near / (60 * u) * 1.4 * u);
@@ -1094,11 +1105,11 @@
             }
 
             // Film grain
-            if (frameNo % 2 === 0) refreshNoise();
+            // Move a reusable tile instead of generating 9,216 random pixels per refresh.
             ctx.globalAlpha = state === 'tbd' ? 0.18 : 0.09;
-            ctx.fillStyle = ctx.createPattern(noise, 'repeat');
+            ctx.fillStyle = grain;
             ctx.save();
-            ctx.translate(Math.random() * 96, Math.random() * 96);
+            if (!reduce) ctx.translate(Math.floor(Math.random() * 96), Math.floor(Math.random() * 96));
             ctx.fillRect(-96, -96, cw + 192, ch + 192);
             ctx.restore();
             ctx.globalAlpha = 1;
@@ -1123,13 +1134,23 @@
             }
 
             updateStyle(dt);
-            if (!document.hidden) requestAnimationFrame(frame);
+            const resting = state === 'idle' && idleSec > .45 && flood.p < .005 && grin < .02;
+            const covered = !wayEl.hidden || document.querySelector('.preferences[open]');
+            if (covered || resting || reduce) {
+                timer = setTimeout(queueFrame, covered ? 250 : reduce ? 200 : 52);
+            } else queueFrame();
         }
 
+        for (const event of ['resize', 'pointermove', 'pointerdown', 'focusin', 'motionchange']) {
+            window.addEventListener(event, queueFrame, { passive: true });
+        }
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); }
+            clearTimeout(timer);
+            cancelAnimationFrame(request);
+            request = 0;
+            if (!document.hidden) { last = performance.now(); queueFrame(); }
         });
-        requestAnimationFrame(frame);
+        queueFrame();
     })();
     </script>
 </body>

@@ -74,7 +74,7 @@
         pages = [...content.children];
         index.replaceChildren(...pages.map((page, n) => new Option((n + 1) + '. ' + title(page), n)));
         $('rdTitle').textContent = story.querySelector('h2').textContent;
-        dialog.style.setProperty('--bg', 'url("' + story.querySelector('img').src + '")');
+        dialog.style.setProperty('--bg', 'url("' + (story.querySelector('img').currentSrc || story.querySelector('img').src) + '")');
         stage.replaceChildren(content);
         card(story).setAttribute('aria-expanded', 'true');
         document.body.classList.add('reading');
