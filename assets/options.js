@@ -17,7 +17,6 @@
         function toggle(label, on, action) {
             const button = document.createElement('button');
             button.type = 'button';
-            button.setAttribute('aria-label', label);
             const render = () => {
                 button.setAttribute('aria-pressed', String(on()));
                 button.textContent = label + (on() ? ' on' : ' off');
