@@ -56,3 +56,5 @@ html.less-motion { scroll-behavior:auto; }
     width:auto; border:none; box-shadow:none; opacity:1; color:inherit; transform:none;
 }
 .title-list :is(button.book,button.gcase):is(:focus-visible,:hover) { background:#371c1c; outline:2px solid #ff8580; outline-offset:-2px; }
+
+@media(max-width:380px){ .site-options.title-options { gap:.65rem; font-size:.9rem; } }

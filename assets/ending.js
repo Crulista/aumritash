@@ -371,6 +371,32 @@ export function createEnding(env) {
             $('endNote').textContent = `Kept alive by ${end.n} · ${day(end.d)}`;
         } else $('endNote').textContent = rank === '—' ? 'It is still up there.' : '';
         env.fade(false);
+        const saveResult = $('saveResult');
+        saveResult.hidden = rank === '—';
+        saveResult.onclick = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 630;
+            const pen = canvas.getContext('2d');
+            pen.fillStyle = '#0e0707';
+            pen.fillRect(0, 0, 1200, 630);
+            pen.strokeStyle = '#b24136';
+            pen.lineWidth = 3;
+            pen.strokeRect(30, 30, 1140, 570);
+            pen.textAlign = 'center';
+            pen.fillStyle = '#ff8275';
+            pen.font = '52px VT323, monospace';
+            pen.fillText('THE TOWER  /  AUMRITASH.COM', 600, 140);
+            pen.fillStyle = '#fff0dc';
+            pen.font = '118px VT323, monospace';
+            pen.fillText($('endTitle').textContent, 600, 330, 1070);
+            pen.font = '82px VT323, monospace';
+            pen.fillText('RANK  ' + rank, 600, 490, 1070);
+            const a = document.createElement('a');
+            a.download = 'tower-result.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        };
         board();
     }
     // The best climbs, from the sheet (only names the owner has approved, plus the visitor's own)

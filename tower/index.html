@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>The Tower - Aumritash Maitra</title>
+    <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/fonts/local.css">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="../assets/chapter.css">
     <script type="importmap">
         { "imports": {
@@ -311,6 +313,7 @@
         <p class="rank" id="rank"></p>
         <p class="gate-line" id="endLine"></p>
         <p class="gate-line" id="endNote"></p>
+        <button type="button" class="btn small" id="saveResult" hidden>Save result card</button>
         <ol class="board" id="board" hidden></ol>
         <button class="btn" id="again">Play again</button>
         <a class="btn" href="../more/">&lt; Back to the flame</a>
@@ -359,7 +362,17 @@
 
     // ── Renderer ──
     const canvas = $('view');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
+    let renderer;
+    function recovery() {
+        const box = document.createElement('section');
+        box.style.cssText = 'position:fixed;inset:0;z-index:200;background:#080607;display:grid;place-content:center;gap:1rem;text-align:center;padding:1rem';
+        box.innerHTML = '<h1>THE TOWER</h1><p>The 3D view is unavailable on this device.</p><a class="btn" href="../read/">Read the chapters</a><a href="../work/">View work</a>';
+        document.body.append(box);
+        box.querySelector('a').focus();
+    }
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' }); }
+    catch (err) { recovery(); throw err; }
+    canvas.addEventListener('webglcontextlost', recovery, { once:true });
     renderer.setPixelRatio(1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.localClippingEnabled = true;

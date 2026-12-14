@@ -27,5 +27,5 @@
     };
     // Where the tower's result card reads the best climbs from
     window.track.url = ENDPOINT;
-    window.track('page');
+    window.track('page', innerWidth < 600 ? 'small' : innerWidth < 1000 ? 'medium' : 'large');
 })();
