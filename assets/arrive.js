@@ -27,8 +27,8 @@
     veil.querySelector('.arrive-line').textContent = who ? line.replace(/\.$/, `, ${who}.`) : line;
     if (again) veil.classList.add('again');
     document.body.prepend(veil);
-    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hold = quick ? 0 : again ? 450 : 1500, fade = again ? 450 : 800;
+    const quick = window.reducedMotion;
+    const hold = quick ? 0 : again ? 450 : 1500, fade = quick ? 0 : again ? 450 : 800;
     veil.style.transitionDuration = fade + 'ms';
     let gone = false;
     const leave = () => {

@@ -323,6 +323,8 @@
             .caption, body.hit #screen { animation: none !important; }
         }
     </style>
+    <link rel="stylesheet" href="assets/options.css">
+    <script src="assets/options.js"></script>
 </head>
 <body class="state-idle">
     <noscript>
@@ -334,7 +336,8 @@
     <script src="assets/warm.js" data-for="flame" defer></script>
     <canvas id="screen" aria-hidden="true"></canvas>
 
-    <p class="name">AUMRITASH MAITRA</p>
+    <p class="name identity">AUMRITASH MAITRA<span>PRODUCT · GROWTH · GAMING</span></p>
+    <nav class="site-options title-options" aria-label="Portfolio and preferences"><a href="work/">View work ↗</a></nav>
     <p class="caption" id="caption">I SEE YOU</p>
 
     <div class="style" id="style" aria-hidden="true">
@@ -410,7 +413,8 @@
         const ctx = canvas.getContext('2d');
         const body = document.body;
         const captionEl = document.getElementById('caption');
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let reduce = window.reducedMotion;
+        window.addEventListener('motionchange', () => { reduce = window.reducedMotion; });
         const touch = matchMedia('(hover: none)').matches;
 
         // ── Low-res canvas: P screen pixels per canvas pixel ──

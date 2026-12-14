@@ -379,6 +379,8 @@
             .credit { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/options.css">
+    <script src="../assets/options.js"></script>
 </head>
 <body>
     <script src="../assets/track.js"></script>
@@ -390,6 +392,7 @@
     <header class="top">
         <a href="../" class="btn small">&lt; Title</a>
         <button class="btn small" id="skip" hidden>Skip &gt;</button>
+        <nav class="site-options" aria-label="Site preferences"></nav>
     </header>
 
     <!-- Choose your origin -->
@@ -470,7 +473,8 @@
     const sfx = createSfx();
 
     const $ = id => document.getElementById(id);
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let reduce = window.reducedMotion;
+        window.addEventListener('motionchange', () => { reduce = window.reducedMotion; });
     const touch = matchMedia('(hover: none)').matches;
     const STORE_ORIGIN = 'aumritash-origin', STORE_KINDLED = 'aumritash-kindled', STORE_NAME = 'aumritash-name';
     const track = (...a) => window.track && window.track(...a);
@@ -1260,9 +1264,10 @@
     // ── Sound: music and effects share one toggle ──
     // ── Music: starts with the walk ("A flame flickers in the distance") and loops; muting is remembered ──
     const STORE_MUSIC = 'aumritash-music', VOLUME = 0.45;
-    const music = new Audio('../assets/audio/theme.weba');
+    const music = new Audio();
     music.loop = true;
-    music.preload = 'auto';
+    music.preload = 'none';
+    music.src = '../assets/audio/walk.weba';
     music.volume = 0;
     let musicOn = store.get(STORE_MUSIC) !== 'off', musicStarted = false, musicAllowed = false;
     function fadeMusic(to, ms = 1500) {

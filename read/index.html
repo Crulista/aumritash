@@ -134,6 +134,8 @@
             .door .art, .door .eyes i, .scroll-hint span { transition: none; animation: none; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/options.css">
+    <script src="../assets/options.js"></script>
 </head>
 <body>
     <canvas id="embers" aria-hidden="true"></canvas>
@@ -143,6 +145,7 @@
     <header class="top">
         <a href="../" class="btn small">&lt; Title</a>
         <span class="name">AUMRITASH MAITRA</span>
+        <nav class="site-options" aria-label="Site preferences"><a href="../work/">View work ↗</a></nav>
     </header>
 
     <main>
@@ -224,7 +227,8 @@
 
     <script>
     (() => {
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let reduce = window.reducedMotion;
+        window.addEventListener('motionchange', () => { reduce = window.reducedMotion; });
         const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
         const store = { set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
         store.set('aumritash-way', 'read');

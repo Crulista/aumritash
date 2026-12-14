@@ -247,6 +247,8 @@
             .me { left: 1rem; top: 4.2rem; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/options.css">
+    <script src="../assets/options.js"></script>
 </head>
 <body>
     <script src="../assets/track.js"></script>
@@ -257,6 +259,7 @@
     <header class="top">
         <a href="../more/" class="btn small">&lt; The flame</a>
         <button class="btn small" id="skip" hidden>Skip &gt;</button>
+        <nav class="site-options" aria-label="Site preferences"></nav>
     </header>
 
     <!-- A click is needed before sound can play, so the climb starts from a button -->
@@ -753,7 +756,7 @@
                     if (once('rumble', t > 1.8)) sfx.rumble(3.2);
                     // The slabs grind apart
                     const open = ramp(t, 1.9, 4.9);
-                    shake = t > 1.8 && t < 5 ? Math.sin(t * 60) * 0.012 : 0;
+                    shake = !window.reducedMotion && t > 1.8 && t < 5 ? Math.sin(t * 60) * 0.012 : 0;
                     door.slabs.forEach(m => { m.position.x = m.userData.side * (0.6 + open * 1.25) + shake; });
                     door.dustPts.material.opacity = Math.min(ramp(t, 1.8, 2.3), 1 - ramp(t, 4.7, 6.7)) * 0.7;
                     const p = door.dustGeo.attributes.position.array;
@@ -1085,7 +1088,7 @@
         camera.position.lerp(camTo, k);
         lookNow.lerp(look, k);
         camera.lookAt(lookNow);
-        if (shakeK > 0.01) { camera.position.x += Math.sin(clockT * 47) * shakeK * 0.06; camera.position.y += Math.cos(clockT * 53) * shakeK * 0.06; shakeK *= Math.pow(0.02, dt); }
+        if (!window.reducedMotion && shakeK > 0.01) { camera.position.x += Math.sin(clockT * 47) * shakeK * 0.06; camera.position.y += Math.cos(clockT * 53) * shakeK * 0.06; shakeK *= Math.pow(0.02, dt); }
         if (flashA > 0) { flashA = Math.max(0, flashA - dt * 1.6); $('flash').style.opacity = flashA; }
         camSnap = false;
         renderer.render(world, camera);
