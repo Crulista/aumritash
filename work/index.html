@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/chapter.css">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Aumritash Maitra","jobTitle":"Product and growth operator","worksFor":{"@type":"Organization","name":"dubdub"},"sameAs":["https://www.linkedin.com/in/aumritashmaitra/"]}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Aumritash Maitra","jobTitle":"Product and growth operator","worksFor":{"@type":"Organization","name":"dubdub"},"sameAs":["https://www.linkedin.com/in/aumritashmaitra/","https://x.com/Crulista1"],"image":"https://aumritash.com/legacy/photo.png"}}</script>
     <style>
         /* ── Story layout: a title card, then numbered acts ── */
         .story { padding: 3rem 0 1rem; }
@@ -347,6 +347,19 @@
             .story-card:hover img.bg { transform:none; }
         }
 
+        .chapter-head { position:relative; }
+        .portrait { position:absolute; right:0; top:2rem; width:clamp(150px,20vw,210px); height:auto; aspect-ratio:1; object-fit:cover; border:1px solid #96615b; box-shadow:6px 6px 0 #470e10; }
+        .chapter-head .lede { max-width:min(42rem, 72%); }
+        .results { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; padding:1.2rem 0; border-block:1px solid var(--line-2); }
+        .results a { display:block; line-height:1.45; }
+        .results b { display:block; margin-bottom:.4rem; }
+        @media(max-width:760px) {
+            .portrait { width:clamp(66px,21vw,114px); top:1.5rem; }
+            .chapter-head .kicker { font-size:1.05rem; letter-spacing:.2em; }
+            .chapter-head h1 { font-size:clamp(2.5rem,10vw,4rem); }
+            .chapter-head .lede { max-width:100%; margin-top:1.5rem; }
+            .results { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+        }
     </style>
 </head>
 <body>
@@ -362,16 +375,18 @@
         <div class="chapter-head">
             <p class="kicker">THE WEST DOOR</p>
             <h1>THE WORK</h1>
+            <img class="portrait" src="../legacy/photo.png" alt="Aumritash Maitra" width="752" height="688">
             <p class="lede">I’m Aumritash, a product and growth operator in Bengaluru. I co-founded CaptainSide, grew gaming communities at Leagues ApS and now work on dubdub.</p>
             <nav class="results" aria-label="Career highlights">
                 <a href="#leagues/10"><b>200K</b>Users acquired at Leagues</a>
                 <a href="#captainside/4"><b>$35K+</b>CaptainSide revenue</a>
-                <a href="#leagues/5"><b>48,900+</b>Servers reached by ValoTracker</a>
+                <a href="#leagues/5"><b>48,900+</b>ValoTracker Discord servers</a>
+                <a href="#captainside/6"><b>100K+</b>Weekly Reddit visitors</a>
             </nav>
             <div class="actions">
                 <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="btn small">Get in touch</a>
-                <a href="resume.pdf" data-action="resume">Résumé (PDF)</a>
                 <a href="https://www.linkedin.com/in/aumritashmaitra/" data-action="linkedin">LinkedIn ↗</a>
+                <a href="https://x.com/Crulista1" data-action="x" aria-label="Aumritash on X">X ↗</a>
             </div>
         </div>
 
@@ -600,8 +615,9 @@
                 <article class="act">
                     <p class="act-num">ACT VI<span>2025 — 2026</span></p>
                     <div>
-                        <h3>Half a million a week</h3>
-                        <p>We gave it a home on Reddit and set out to build a real gaming community around it: a place where players could hang out, share what they were playing and find something new. <strong>r/CaptainSide</strong> kept growing week after week.</p>
+                        <h3>Growing r/CaptainSide without paid promotion</h3>
+                        <p>We gave it a home on Reddit and set out to build a real gaming community around it: a place where players could hang out, share what they were playing and find something new. On <a href="https://www.reddit.com/r/CaptainSide/">r/CaptainSide</a>, we kept posting about specific games and giving players room to share their own experiences.</p>
+                        <p>Search helped people find those conversations long after we posted them. We reached <strong>100K+ unique visitors in a week</strong> without paid promotion. Sumit Dubey and Harsh Bhandary helped make that happen. <a href="https://www.linkedin.com/posts/aumritashmaitra_a-couple-of-weeks-back-we-hit-100k-unique-activity-7438631380789624832-qxj2">Read my LinkedIn update ↗</a></p>
                         <div class="bignums">
                             <div class="bignum"><b>500K+</b><small>weekly active users on r/CaptainSide at its peak</small></div>
                         </div>
