@@ -1,27 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <script src="../assets/dead.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Work - Aumritash Maitra</title>
+    <title>Aumritash Maitra — Product, Growth &amp; Gaming Portfolio</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <meta name="description" content="Aumritash Maitra's career so far: product and growth at dubdub (2026 to now), Partnerships &amp; Product Manager at Leagues ApS (2024 to 2026), and Co-Founder &amp; COO of CaptainSide.">
     <link rel="canonical" href="https://aumritash.com/work/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aumritash Maitra">
-    <meta property="og:title" content="The Work - Aumritash Maitra">
+    <meta property="og:title" content="Aumritash Maitra — Product, Growth &amp; Gaming Portfolio">
     <meta property="og:description" content="Aumritash Maitra's career so far: product and growth at dubdub (2026 to now), Partnerships &amp; Product Manager at Leagues ApS (2024 to 2026), and Co-Founder &amp; COO of CaptainSide.">
     <meta property="og:url" content="https://aumritash.com/work/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://aumritash.com/assets/img/preview.png">
-    <meta property="og:image" content="https://aumritash.com/assets/img/preview.png">
+    <meta name="twitter:image" content="https://aumritash.com/work/preview.png">
+    <meta property="og:image" content="https://aumritash.com/work/preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Two red eyes in the dark above the words I SEE YOU">
+    <meta property="og:image:alt" content="Aumritash Maitra • Product, Growth and Partnerships • The Work">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/chapter.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Aumritash Maitra","jobTitle":"Product and growth operator","worksFor":{"@type":"Organization","name":"dubdub"},"sameAs":["https://www.linkedin.com/in/aumritashmaitra/"]}}</script>
     <style>
         /* ── Story layout: a title card, then numbered acts ── */
         .story { padding: 3rem 0 1rem; }
@@ -154,7 +156,7 @@
             text-shadow: 0 2px 6px #000;
         }
 
-        .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        iframe.yt { cursor:auto; }
         .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .act > div > .yt { max-width: 640px; }
 
@@ -204,22 +206,10 @@
         @keyframes knock { 0% { box-shadow: 0 0 0 0 rgba(255, 26, 26, 0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 26, 26, 0); } }
         @keyframes nudge { 50% { transform: translateX(4px); } }
         @media (prefers-reduced-motion: reduce) { .toggle-hint .when-closed, .toggle-hint .arrow { animation: none; } }
-        .toggle-hint .when-open, .story.open .toggle-hint .when-closed { display: none; }
-        .story.open .toggle-hint .when-open { display: inline; }
-        /* Going in: the card grows to fill the screen, then the story opens as a reader, one act to a page */
-        .zoom { position: fixed; z-index: 60; overflow: hidden; border: 1px solid var(--red); background: #070606 center / cover no-repeat; transition: left 0.55s cubic-bezier(0.7, 0, 0.2, 1), top 0.55s cubic-bezier(0.7, 0, 0.2, 1), width 0.55s cubic-bezier(0.7, 0, 0.2, 1), height 0.55s cubic-bezier(0.7, 0, 0.2, 1), filter 0.55s ease; }
-        .zoom::after { content: ''; position: absolute; inset: 0; background: #070606; opacity: 0; transition: opacity 0.55s ease 0.1s; }
-        .zoom.in { filter: brightness(1.25); }
-        .zoom.in::after { opacity: 0.94; }
-        .zoom b { position: absolute; left: 2rem; bottom: 1.6rem; right: 2rem; font-family: var(--pixel); font-weight: normal; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1; letter-spacing: 0.04em; color: var(--text); z-index: 1; transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.3s ease 0.3s; transform-origin: left bottom; }
-        .zoom.in b { transform: scale(1.25); opacity: 0; }
-
         body.reading { overflow: hidden; }
         .reader[hidden] { display: none; }
-        .reader { position: fixed; inset: 0; z-index: 61; display: grid; grid-template-rows: auto 1fr auto; background: #070606; animation: reader-in 0.35s steps(6) both; }
-        @keyframes reader-in { from { opacity: 0; } }
-        .reader.out { animation: reader-out 0.25s steps(5) both; }
-        @keyframes reader-out { to { opacity: 0; transform: scale(0.97); } }
+        .reader { position: fixed; inset: 0; z-index: 61; display: grid; grid-template-rows: auto 1fr auto; background: #070606; animation: reader-in 0.18s ease-out both; }
+        @keyframes reader-in { from { opacity:0; transform:scale(.975); } }
         .reader::before { content: ''; position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; opacity: 0.1; filter: grayscale(0.6) blur(3px); pointer-events: none; }
         .reader > * { position: relative; }
         .reader-top { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--line-2); }
@@ -228,19 +218,14 @@
         .reader-stage { overflow-y: auto; overscroll-behavior: contain; padding: 0 1.5rem; }
         .reader-stage .story-body-inner { overflow: visible; max-width: 1000px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
         .reader-stage .story-body-inner > * { display: none; }
-        .reader-stage .story-body-inner > .on { display: grid; border-bottom: none; padding: 2rem 0; animation: page-next 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .reader-stage .story-body-inner > .on { display: grid; border-bottom: none; padding: 2rem 0; animation: page-next 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
         .reader-stage .story-body-inner > .on.back { animation-name: page-prev; }
         .reader-stage .story-body-inner > .credits.on { display: block; }
-        @keyframes page-next { from { opacity: 0; transform: translateX(48px); } }
-        @keyframes page-prev { from { opacity: 0; transform: translateX(-48px); } }
+        @keyframes page-next { from { opacity: 0; transform: translateX(12px); } }
+        @keyframes page-prev { from { opacity: 0; transform: translateX(-12px); } }
         .reader-stage .act figure img { width: auto; max-width: 100%; max-height: 46vh; }
         .reader-stage .act .pics figure img { width: 100%; max-height: none; }
         .reader-nav { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1.5rem; border-top: 1px solid var(--line-2); }
-        .reader-rail { flex: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3rem; }
-        .reader-rail button { font-family: var(--pixel); font-size: 1.05rem; letter-spacing: 0.06em; min-width: 2.2rem; padding: 0.15rem 0.4rem 0.05rem; color: var(--dim); background: none; border: 1px solid var(--line-2); cursor: pointer; }
-        .reader-rail button:hover, .reader-rail button:focus-visible { color: var(--text); border-color: var(--text); outline: none; }
-        .reader-rail button.done { color: var(--text); }
-        .reader-rail button.here { color: #000; background: var(--red); border-color: var(--red); }
         .reader-nav .btn[disabled] { opacity: 0.25; pointer-events: none; }
         @media (max-width: 700px) {
             .reader-top { padding: 0.6rem 1rem; gap: 0.6rem; }
@@ -248,13 +233,9 @@
             .reader-stage { padding: 0 1rem; }
             .reader-stage .story-body-inner { justify-content: flex-start; }
             .reader-nav { padding: 0.6rem 1rem; }
-            .reader-rail button { min-width: 1.7rem; font-size: 0.9rem; padding: 0.1rem 0.25rem 0; }
         }
-        @media (prefers-reduced-motion: reduce) { .zoom { transition: none; } .reader, .reader.out, .reader-stage .story-body-inner > .on { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .reader, .reader-stage .story-body-inner > .on { animation:none; } }
 
-        .story-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
-        .story.open .story-body { grid-template-rows: 1fr; }
-        .story-body-inner { overflow: hidden; min-height: 0; }
         .story { padding-bottom: 0.5rem; }
 
         /* Two pictures side by side */
@@ -310,11 +291,67 @@
             .finale { padding: 2rem 1.25rem; }
             .rec { padding: 1.25rem; }
         }
+        :root { --dim:#d2c9c1; --muted:#b6aaa3; --red:#ff514b; }
+        body::after { opacity:.5; }
+        .chapter-head { padding:2rem 0 0; }
+        .chapter-head .lede { max-width:45rem; margin-top:1rem; }
+        .results { display:flex; flex-wrap:wrap; gap:1rem 2.6rem; margin:1.4rem 0; }
+        .results a { display:grid; text-decoration:none; color:var(--dim); font-size:.92rem; }
+        .results b { font:2.35rem/.95 var(--pixel); color:var(--text); }
+        .results a:hover b { color:var(--red); }
+        .actions { display:flex; align-items:center; gap:.7rem 1.4rem; flex-wrap:wrap; }
+        .actions a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
+        .story-body[hidden] { display:none; }
+        .story-card .inner { min-width:0; }
+        .story-card .sub { line-height:1.5; text-shadow:0 1px 5px black; }
+        .story-card .kicker { color:#ffaaa4; }
+        .dub-card .sub { max-width:30rem; }
+        .story-card:focus-visible, .reader :focus-visible, .results a:focus-visible { outline:3px solid white; outline-offset:-3px; }
+        .reader { margin:0; padding:0; width:100%; height:100%; max-width:none; max-height:none; border:0; color:var(--text); grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; overflow:hidden; }
+        .reader:not([open]) { display:none; }
+        .reader::backdrop { background:#070606; }
+        .reader .btn, .reader select { min-height:44px; justify-content:center; }
+        .reader select { flex:1; min-width:0; max-width:32rem; color:var(--text); background:#171111; border:1px solid #8f7976; padding:0 .65rem; font:1rem var(--sans); }
+        .reader-nav { justify-content:center; }
+        .reader-stage { overflow-x:hidden; overflow-wrap:anywhere; }
+        .reader-stage .act figure img { height:auto; object-fit:contain; }
+        .act > *, .pics > *, .vids > * { min-width:0; }
+        .continuous::before { display:none; }
+        .continuous .story-body-inner > .act { display:grid; padding:2rem 0; border-bottom:1px solid var(--line-2); animation:none; }
+        .continuous .story-body-inner > .credits { display:block; padding:2rem 0; animation:none; }
+        .reader .end-link { display:inline-block; margin:1.4rem 0; padding:.55rem 0; text-underline-offset:4px; }
+        @media(max-width:700px) {
+            .actions { gap:.35rem .85rem; font-size:.92rem; }
+            .actions .btn { padding:.25rem .4rem; }
+            .top { padding:1rem; flex-wrap:wrap; gap:.5rem; }
+            .top .name { letter-spacing:.1em; font-size:1rem; }
+            .chapter-head { padding-top:1.5rem; }
+            .results { gap:1rem; display:grid; grid-template-columns:repeat(3,1fr); }
+            .results a { display:block; font-size:.82rem; line-height:1.4; }
+            .results b { display:block; font-size:1.9rem; margin-bottom:.4rem; }
+            .story { padding-top:1.8rem; }
+            .story-card h2 { font-size:clamp(2rem,9vw,3rem); }
+            .story-card .sub { font-size:1rem; }
+            .dub-card::after { background:linear-gradient(90deg,#130703ef,#17050388); }
+            .reader-title { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+            .reader-count { margin-left:auto; letter-spacing:.03em; }
+            .reader-nav,.reader-top { gap:.4rem; padding:.55rem .6rem; }
+            .reader .btn { padding:.35rem .55rem; letter-spacing:.03em; }
+            .reader select { padding:0 .1rem; }
+            .act { grid-template-columns:minmax(0,1fr); }
+            .chapter-nav .btn { white-space:normal; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            .story-card img.bg { transition:none; }
+            .story-card:hover img.bg { transform:none; }
+        }
+
     </style>
 </head>
 <body>
     <div class="lurk lurk-work" aria-hidden="true"></div>
-    <script src="../assets/track.js"></script>
+    <script defer src="../assets/track.js"></script>
     <script src="../assets/arrive.js"></script>
     <header class="top">
         <a href="../more/" class="btn small">&lt; The flame</a>
@@ -325,21 +362,31 @@
         <div class="chapter-head">
             <p class="kicker">THE WEST DOOR</p>
             <h1>THE WORK</h1>
-            <p class="lede">Product and growth operator, in Bengaluru since August 2025. Three stories so far: a Danish esports company I stayed with until the very last day, an Indian gaming company that started as a Discord server, and dubdub, where I am now.</p>
+            <p class="lede">I’m Aumritash, a product and growth operator in Bengaluru. I co-founded CaptainSide, grew gaming communities at Leagues ApS and now work on dubdub.</p>
+            <nav class="results" aria-label="Career highlights">
+                <a href="#leagues/10"><b>200K</b>Users acquired at Leagues</a>
+                <a href="#captainside/4"><b>$35K+</b>CaptainSide revenue</a>
+                <a href="#leagues/5"><b>48,900+</b>Servers reached by ValoTracker</a>
+            </nav>
+            <div class="actions">
+                <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="btn small">Get in touch</a>
+                <a href="resume.pdf" data-action="resume">Résumé (PDF)</a>
+                <a href="https://www.linkedin.com/in/aumritashmaitra/" data-action="linkedin">LinkedIn ↗</a>
+            </div>
         </div>
 
         <!-- ═══════════ STORY I: LEAGUES ═══════════ -->
         <section class="story" id="leagues">
-            <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="leagues-body">
-                <img class="bg" src="../assets/work/leagues-disrupt-key.jpg" alt="NLC 2025 key art: 'We don't make stories'">
+            <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
+                <img class="bg" src="../assets/work/leagues-disrupt-key.jpg" width="1400" height="733" alt="NLC 2025 key art: 'We don't make stories'">
                 <div class="inner">
                     <p class="kicker">STORY I · 2024 — 2026</p>
                     <h2>TILL THE LIGHTS WENT OUT</h2>
-                    <p class="sub">Leagues ApS, Copenhagen. A small Danish team running a gaming platform, a media house and the UK &amp; Nordics League of Legends championship. I was there from the first week to the very last day.</p>
+                    <p class="sub"><strong>Leagues ApS · Partnerships &amp; Product Manager</strong><br>I acquired 200K users through partnerships and built a digital goods store that handled 1,000+ transactions a month.</p>
                     <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
-            <div class="story-body" id="leagues-body">
+            <div class="story-body" hidden id="leagues-body">
                 <div class="story-body-inner">
                 <article class="act">
                     <p class="act-num">ACT I<span>APR 2024</span></p>
@@ -348,7 +395,7 @@
                         <p>I joined remotely as Partnerships &amp; Product Manager, which in a team this size meant wearing <strong>every hat</strong>. We ran three things at once: <strong>Leagues.gg</strong>, an all-in-one platform for League of Legends, VALORANT and osu! players (tournaments, team finder and live stats); <strong>Leagues Media</strong>, our production and marketing arm; and the <strong>NLC</strong>, the Northern League of Legends Championship for the UK, Ireland and the Nordics.</p>
                         <p>It wasn't my first time working with them: back at CaptainSide we'd already run <strong>two Leagues × CaptainSide tournaments</strong> on Leagues.gg, both seasons of the Valorant Showdown. In a team that small, there was no such thing as "not my job". I helped plan the seasons and the events, and ran a big share of our online operations from day one.</p>
                         <p>On the product side, I owned roadmap planning and feature prioritization, working from the behaviour of <strong>200K monthly users</strong> in GA4, turned requirements into user stories and specs, and shipped <strong>750+ commits</strong> myself.</p>
-                        <figure><img src="../assets/work/leagues-platform.jpg" alt="The Leagues.gg dashboard: recent plays, a social feed, competitions and suggested profiles" loading="lazy"><figcaption>Leagues.gg: your recent plays, a feed of your friends' best moments, competitions and players to follow</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-platform.jpg" width="1400" height="906" alt="The Leagues.gg dashboard: recent plays, a social feed, competitions and suggested profiles" loading="lazy"><figcaption>Leagues.gg: your recent plays, a feed of your friends' best moments, competitions and players to follow</figcaption></figure>
                     </div>
                 </article>
 
@@ -358,7 +405,7 @@
                         <h3>Built for ten thousand</h3>
                         <p>The platform I walked into had been built to hold about <strong>10,000 users</strong>. Our growth didn't wait for it: we brought in <strong>100,000</strong>.</p>
                         <p>It showed. There were too many bugs, and the website kept crashing under the load. We spent that stretch holding it together while the tournaments kept running on top of it.</p>
-                        <p>It cost us our CTO. That is what a startup is all about: even though everyone loved him, one must always stay competent and hold their weight.</p>
+                        <p>We lost our CTO during that stretch. The question I took away was simple. If the next campaign works, can the product handle everyone who shows up?</p>
                     </div>
                 </article>
 
@@ -367,7 +414,7 @@
                     <div>
                         <h3>Building the network</h3>
                         <p>Two months in, we launched the <strong>Gaming Operator Network</strong>: a free monthly session bringing together <em>"key players in the Gaming market, including Game Publishers, Esport Federations, and Pro Esport teams."</em> The first one went live on July 3 with Esport Danmark as guests. Our own announcement ended with <em>"Shout out to Aaron Bakhshi &amp; Aumritash Maitra for making this happen."</em> From there I kept bringing people in: tournament organizers, community leaders and partners, one call at a time.</p>
-                        <figure><img src="../assets/work/leagues-gon.jpg" alt="Leagues.gg Gaming Operator Community: become a member" loading="lazy" style="max-width: 420px;"><figcaption>The Gaming Operator Community · Leagues.gg</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-gon.jpg" width="800" height="800" alt="Leagues.gg Gaming Operator Community: become a member" loading="lazy" style="max-width: min(420px, 100%);"><figcaption>The Gaming Operator Community · Leagues.gg</figcaption></figure>
                     </div>
                 </article>
 
@@ -376,18 +423,18 @@
                     <div>
                         <h3>Writing our way up</h3>
                         <p>We built the content engine from scratch: blogs, guides and <strong>Leagues News</strong>, daily League of Legends esports coverage living on Leagues.gg. I ran the market research and SEO behind it, taking organic growth from zero to <strong>60K+ monthly users</strong>. The first month of results came in at <strong>66K+ unique visitors</strong> and <strong>5.7M requests</strong>.</p>
-                        <figure><img src="../assets/work/leagues-seo.jpg" alt="Analytics for the first month: 66.3k unique visitors, 5.7M requests, 169 GB served" loading="lazy" style="max-width: 640px;"><figcaption>Month one of the SEO push</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-seo.jpg" width="865" height="568" alt="Analytics for the first month: 66.3k unique visitors, 5.7M requests, 169 GB served" loading="lazy" style="max-width: min(640px, 100%);"><figcaption>Month one of the SEO push</figcaption></figure>
                     </div>
                 </article>
 
                 <article class="act">
                     <p class="act-num">ACT V<span>2024 — 2026</span></p>
                     <div>
-                        <h3>A bot in 48,000 servers</h3>
+                        <h3>A bot in 48,900+ servers</h3>
                         <p>Alongside those three, one more thing of ours lived inside Discord: <strong>ValoTracker</strong>, a VALORANT bot that gives players their stats, match history and live match reports, and hands out rank and region roles automatically.</p>
                         <p>This one was largely mine. I was one of the primary people behind it, ran most of it day to day and pushed its growth myself, until it lived in <strong>48,900+ Discord servers</strong> and served <strong>434,000+ players</strong>, in 20 languages.</p>
                         <p>Type <em>/stats</em> and it answers with a full stat card: rank, RR, K/D, headshot %, best agents and maps. It runs inside some of the biggest VALORANT communities on Discord, from the <strong>50,000-member VALORANT Indonesia Community</strong> to PinoyGamer, VALORANT EGYPT, VALORANT Polska and Valorant Europe.</p>
-                        <figure><img src="../assets/work/valotracker.jpg" alt="ValoTracker: share your VALORANT statistics in your Discord server" loading="lazy"><figcaption>ValoTracker · Discord × VALORANT</figcaption></figure>
+                        <figure><img src="../assets/work/valotracker.jpg" width="1200" height="675" alt="ValoTracker: share your VALORANT statistics in your Discord server" loading="lazy"><figcaption>ValoTracker · Discord × VALORANT</figcaption></figure>
                     </div>
                 </article>
 
@@ -397,7 +444,7 @@
                         <h3>Brands at the table</h3>
                         <p>Esports runs on partners, so a lot of my time went into the brands behind the league and the events. That meant sitting across from household names, including <strong>KitKat</strong>, Riot's long-running sponsor across the European leagues, and working directly with them, alongside partners like <strong>Samsung</strong> and <strong>Mastercard</strong>, while keeping every stakeholder on the same page.</p>
                         <p>In 2025, <strong>Arozzi</strong> came on as the NLC's title sponsor, and in its first month the <strong>Arozzi NLC</strong> was the <strong>4th most-watched esports tournament in the world</strong> for English-speaking viewers. That spring, <strong>Samsung Odyssey OLED</strong> joined as a major partner. By the summer finals, one poster carried Samsung, KitKat, SanDisk and Arozzi together.</p>
-                        <figure><img src="../assets/work/leagues-stockholm-poster.jpg" alt="Leagues Disrupt Stockholm poster with Samsung Odyssey OLED, KitKat, SanDisk, Arozzi and NLC logos" loading="lazy" style="max-width: 440px;"><figcaption>Leagues Disrupt Stockholm · Samsung Odyssey OLED, KitKat, SanDisk, Arozzi</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-stockholm-poster.jpg" width="700" height="875" alt="Leagues Disrupt Stockholm poster with Samsung Odyssey OLED, KitKat, SanDisk, Arozzi and NLC logos" loading="lazy" style="max-width: min(440px, 100%);"><figcaption>Leagues Disrupt Stockholm · Samsung Odyssey OLED, KitKat, SanDisk, Arozzi</figcaption></figure>
                     </div>
                 </article>
 
@@ -407,7 +454,7 @@
                         <h3>Taking it offline</h3>
                         <p>In March 2025 we took the NLC on the road. The <strong>Winter Finals</strong> landed at <strong>Confetti X in Nottingham</strong>, the <strong>UK's first ERL LAN in six years</strong>, and the seats were gone almost as soon as they went on sale.</p>
                         <p>So the crowd spilled over. Next door at <strong>The Nest</strong>, hundreds of fans packed long benches under a giant inflatable Poro for the city's biggest League watch party. It was only the warm-up.</p>
-                        <figure><img src="../assets/work/leagues-nottingham.jpg" alt="A packed NLC watch party at The Nest, Nottingham, with a giant inflatable Poro" loading="lazy"><figcaption>NLC Winter Finals watch party · The Nest, Nottingham</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-nottingham.jpg" width="1100" height="526" alt="A packed NLC watch party at The Nest, Nottingham, with a giant inflatable Poro" loading="lazy"><figcaption>NLC Winter Finals watch party · The Nest, Nottingham</figcaption></figure>
                     </div>
                 </article>
 
@@ -424,8 +471,8 @@
                             <div class="bignum"><b>100M+</b><small>partner logo impressions</small></div>
                             <div class="bignum"><b>4M</b><small>VOD views</small></div>
                         </div>
-                        <figure><img src="../assets/work/leagues-kbhallen-crowd.jpg" alt="Fans with red thundersticks fill the stands facing the main stage at K.B. Hallen" loading="lazy"><figcaption>The crowd at K.B. Hallen · Leagues Disrupt, Copenhagen</figcaption></figure>
-                        <figure><img src="../assets/work/leagues-run-of-show.jpg" alt="A Friday run-of-show call: Mathias Horn presenting the NLC Content board in Asana to the team" loading="lazy"><figcaption>A random screenshot I took at the time: a Friday run of show, planning the NLC broadcast and content</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-kbhallen-crowd.jpg" width="1000" height="625" alt="Fans with red thundersticks fill the stands facing the main stage at K.B. Hallen" loading="lazy"><figcaption>The crowd at K.B. Hallen · Leagues Disrupt, Copenhagen</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-run-of-show.jpg" width="1300" height="535" alt="A Friday run-of-show call: Mathias Horn presenting the NLC Content board in Asana to the team" loading="lazy"><figcaption>A random screenshot I took at the time: a Friday run of show, planning the NLC broadcast and content</figcaption></figure>
                     </div>
                 </article>
 
@@ -444,7 +491,7 @@
                     <div>
                         <h3>More than one league</h3>
                         <p>The NLC was the headline, never the whole job. We also ran <strong>Danmark Ligaen</strong>, Denmark's national VALORANT league, with Esport Danmark, plus community cups and the official EMEA League and VALORANT Discords. Most of the growth work outside the NLC was mine: I acquired <strong>200K users</strong> through partnership-led campaigns, mostly across EMEA and Southeast Asia, and took Leagues.gg into Minecraft with <strong>SLASHPLAY</strong>. Midway, I built and ran a digital-goods store from scratch, handling the pricing, inventory and operations behind <strong>1K+ transactions a month</strong>.</p>
-                        <figure><img src="../assets/work/leagues-arozzi-disrupt.jpg" alt="Fans crowd around players at the Arozzi stations at Leagues Disrupt" loading="lazy"><figcaption>Fans crowding the play stations at Leagues Disrupt, Copenhagen</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-arozzi-disrupt.jpg" width="800" height="449" alt="Fans crowd around players at the Arozzi stations at Leagues Disrupt" loading="lazy"><figcaption>Fans crowding the play stations at Leagues Disrupt, Copenhagen</figcaption></figure>
                     </div>
                 </article>
 
@@ -454,7 +501,7 @@
                         <h3>The last split</h3>
                         <p>After the 2026 Winter Split, we told Riot we were <em>"no longer in a position to operate the league."</em> The Spring Split was postponed, and Riot went looking for a new organizer.</p>
                         <p>Unexpected issues left Leagues ApS with no choice but to file for bankruptcy, and it caused a lot of problems for everyone at the time. I stayed through all of it as the final employee, until the very end.</p>
-                        <figure><img src="../assets/work/leagues-kbhallen.jpg" alt="K.B. Hallen arena in Copenhagen, lit up at night" loading="lazy"><figcaption>K.B. Hallen, Copenhagen · where the lights shone brightest</figcaption></figure>
+                        <figure><img src="../assets/work/leagues-kbhallen.jpg" width="1100" height="526" alt="K.B. Hallen arena in Copenhagen, lit up at night" loading="lazy"><figcaption>K.B. Hallen, Copenhagen · where the lights shone brightest</figcaption></figure>
                     </div>
                 </article>
 
@@ -467,22 +514,23 @@
                     <figcaption><strong>Mathias Horn</strong> · Leagues ApS · managed me directly · March 31, 2026</figcaption>
                 </figure>
                 <p class="src">Sources: <a href="https://esportsadvocate.net/2026/04/leagues-aps-shut-down/" target="_blank" rel="noopener">The Esports Advocate</a> · <a href="https://esports-news.co.uk/2025/08/20/tickets-on-sale-primrose-leagues-disrupt-league-of-legends-k-pop/" target="_blank" rel="noopener">Esports News UK</a> · <a href="https://esports-news.co.uk/2025/06/01/los-rontones-are-the-nlc-spring-champions" target="_blank" rel="noopener">Esports News UK on Copenhagen</a> · <a href="https://x.com/NLClol/status/1959964003746082891" target="_blank" rel="noopener">NLC on X</a> · <a href="https://esports-news.co.uk/2025/03/25/uk-league-of-legends-events-nlc-ukel" target="_blank" rel="noopener">Esports News UK on Nottingham</a> · <a href="https://esportsinsider.com/2025/02/nlc-host-uk-first-erl-lan-event-six-years" target="_blank" rel="noopener">Esports Insider</a> · <a href="https://kbhallen.dk/en/past-events/leagues-disrupt_2025-05-31/" target="_blank" rel="noopener">K.B. Hallen</a> · <a href="https://www.valotracker.com/" target="_blank" rel="noopener">ValoTracker</a> · LinkedIn posts by Leagues.gg, Leagues Media, Mathias Horn, Christian Henriksen and Arozzi · Images © Leagues ApS / NLC</p>
+                <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="end-link">Get in touch with Aumritash ↗</a>
                 </div>
             </div>
         </section>
 
         <!-- ═══════════ STORY II: CAPTAINSIDE ═══════════ -->
         <section class="story" id="captainside">
-            <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="captainside-body">
-                <img class="bg" style="filter: saturate(0.8) brightness(0.38);" src="../assets/work/captainside-collage.jpg" alt="CaptainSide videos: Borderlands 4, the Clash of Clans Masters Cup, the VALORANT roster reveal and a Fall Guys game night">
+            <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
+                <img class="bg" style="filter: saturate(0.8) brightness(0.38);" src="../assets/work/captainside-collage.jpg" width="1600" height="900" alt="CaptainSide videos: Borderlands 4, the Clash of Clans Masters Cup, the VALORANT roster reveal and a Fall Guys game night">
                 <div class="inner">
                     <p class="kicker">STORY II · 2020 — 2026</p>
                     <h2>FROM A DISCORD SERVER TO A STARTUP</h2>
-                    <p class="sub">CaptainSide, Bengaluru. Co-Founder &amp; COO. Two Iron-ranked friends, one Discord server, and six years later a company helping players find their next game.</p>
+                    <p class="sub"><strong>CaptainSide · Co-Founder &amp; COO</strong><br>Two Iron-ranked friends started a Discord server. I built our offer and pricing, and we earned $20K+ in our first ten months.</p>
                     <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
-            <div class="story-body" id="captainside-body">
+            <div class="story-body" hidden id="captainside-body">
                 <div class="story-body-inner">
                 <article class="act">
                     <p class="act-num">ACT I<span>2020 — 2023</span></p>
@@ -490,7 +538,7 @@
                         <h3>Two Iron players with a very big plan</h3>
                         <p>It started with me and Sumit: two <strong>Iron-ranked</strong> VALORANT players, a brand-new Discord server in May 2020, and a completely unreasonable plan to win VCT.</p>
                         <p>We didn't win VCT. But we both climbed all the way to <strong>Immortal</strong>, and somewhere along the way the server turned into something bigger than the two of us. It grew past <strong>3,600 members</strong>, and in August 2023 we went public with a promise: <em>"tons of underdog tournaments where YOU get the spotlight."</em> I hung up the mouse after Immortal. The community kept going.</p>
-                        <figure><img src="../assets/work/yt-SOidVt5PCL8.jpg" alt="Introducing Captain Side" loading="lazy"><figcaption>Introducing Captain Side · August 2023</figcaption></figure>
+                        <figure><img src="../assets/work/yt-SOidVt5PCL8.jpg" width="1280" height="720" alt="Introducing Captain Side" loading="lazy"><figcaption>Introducing Captain Side · August 2023</figcaption></figure>
                     </div>
                 </article>
 
@@ -516,7 +564,7 @@
                             <div class="bignum"><b>380</b><small>teams and squads signed up</small></div>
                             <div class="bignum"><b>₹70K</b><small>in prize pools</small></div>
                         </div>
-                        <figure><img src="../assets/work/yt-bIZ3R-CX7fg.jpg" alt="Clash of Clans Masters Cup, Town Hall 16 semi finals and finals" loading="lazy" style="max-width: 640px;"><figcaption>Clash of Clans Masters Cup · Town Hall 16 finals</figcaption></figure>
+                        <figure><img src="../assets/work/yt-bIZ3R-CX7fg.jpg" width="1280" height="720" alt="Clash of Clans Masters Cup, Town Hall 16 semi finals and finals" loading="lazy" style="max-width: min(640px, 100%);"><figcaption>Clash of Clans Masters Cup · Town Hall 16 finals</figcaption></figure>
                     </div>
                 </article>
 
@@ -526,7 +574,7 @@
                         <h3>Studios came calling</h3>
                         <p>In 2024 we incorporated as <strong>CaptainSide Esports Private Limited</strong> and turned the community into a business. Studios came to us to get their games in front of players, and we built them the whole funnel: tournaments, game nights, live playtests, creator videos, tutorials and marketing. By the end we'd worked with <strong>45+ clients</strong>.</p>
                         <p><strong>Sheepfarm in Meta-land</strong> announced our partnership in June 2024 and called us <em>"pioneers of a new era in gaming."</em> We ran their community push end to end, from a tutorial series to a <strong>$3,000 Arena</strong> leaderboard. Then the calendar filled up: the <strong>MagicCraft Championship</strong> from the Round of 16 to a live Grand Final, closed betas and playtests, game nights with <strong>MapleStory Universe</strong> and <strong>Bullet League</strong>, and launch coverage for more studios every month.</p>
-                        <p>A lot of it was marketing. We created the content and managed the creators ourselves, getting high views for a fraction of the usual cost, and our Reddit campaigns put game after game in front of real players: <strong>1M+ impressions</strong> across all the games we marketed. One post for a pixel-art game set in a South Indian village did <strong>53K views and 892 upvotes</strong> in two days. We A/B tested content and paid channels as we went, which lifted campaign performance <strong>2.5x</strong>.</p>
+                        <p>A lot of it was marketing. We created the content and managed the creators ourselves, getting high views for a fraction of the usual cost, and our Reddit campaigns put game after game in front of real players: <strong>1M+ impressions</strong> across all the games we marketed. One post for a pixel-art game set in a South Indian village did <strong>53K views and 892 upvotes</strong> in two days. We A/B tested content and paid channels as we went.</p>
                         <p>As Co-Founder &amp; COO I built the offer, the pricing and the go-to-market from scratch, and ran partnerships and delivery. We hit <strong>$20K+ in revenue in our first 10 months</strong>, and <strong>$35K+</strong> in total.</p>
                         <div class="bignums">
                             <div class="bignum"><b>$35K+</b><small>total revenue</small></div>
@@ -534,7 +582,7 @@
                             <div class="bignum"><b>45+</b><small>clients</small></div>
                             <div class="bignum"><b>1M+</b><small>Reddit impressions across the games we marketed</small></div>
                         </div>
-                        <figure><img src="../assets/work/captainside-sheepfarm.jpg" alt="Captain Side × Sheepfarm in Meta-land: new partnership" loading="lazy"><figcaption>Captain Side × Sheepfarm in Meta-land · June 2024</figcaption></figure>
+                        <figure><img src="../assets/work/captainside-sheepfarm.jpg" width="1000" height="563" alt="Captain Side × Sheepfarm in Meta-land: new partnership" loading="lazy"><figcaption>Captain Side × Sheepfarm in Meta-land · June 2024</figcaption></figure>
                     </div>
                 </article>
 
@@ -544,7 +592,7 @@
                         <h3>Tinder, but for games</h3>
                         <p>Every studio we worked with had the same problem: getting found. So we built the answer ourselves. <strong>captainside.com</strong> helps you <em>"find your next game in 30 seconds"</em> by swiping short gameplay clips from real players. <em>"No PR fluff. No staged scenes. Just real gameplay from our community."</em></p>
                         <p>This is what I came to Bengaluru for. In August 2025 I moved here to build it with my two friends.</p>
-                        <p>Around it, we kept playing the games that deserved more eyes: <strong>RiftStorm</strong> at Steam Next Fest, Sloclap's <strong>Rematch</strong>, the hero shooter <strong>BloodLoop</strong>, <strong>Wuchang: Fallen Feathers</strong>, <strong>Ninja Party</strong>, a party game we worked with directly, and a new Indian action RPG on its launch day. At its peak, the platform had <strong>15K+ users</strong> at a time.</p>
+                        <p>Around it, we kept playing the games that deserved more eyes: <strong>RiftStorm</strong> at Steam Next Fest, Sloclap's <strong>Rematch</strong>, the hero shooter <strong>BloodLoop</strong>, <strong>Wuchang: Fallen Feathers</strong>, <strong>Ninja Party</strong>, a party game we worked with directly, and a new Indian action RPG on its launch day.</p>
                         <button class="yt" data-id="lLhlpALyw8w" style="background-image: url('../assets/work/yt-lLhlpALyw8w.jpg')"><span class="play">▶ PLAY</span><span class="vt">Redefining Game Discovery</span></button>
                     </div>
                 </article>
@@ -555,7 +603,7 @@
                         <h3>Half a million a week</h3>
                         <p>We gave it a home on Reddit and set out to build a real gaming community around it: a place where players could hang out, share what they were playing and find something new. <strong>r/CaptainSide</strong> kept growing week after week.</p>
                         <div class="bignums">
-                            <div class="bignum"><b>500K+</b><small>weekly active users at the peak</small></div>
+                            <div class="bignum"><b>500K+</b><small>weekly active users on r/CaptainSide at its peak</small></div>
                         </div>
                     </div>
                 </article>
@@ -575,35 +623,38 @@
                     <div>
                         <h3>On the big stages</h3>
                         <p>In November 2025 we took the idea to <strong>IGDC in Chennai</strong>, pitching user-driven game discovery to developers, artists and the people leading India's games industry. We kept making our own videos on the biggest releases too, from Borderlands 4 and Silksong to Crimson Desert live on day one.</p>
-                        <p>We got to 15K+ users at a time, but we couldn't raise the funding to keep going at full speed. In May 2026 I joined <strong>dubdub</strong>.</p>
-                        <figure><img src="../assets/work/captainside-igdc.jpg" alt="The CaptainSide team at IGDC 2025 in Chennai" loading="lazy" style="max-width: 520px;"><figcaption>The CaptainSide team at IGDC · Chennai, November 2025</figcaption></figure>
+                        <p>We couldn’t raise the funding to keep going at full speed. In May 2026 I joined <strong>dubdub</strong>.</p>
+                        <figure><img src="../assets/work/captainside-igdc.jpg" width="800" height="600" alt="The CaptainSide team at IGDC 2025 in Chennai" loading="lazy" style="max-width: min(520px, 100%);"><figcaption>The CaptainSide team at IGDC · Chennai, November 2025</figcaption></figure>
                     </div>
                 </article>
                 <p class="src">Sources: <a href="https://www.youtube.com/@captainside2064/streams" target="_blank" rel="noopener">CaptainSide live streams</a> · <a href="https://playtics.net/organizer/captain-side-esports/" target="_blank" rel="noopener">Playtics</a> · <a href="https://sheepfarm.medium.com/sheepfarm-joins-forces-with-captain-side-esports-2dbf4b7c84f1" target="_blank" rel="noopener">Sheepfarm in Meta-land</a> · <a href="https://tracker.gg/valorant/premier/teams/f8f6beb2-7dba-42d8-a144-8744c7951a02" target="_blank" rel="noopener">VALORANT Premier via Tracker.gg</a> · LinkedIn post by Aumritash Maitra</p>
+                <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="end-link">Get in touch with Aumritash ↗</a>
                 </div>
             </div>
         </section>
 
         <!-- ═══════════ STORY III: DUBDUB ═══════════ -->
         <section class="story" id="dubdub">
-            <div class="story-card dub-card" role="button" tabindex="0" aria-expanded="false" aria-controls="dubdub-body">
-                <img class="dub-art" src="../assets/work/dubdub-screens.png" alt="Dubby in sunglasses next to a phone showing a #1 trophy">
+            <div class="story-card dub-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
+                <img class="dub-art" src="../assets/work/dubdub-screens.png" width="1000" height="788" alt="Dubby in sunglasses next to a phone showing a #1 trophy">
                 <div class="inner">
                     <p class="kicker">STORY III · MAY 2026 — NOW</p>
                     <h2>FIND YOUR SMART</h2>
-                    <p class="sub">dubdub, Bengaluru. A swipe-based trivia and puzzle app, and the next chapter.</p>
+                    <p class="sub"><strong>dubdub · Product &amp; Growth</strong><br>From helping players discover new games to building a daily trivia habit, one swipe at a time.</p>
                     <p class="toggle-hint"><span class="when-closed"><span class="arrow">▶</span> Enter the story</span></p>
                 </div>
             </div>
-            <div class="story-body" id="dubdub-body">
+            <div class="story-body" hidden id="dubdub-body">
                 <div class="story-body-inner">
                 <article class="act">
                     <p class="act-num">ACT I<span>MAY 2026</span></p>
                     <div>
                         <h3>Choose. Swipe. Win.</h3>
-                        <p>In May 2026 I joined <strong>dubdub</strong>: trivia and puzzles you swipe through like a feed, across cricket, GK, movies, football and pop culture. Squad rooms for your friends or office, duels on the same questions, daily streaks, and <strong>the Arena</strong>, where everyone fights for #1 on a fresh set of puzzles every day. It's free, with no ads.</p>
+                        <p>I joined <strong>dubdub</strong> in Bengaluru in May 2026 to work on product and growth. At CaptainSide we wanted to help people find a game in 30 seconds. Here the question is what makes a player come back tomorrow.</p>
+                        <p>One swipe starts a round of trivia. You can challenge a friend to the same questions, play in a squad room or chase the top spot in <strong>the Arena</strong>. Everyone gets a fresh set of puzzles each day.</p>
                         <p>The orange blob on this site's title screen? That's Dubby. The story's still being written.</p>
                         <p><a class="btn small" href="https://dubdub.app.link/aumweb" target="_blank" rel="noopener">Play dubdub &gt;</a></p>
+                <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="end-link">Get in touch with Aumritash ↗</a>
                     </div>
                 </article>
                 </div>
@@ -630,217 +681,22 @@
     <footer>© 2026 AUMRITASH MAITRA</footer>
 
     <!-- The reader a story opens into: one act to a page (filled in by the script below) -->
-    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rdTitle" hidden>
+    <dialog class="reader" id="reader" aria-labelledby="rdTitle">
         <div class="reader-top">
             <button class="btn small" id="rdClose">&lt; All stories</button>
             <p class="reader-title" id="rdTitle"></p>
+            <button class="btn small" id="rdMode" aria-pressed="false">Read all</button>
             <p class="reader-count" id="rdCount" aria-live="polite"></p>
         </div>
-        <div class="reader-stage" id="rdStage"></div>
+        <div class="reader-stage" id="rdStage" tabindex="0" aria-label="Story text" role="region"></div>
         <div class="reader-nav">
             <button class="btn small" id="rdPrev">&lt; Prev</button>
-            <div class="reader-rail" id="rdRail"></div>
+            <select id="rdIndex" aria-label="Choose a chapter"></select>
             <button class="btn small" id="rdNext">Next &gt;</button>
         </div>
-    </div>
+    </dialog>
 
-    <script>
-        // Click (or Enter/Space on) a story's title card to go in: the card grows to fill the screen and the story
-        // opens as a reader, one act to a page. Arrow keys, the buttons, the numbered rail or a swipe turn the page;
-        // Esc or the browser's Back comes out again. #leagues etc. in the address opens one directly.
-        (() => {
-            const $ = id => document.getElementById(id);
-            const stories = [...document.querySelectorAll('.story')];
-            const reader = $('reader'), stage = $('rdStage'), rail = $('rdRail');
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let cur = null, inner = null, pages = [], idx = 0, far = 0, busy = false;
-
-            // Each act is a page; what follows the acts (a recommendation, the sources) shares one last page
-            stories.forEach(story => {
-                const box = story.querySelector('.story-body-inner');
-                const rest = [...box.children].filter(el => !el.classList.contains('act'));
-                if (rest.length) {
-                    const credits = document.createElement('div');
-                    credits.className = 'credits';
-                    box.appendChild(credits);
-                    credits.append(...rest);
-                }
-            });
-            const label = page => (page.classList.contains('act') ? page.querySelector('.act-num').firstChild.textContent.trim() : 'CREDITS');
-
-            function show(i, back) {
-                idx = Math.max(0, Math.min(pages.length - 1, i));
-                far = Math.max(far, idx);
-                pages.forEach((p, n) => { p.classList.toggle('on', n === idx); p.classList.toggle('back', !!back); });
-                stage.scrollTop = 0;
-                $('rdCount').textContent = `${label(pages[idx])} · ${idx + 1} / ${pages.length}`;
-                [...rail.children].forEach((b, n) => { b.classList.toggle('here', n === idx); b.classList.toggle('done', n <= far); b.setAttribute('aria-current', n === idx ? 'page' : 'false'); });
-                $('rdPrev').disabled = idx === 0;
-                const next = stories[stories.indexOf(cur) + 1];
-                $('rdNext').textContent = idx < pages.length - 1 ? 'Next >' : next ? 'Next story >' : 'Done >';
-            }
-            function fill(story) {
-                cur = story;
-                inner = story.querySelector('.story-body-inner');
-                pages = [...inner.children];
-                far = 0;
-                const img = story.querySelector('.story-card img');
-                reader.style.setProperty('--bg', img ? `url("${img.currentSrc || img.src}")` : 'none');
-                $('rdTitle').textContent = story.querySelector('h2').textContent;
-                rail.textContent = '';
-                pages.forEach((p, n) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.textContent = label(p).replace(/^ACT\s+/, '').replace('CREDITS', '✦');
-                    b.setAttribute('aria-label', label(p));
-                    b.onclick = () => show(n, n < idx);
-                    rail.appendChild(b);
-                });
-                stage.appendChild(inner);
-                story.querySelector('.story-card').setAttribute('aria-expanded', 'true');
-                show(0);
-            }
-            function empty() {
-                if (!cur) return;
-                pages.forEach(p => p.classList.remove('on', 'back'));
-                cur.querySelector('.story-body').appendChild(inner);
-                cur.querySelector('.story-card').setAttribute('aria-expanded', 'false');
-            }
-            function open(story, animate = true, push = true) {
-                if (busy) return;
-                const card = story.querySelector('.story-card');
-                const land = () => {
-                    if (cur) empty();
-                    fill(story);
-                    reader.hidden = false;
-                    reader.classList.remove('out');
-                    document.body.classList.add('reading');
-                    if (push) history.pushState({ story: story.id }, '', '#' + story.id);
-                    $('rdClose').focus({ preventScroll: true });
-                    busy = false;
-                };
-                if (!animate || reduce) return land();
-                // The card itself grows from where it sits until it is the whole screen
-                busy = true;
-                const r = card.getBoundingClientRect(), img = card.querySelector('img'), z = document.createElement('div');
-                z.className = 'zoom';
-                z.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-                if (img) z.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-                const b = document.createElement('b');
-                b.textContent = story.querySelector('h2').textContent;
-                z.appendChild(b);
-                document.body.appendChild(z);
-                z.getBoundingClientRect();
-                z.classList.add('in');
-                z.style.cssText += ';left:0;top:0;width:100vw;height:100vh';
-                setTimeout(() => { land(); setTimeout(() => z.remove(), 60); }, 620);
-            }
-            function close(pop = true) {
-                if (!cur || busy) return;
-                const story = cur, done = () => {
-                    reader.hidden = true;
-                    empty();
-                    cur = null;
-                    document.body.classList.remove('reading');
-                    busy = false;
-                    story.querySelector('.story-card').focus({ preventScroll: true });
-                    story.scrollIntoView({ block: 'center' });
-                };
-                // Coming out by the button also steps the browser back, so Back and the button agree
-                if (pop && history.state && history.state.story) { history.back(); return; }
-                if (reduce) return done();
-                busy = true;
-                reader.classList.add('out');
-                setTimeout(done, 240);
-            }
-            const turn = d => {
-                if (d > 0 && idx === pages.length - 1) {
-                    const next = stories[stories.indexOf(cur) + 1];
-                    if (!next) return close();
-                    empty(); fill(next);
-                    history.replaceState({ story: next.id }, '', '#' + next.id);
-                    return;
-                }
-                show(idx + d, d < 0);
-            };
-
-            stories.forEach(story => {
-                const card = story.querySelector('.story-card');
-                card.addEventListener('click', () => open(story));
-                card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(story); } });
-            });
-            $('rdClose').onclick = () => close();
-            $('rdPrev').onclick = () => turn(-1);
-            $('rdNext').onclick = () => turn(1);
-            addEventListener('keydown', e => {
-                if (!cur || (e.target.closest && e.target.closest('input, textarea'))) return;
-                if (e.key === 'Escape') close();
-                else if (e.key === 'ArrowRight') turn(1);
-                else if (e.key === 'ArrowLeft' && idx > 0) turn(-1);
-            });
-            addEventListener('popstate', () => {
-                const want = history.state && history.state.story && document.getElementById(history.state.story);
-                if (want && want !== cur) open(want, false, false);
-                else if (!want && cur) close(false);
-            });
-            // A sideways swipe turns the page
-            let sx = 0, sy = 0;
-            stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-            stage.addEventListener('touchend', e => {
-                const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-                if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && !(dx > 0 && idx === 0)) turn(dx < 0 ? 1 : -1);
-                else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.6 && edge === (dy < 0 ? 1 : -1)) scrollTurn(edge);
-            }, { passive: true });
-
-            // Scrolling carries on through the story: a page that is longer than the screen scrolls as usual, and
-            // scrolling again once it has reached its end (or its top) turns to the next page (or the one before).
-            // It has to be a new push of the wheel or finger that starts at the edge, so one long scroll down a page
-            // does not run straight on into the next.
-            const atEnd = () => stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2;
-            const atTop = () => stage.scrollTop <= 1;
-            const where = () => (atEnd() ? 1 : 0) + (atTop() ? -1 : 0);      // 1 end, -1 top, 0 both (a short page) or neither
-            const canGo = d => (d > 0 ? atEnd() : atTop());
-            let edge = 0, wheelAt = 0, pushed = 0, armed = false, turned = false;
-            function scrollTurn(d) {
-                if (busy || !cur) return false;
-                if (d < 0 && idx === 0) return false;
-                if (d > 0 && idx === pages.length - 1 && !stories[stories.indexOf(cur) + 1]) return false;   // the very end: stay
-                turn(d);
-                if (d < 0) stage.scrollTop = stage.scrollHeight;             // coming back up, land at the foot of that page
-                return true;
-            }
-            stage.addEventListener('touchstart', () => { edge = !atEnd() && !atTop() ? 0 : atEnd() && atTop() ? 2 : where(); }, { passive: true });
-            stage.addEventListener('touchend', e => {
-                // A short page sits at both edges at once: either direction turns
-                if (edge !== 2) return;
-                const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-                if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.6) scrollTurn(dy < 0 ? 1 : -1);
-            }, { passive: true });
-            stage.addEventListener('wheel', e => {
-                if (!cur || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-                const d = e.deltaY > 0 ? 1 : -1, now = performance.now();
-                if (now - wheelAt > 160) { armed = canGo(d); pushed = 0; turned = false; }      // a new push of the wheel
-                wheelAt = now;
-                if (!armed || turned || !canGo(d)) return;
-                pushed += Math.abs(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
-                if (pushed >= 50) { turned = true; scrollTurn(d); }
-            }, { passive: true });
-
-            const linked = location.hash && document.querySelector('.story' + location.hash);
-            if (linked) { history.replaceState({ story: linked.id }, '', location.hash); open(linked, false, false); }
-        })();
-
-        // Videos only load YouTube once you press play
-        document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
-            const f = document.createElement('iframe');
-            f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
-            f.title = b.querySelector('.vt').textContent;
-            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-            f.allowFullscreen = true;
-            b.replaceChildren(f);
-            b.style.cursor = 'default';
-        }, { once: true }));
-    </script>
+    <script src="reader.js" defer></script>
     <script src="../assets/hint.js"></script>
     <script src="../assets/mode.js"></script>
     <script src="../assets/ask.js"></script>
