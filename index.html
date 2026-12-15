@@ -123,21 +123,6 @@
             50% { transform: translate(1px, -1px); }
         }
 
-        /* ── Corner buttons: ULTRAKILL menu style (white box, inverts on hover) ── */
-        .corner {
-            position: fixed;
-            z-index: 10;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .tl { top: 2rem; left: 2rem; }
-        .tr { top: 2rem; right: 2rem; align-items: flex-end; }
-        .bl { bottom: 2rem; left: 2rem; flex-direction: column-reverse; }
-        .br { bottom: 2rem; right: 2rem; align-items: flex-end; flex-direction: column-reverse; }
-
         .btn {
             font-family: 'VT323', monospace;
             font-size: 2rem;
@@ -157,31 +142,7 @@
             white-space: nowrap;
         }
 
-        .sub {
-            font-size: 1rem;
-            letter-spacing: 0.2em;
-            color: rgba(242, 242, 242, 0.45);
-        }
-
-        .corner:hover .btn, .corner.active .btn {
-            background: var(--white);
-            color: #000;
-        }
-
-        .corner:hover .sub, .corner.active .sub { color: var(--red); }
-
-        .corner:active .btn { background: var(--red); border-color: var(--red); color: #000; }
-
-        /* After a first tap on a touch screen: the label under the button asks for the second one */
-        .corner.armed .sub { color: var(--red); font-size: 1.25rem; letter-spacing: 0.16em; animation: tap-again 0.9s steps(1) infinite; }
-        @keyframes tap-again { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
-        @media (prefers-reduced-motion: reduce) { .corner.armed .sub { animation: none; } }
-
-        .tr.active .btn { border-style: dashed; background: transparent; color: var(--red); border-color: var(--red); }
-
-        .brand { display: none; }
-
-        /* ── After "Know more": play it, or read it ── */
+        /* ── Explore menu ── */
         .way { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 1.5rem;
             background: rgba(0, 0, 0, 0.88); font-family: 'VT323', monospace; text-transform: uppercase; opacity: 0; transition: opacity 0.35s steps(4); }
         .way[hidden] { display: none; }
@@ -207,120 +168,6 @@
 
         body.flooded .corner:not(.active) { opacity: 0.4; }
 
-        /* LinkedIn: the button turns into LinkedIn */
-        .tl.active .btn {
-            font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 0;
-            text-transform: none;
-            background: #fff;
-            color: var(--linkedin);
-            border-color: #fff;
-            border-radius: 999px;
-            padding: 0.5rem 1.2rem 0.5rem 0.55rem;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-            min-width: 0;
-        }
-
-        .in-badge {
-            width: 30px;
-            height: 30px;
-            border-radius: 6px;
-            background: var(--linkedin);
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.15rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* dubdub: the button turns into dubdub */
-        .bl.active .btn {
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            font-size: 1.35rem;
-            letter-spacing: 0;
-            text-transform: none;
-            background: #fff8f0;
-            color: var(--dub);
-            border-color: #fff8f0;
-            border-radius: 18px;
-            box-shadow: 0 6px 0 var(--dub-brow);
-            padding: 0.35rem 1.2rem 0.35rem 0.55rem;
-            min-width: 0;
-        }
-
-        .dub-icon { width: 34px; height: 34px; }
-
-        .corner.active .plain { display: none; }
-        .corner.active .brand { display: inline-flex; align-items: center; gap: 0.6rem; }
-
-        /* ── Style meter ── */
-        .style {
-            position: fixed;
-            right: 2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 13rem;
-            z-index: 6;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .style.on { opacity: 1; }
-
-        .style-label {
-            font-size: 1rem;
-            letter-spacing: 0.3em;
-            color: rgba(242, 242, 242, 0.5);
-        }
-
-        .style-rank {
-            display: flex;
-            align-items: baseline;
-            gap: 0.6rem;
-            line-height: 1;
-        }
-
-        .style-letter { font-size: 4.2rem; text-shadow: 3px 3px 0 #000; }
-        .style-word { font-size: 1.5rem; letter-spacing: 0.12em; }
-
-        .style-bar {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.15);
-            margin-top: 0.3rem;
-        }
-
-        .style-bar span { display: block; height: 100%; width: 0; }
-
-        .style.bump .style-letter { animation: bump 0.2s ease-out; }
-
-        @keyframes bump {
-            0% { transform: scale(1.5); }
-            100% { transform: scale(1); }
-        }
-
-        /* ── Phones ── */
-        @media (max-width: 640px) {
-            .tl { top: 1rem; left: 1rem; }
-            .tr { top: 1rem; right: 1rem; }
-            .bl { bottom: 1rem; left: 1rem; }
-            .br { bottom: 1rem; right: 1rem; }
-            .btn { font-size: 1.35rem; padding: 0.3rem 0.7rem 0.25rem; min-width: 0; }
-            .sub { font-size: 0.85rem; letter-spacing: 0.1em; }
-            .tl.active .btn { font-size: 0.9rem; }
-            .bl.active .btn { font-size: 1rem; }
-            .in-badge { width: 24px; height: 24px; font-size: 0.95rem; }
-            .dub-icon { width: 26px; height: 26px; }
-            .name { top: 5.2rem; font-size: 0.95rem; letter-spacing: 0.25em; }
-            .style { right: 1rem; top: auto; bottom: 6.5rem; transform: none; width: 9rem; }
-            .style-letter { font-size: 2.8rem; }
-            .style-word { font-size: 1.1rem; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             .caption, body.hit #screen { animation: none !important; }
         }
@@ -328,19 +175,44 @@
     <link rel="stylesheet" href="assets/options.css">
     <script src="assets/options.js"></script>
     <style>
-        #resume { position:fixed; z-index:7; left:50%; transform:translateX(-50%); top:clamp(6rem,15vh,10rem); color:#ffceb3; border-color:#ac5947; }
-        #resume:hover, #resume:focus-visible { background:#ffe3c5; color:#160c0a; }
-        #caption.long { font-size:clamp(1.3rem,3.4vw,2.35rem); letter-spacing:.09em; padding:0 1rem; overflow-wrap:anywhere; }
-        .embers #screen { background:#230f04; }
-        .embers .name.identity { text-shadow:0 0 20px #f6953c; }
+        body .name.identity { top:clamp(2.2rem,8vh,6rem); font-size:clamp(1.25rem,2.6vw,1.8rem); letter-spacing:.21em; }
+        body .identity span { color:#c3a69b; font-size:1rem; letter-spacing:.13em; margin-top:.35rem; }
+        body .site-options.title-options { top:1.2rem; right:1.3rem; left:auto; bottom:auto; transform:none; }
+        .title-options .settings-open { border:0; box-shadow:none; background:none; width:44px; padding:0; color:#c1a99f; }
+        .title-options .settings-open span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+        body #caption { top:63vh !important; font-size:clamp(1.4rem,3vw,2.2rem); letter-spacing:.2em; animation:none; }
+        #caption.long { font-size:clamp(1.15rem,2vw,1.7rem); letter-spacing:.07em; padding:0 .8rem; overflow-wrap:anywhere; }
         .embers .identity span { color:#ffc988; }
         .embers #caption { color:#ffae69; text-shadow:0 0 16px #fd4e0d; }
-        @media(max-width:760px) and (orientation:portrait) {
-            #resume { top:calc(clamp(5.8rem,15vh,8rem) + 4.7rem); font-size:1rem; }
+        .title-actions { position:fixed; bottom:clamp(2rem,12vh,8rem); left:50%; transform:translateX(-50%); z-index:10; display:flex; gap:.9rem; }
+        .title-actions .btn { min-width:clamp(7.6rem,16vw,10rem); font-size:1.32rem; min-height:48px; letter-spacing:.12em; }
+        .title-actions a.btn { border-color:#de7462; color:#fff1df; background:#481610; }
+        body #way { gap:clamp(1rem,3vh,2.25rem); background:#090607f5; }
+        body #way .way-q { font-size:clamp(1.65rem,4vw,2.7rem); }
+        #way #resume { font-size:1.15rem; color:#ffb09a; background:none; box-shadow:none; border:0; text-decoration:underline; text-underline-offset:.35rem; }
+        .way-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.65rem 1.4rem; }
+        .way-links a { display:inline-flex; align-items:center; min-height:44px; color:#e9d4c8; font-size:1.15rem; text-underline-offset:.3rem; }
+        .way-links a:hover { color:var(--red); }
+        @media(max-width:540px) {
+            body .site-options.title-options { right:.6rem; top:.65rem; }
+            body .name.identity { top:10vh; }
+            .title-actions { gap:.65rem; }
+            .title-actions .btn { padding:.5rem .75rem; font-size:1.15rem; }
+            body #way { padding:1.2rem; gap:.7rem; }
+            body #way .way-opt { gap:.4rem; padding:1.1rem; }
+            body #way .way-k { font-size:2rem; }
+            body #way .way-d { font:1rem/1.4 Inter,sans-serif; letter-spacing:0; }
+            body #way .way-go { display:none; }
+            .way-links { gap:.8rem; }
         }
-        @media(max-height:540px) and (orientation:landscape) {
-            #resume { top:3.7rem; min-height:35px; font-size:1rem; padding:.3rem .6rem; }
-            #caption.long { font-size:1.25rem; }
+        @media(max-height:500px) and (orientation:landscape) {
+            body .name.identity { top:.85rem; font-size:1.15rem; }
+            body .identity span { display:none; }
+            body .site-options.title-options { top:.2rem; right:.75rem; }
+            .title-actions { bottom:4vh; }
+            .title-actions .btn { min-height:42px; font-size:1.1rem; }
+            body #way { padding:.75rem; gap:.6rem; }
+            body #way .way-go { display:none; }
         }
     </style>
 </head>
@@ -356,76 +228,35 @@
 
     <p class="name identity">AUMRITASH MAITRA<span>PRODUCT · GROWTH · GAMING</span></p>
     <nav class="site-options title-options" aria-label="Preferences"></nav>
-    <a class="btn small" id="resume" hidden></a>
     <script src="assets/journey.js" defer></script>
     <p class="caption" id="caption">I SEE YOU</p>
 
-    <div class="style" id="style" aria-hidden="true">
-        <div class="style-label">STYLE</div>
-        <div class="style-rank"><span class="style-letter" id="styleLetter">D</span><span class="style-word" id="styleWord">DISTANT</span></div>
-        <div class="style-bar"><span id="styleBar"></span></div>
-    </div>
+    <nav class="title-actions" aria-label="Main">
+        <a class="btn" href="work/">View work</a>
+        <button type="button" class="btn" id="explore" aria-haspopup="dialog" aria-controls="way">Explore</button>
+    </nav>
 
-    <!-- Top left: LinkedIn -->
-    <a class="corner tl" data-state="linkedin" href="https://www.linkedin.com/in/aumritashmaitra/" target="_blank" rel="noopener" aria-label="LinkedIn // Connect with Aumritash Maitra">
-        <span class="btn">
-            <span class="plain">LinkedIn</span>
-            <span class="brand"><span class="in-badge">in</span>Connect with Aumritash</span>
-        </span>
-        <span class="sub">// CONNECT</span>
-    </a>
-
-    <!-- Direct path for visitors here for the portfolio -->
-    <a class="corner tr" href="work/">
-        <span class="btn">View work</span>
-        <span class="sub">// PORTFOLIO</span>
-    </a>
-
-    <!-- Bottom left: dubdub -->
-    <a class="corner bl" data-state="dubdub" href="https://dubdub.app.link/aumweb" target="_blank" rel="noopener" aria-label="dubdub // Visit the game">
-        <span class="btn">
-            <span class="plain">dubdub</span>
-            <span class="brand">
-                <svg class="dub-icon" viewBox="150 200 780 660" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="dubFlame" gradientUnits="userSpaceOnUse" x1="300" y1="232" x2="760" y2="843"><stop offset="0" stop-color="#ff5a2a"/><stop offset="0.55" stop-color="#e55e2e"/><stop offset="1" stop-color="#ef942a"/></linearGradient>
-                        <clipPath id="dubEyeL"><ellipse cx="342" cy="564" rx="104" ry="62"/></clipPath>
-                        <clipPath id="dubEyeR"><ellipse cx="632" cy="564" rx="104" ry="62"/></clipPath>
-                    </defs>
-                    <path fill="url(#dubFlame)" stroke="#d14a1a" stroke-width="10" d="M375 843 C260 843 165 750 165 610 C165 480 262 395 380 392 C410 391 425 395 432 398 C460 300 540 235 640 232 C668 231 686 252 686 275 L686 328 L680 352 C730 280 790 232 868 232 C894 232 915 253 915 280 L915 625 C915 745 820 843 705 843 Z"/>
-                    <path d="M248 422 Q345 370 436 422 M522 456 Q635 380 742 456" stroke="#a02800" stroke-width="24" stroke-linecap="round" fill="none"/>
-                    <ellipse cx="342" cy="564" rx="104" ry="62" fill="#efefef"/><ellipse cx="632" cy="564" rx="104" ry="62" fill="#efefef"/>
-                    <circle cx="284" cy="569" r="46" fill="#2b0a02" clip-path="url(#dubEyeL)"/><circle cx="574" cy="569" r="46" fill="#2b0a02" clip-path="url(#dubEyeR)"/>
-                </svg>
-                dubdub
-            </span>
-        </span>
-        <span class="sub">// VISIT</span>
-    </a>
-
-    <!-- After "Know more": how they want to see it -->
     <section class="way" id="way" hidden role="dialog" aria-modal="true" aria-labelledby="wayQ">
-        <p class="way-q" id="wayQ">How do you want to know me?</p>
+        <h2 class="way-q" id="wayQ">CHOOSE A PATH</h2>
+        <a class="btn small" id="resume" hidden></a>
         <div class="way-opts">
             <a class="way-opt" href="more/" data-way="play">
                 <span class="way-k">Play</span>
-                <span class="way-d">A short dark-fantasy game. Pick a character, light the flame, choose a path.</span>
-                <span class="way-go">&gt; Enter</span>
+                <span class="way-d">Choose a character and follow the flame.</span>
+                <span class="way-go">Enter ›</span>
             </a>
             <a class="way-opt" href="read/" data-way="read">
                 <span class="way-k">Read</span>
-                <span class="way-d">The work, the games and the stories. No game.</span>
-                <span class="way-go">&gt; Enter</span>
+                <span class="way-d">Browse my work, games and stories.</span>
+                <span class="way-go">Enter ›</span>
             </a>
         </div>
-        <button class="way-back" id="wayBack" type="button">&lt; Back</button>
+        <div class="way-links">
+            <a href="https://www.linkedin.com/in/aumritashmaitra/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://dubdub.app.link/aumweb" target="_blank" rel="noopener">dubdub ↗</a>
+            <button class="way-back" id="wayBack" type="button">Back</button>
+        </div>
     </section>
-
-    <!-- Bottom right: Know more -->
-    <a class="corner br" data-state="more" href="more/" aria-label="Know more... // About me">
-        <span class="btn">Know more...</span>
-        <span class="sub">// ABOUT ME</span>
-    </a>
 
     <script>
     (() => {
@@ -480,14 +311,12 @@
         const toothLen = Array.from({ length: 40 }, () => 0.7 + toothRand() * 0.6);
 
         // ── Input ──
-        let pointer = null, lastMove = performance.now(), lastSpeed = 0;
+        let pointer = null, lastMove = performance.now();
         addEventListener('pointermove', e => {
             const p = { x: e.clientX / P, y: e.clientY / P };
-            if (pointer) lastSpeed = Math.hypot(p.x - pointer.x, p.y - pointer.y);
             if (performance.now() - lastMove > 6000) glitch(260);
             pointer = p;
             lastMove = performance.now();
-            addStyle(Math.min(lastSpeed, 20) * 0.35);
         });
         addEventListener('pointerdown', e => {
             pointer = { x: e.clientX / P, y: e.clientY / P };
@@ -496,25 +325,13 @@
 
         // ── State ──
         let state = 'idle', stateSince = performance.now();
-        const flood = { color: null, x: 0, y: 0, p: 0, target: 0 };
-        const FLOODS = { linkedin: '#0a66c2', dubdub: 'dub' };
-
-        function setState(name, corner) {
-            if (name === state) return;
+        function setState(name) {
+            if (state === name) return;
             state = name;
             stateSince = performance.now();
-            body.className = 'state-' + name + (FLOODS[name] ? ' flooded' : '') + (body.classList.contains('leaving') ? ' leaving' : '');
-            document.querySelectorAll('.corner[data-state]').forEach(c => c.classList.toggle('active', c === corner));
-            if (FLOODS[name]) {
-                const r = corner.getBoundingClientRect();
-                flood.color = FLOODS[name];
-                flood.x = (r.left + r.width / 2) / P;
-                flood.y = (r.top + r.height / 2) / P;
-                flood.target = 1;
-            } else {
-                flood.target = 0;
-            }
-            if (name !== 'idle') { hit(); addStyle(45); }
+            body.classList.toggle('state-more', name === 'more');
+            body.classList.toggle('state-idle', name === 'idle');
+            if (name !== 'idle') hit();
             glitch(name === 'idle' ? 90 : 160);
         }
 
@@ -525,52 +342,14 @@
             body.classList.add('hit');
         }
 
-        // A finger has no hover. The first tap on a button shows what a mouse would see on hovering (the button and
-        // the whole screen change) and the label under it asks for a second tap; the second tap follows the link.
-        // Which it was is read from the press itself, since some phones claim to have a mouse.
-        let fingerAt = -1e9, armed = null;
-        const byFinger = () => touch || performance.now() - fingerAt < 1200;
-        addEventListener('pointerdown', e => { fingerAt = e.pointerType === 'mouse' ? -1e9 : performance.now(); }, true);
-        function arm(corner) {
-            if (armed === corner) return;
-            if (armed) { armed.classList.remove('armed'); armed.querySelector('.sub').textContent = armed.dataset.sub; }
-            armed = corner;
-            if (!corner) return;
-            const sub = corner.querySelector('.sub');
-            corner.dataset.sub = sub.textContent;
-            corner.classList.add('armed');
-            if (corner.getAttribute('href') !== '#') sub.textContent = '> TAP AGAIN TO OPEN';
-        }
-        document.querySelectorAll('.corner[data-state]').forEach(corner => {
-            corner.addEventListener('mouseenter', () => { if (!byFinger()) setState(corner.dataset.state, corner); });
-            corner.addEventListener('mouseleave', () => { if (!byFinger()) setState('idle', null); });
-            corner.addEventListener('focus', () => { if (!byFinger()) setState(corner.dataset.state, corner); });
-            corner.addEventListener('blur', () => { if (!byFinger()) setState('idle', null); });
-            corner.addEventListener('click', e => {
-                if (byFinger() && armed !== corner && corner.dataset.state !== 'more') {
-                    e.preventDefault();
-                    setState(corner.dataset.state, corner);
-                    arm(corner);
-                    if (corner.getAttribute('href') === '#') { glitch(300); hit(); }
-                    return;
-                }
-                if (corner.getAttribute('href') === '#') { e.preventDefault(); glitch(300); hit(); return; }
-                // Know more: a glitch, then the question of how they want to see it
-                if (corner.dataset.state === 'more' && !e.defaultPrevented) {
-                    e.preventDefault();
-                    openWay();
-                }
-            });
-        });
-        document.addEventListener('click', e => { if (armed && !e.target.closest('.corner')) { arm(null); setState('idle', null); } });
-        // Coming back to this page (from the other tab, or with Back): nothing is left half-pressed
-        addEventListener('pageshow', () => { if (armed) { arm(null); setState('idle', null); } });
-        document.addEventListener('visibilitychange', () => { if (!document.hidden && armed) { arm(null); setState('idle', null); } });
-
-        // ── Play or read: asked every time "Know more" is chosen; the last answer is marked ──
+        const explore = document.getElementById('explore');
+        const background = document.querySelectorAll('.title-actions, .title-options');
+        explore.addEventListener('click', openWay);
+        explore.addEventListener('mouseenter', () => { if (!touch) setState('more'); });
+        explore.addEventListener('mouseleave', () => setState('idle'));
+        explore.addEventListener('blur', () => setState('idle'));
         const wayEl = document.getElementById('way');
         const opts = [...wayEl.querySelectorAll('.way-opt')];
-        let wayArmed = null;
         function openWay() {
             if (!wayEl.hidden) return;
             glitch(500);
@@ -585,15 +364,19 @@
                 if (last === o.dataset.way) { const t = document.createElement('span'); t.className = 'way-last'; t.textContent = 'Last time'; o.appendChild(t); }
                 o.style.order = lean && o.dataset.way === 'read' ? -1 : '';
             });
-            wayArmed = null;
             wayEl.hidden = false;
+            background.forEach(el => el.inert = true);
+            wayEl.scrollTop = 0;
             requestAnimationFrame(() => requestAnimationFrame(() => wayEl.classList.add('on')));
-            if (!touch) (opts.find(o => o.dataset.way === last) || opts[0]).focus({ preventScroll: true });
+            const resume = document.getElementById('resume');
+            (resume.hidden ? opts.find(o => o.dataset.way === last) || opts[0] : resume).focus({ preventScroll: true });
         }
         function closeWay() {
             wayEl.classList.remove('on');
-            setTimeout(() => { wayEl.hidden = true; }, reduce ? 0 : 300);
-            setState('idle', null);
+            wayEl.hidden = true;
+            background.forEach(el => el.inert = false);
+            explore.focus({preventScroll:true});
+            setState('idle');
         }
         opts.forEach(o => o.addEventListener('click', e => {
             e.preventDefault();
@@ -613,13 +396,18 @@
         addEventListener('keydown', e => {
             if (wayEl.hidden) return;
             if (e.key === 'Escape') closeWay();
+            else if (e.key === 'Tab') {
+                const first = wayEl.querySelector('a:not([hidden])'), back = document.getElementById('wayBack');
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); back.focus(); }
+                else if (!e.shiftKey && document.activeElement === back) { e.preventDefault(); first.focus(); }
+            }
             else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
                 const i = opts.indexOf(document.activeElement);
                 opts[(i + 1) % opts.length].focus();
                 e.preventDefault();
             }
         });
-        addEventListener('pageshow', e => { if (e.persisted && !wayEl.hidden) { wayEl.hidden = true; wayEl.classList.remove('on'); body.classList.remove('leaving'); } });
+        addEventListener('pageshow', e => { if (e.persisted && !wayEl.hidden) { closeWay(); body.classList.remove('leaving'); } });
 
         // ── Glitch + flicker timers ──
         let glitchUntil = 0, flickerUntil = 0;
@@ -791,191 +579,11 @@
             ctx.restore();
         }
 
-        function drawHuman(now) {
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.scale(0.72, 0.72);
-            ctx.translate(-cx, -cy - 6 * u);
-            const lw = Math.max(1, 0.8 * u);
-            ctx.lineWidth = lw;
-            ctx.strokeStyle = '#fff';
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            // Head
-            ctx.beginPath();
-            ctx.ellipse(cx, cy + 6 * u, 29 * u, 37 * u, 0, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,0.07)';
-            ctx.fill();
-            ctx.stroke();
-            // Hair
-            ctx.beginPath();
-            ctx.ellipse(cx, cy + 6 * u, 30.5 * u, 38.5 * u, 0, Math.PI, Math.PI * 2);
-            ctx.quadraticCurveTo(cx + 14 * u, cy - 21 * u, cx, cy - 17 * u);
-            ctx.quadraticCurveTo(cx - 16 * u, cy - 22 * u, cx - 30.5 * u, cy + 6 * u);
-            ctx.fillStyle = '#083b70';
-            ctx.fill();
-            ctx.stroke();
-            // Ears
-            ctx.beginPath();
-            ctx.arc(cx - 29 * u, cy + 8 * u, 4 * u, Math.PI * 0.5, Math.PI * 1.5);
-            ctx.moveTo(cx + 29 * u, cy + 4 * u);
-            ctx.arc(cx + 29 * u, cy + 8 * u, 4 * u, -Math.PI * 0.5, Math.PI * 0.5);
-            ctx.stroke();
-            // Brows, nose, mouth
-            ctx.lineWidth = lw * 1.6;
-            ctx.beginPath();
-            ctx.moveTo(cx - 22 * u, cy - 9 * u); ctx.lineTo(cx - 7 * u, cy - 7.5 * u);
-            ctx.moveTo(cx + 7 * u, cy - 7.5 * u); ctx.lineTo(cx + 22 * u, cy - 9 * u);
-            ctx.stroke();
-            ctx.lineWidth = lw;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy + 5 * u); ctx.lineTo(cx - 2.5 * u, cy + 14 * u); ctx.lineTo(cx + 1.5 * u, cy + 14.5 * u);
-            ctx.moveTo(cx - 7 * u, cy + 24 * u); ctx.lineTo(cx + 7 * u, cy + 24 * u);
-            ctx.stroke();
-
-            // Eyes behind the glasses
-            for (const eye of eyes) {
-                drawEye(eye, cx + eye.side * 14 * u, cy, {
-                    W: 7 * u, H: 3.8 * u, open: 1 - blinkAmount(now) * 0.95, susp: 0.1,
-                    sclera: '#f4f4f4', iris: '#3b2a1e', ring: null, irisR: 2.8 * u, pupilR: 1.3 * u,
-                    veins: false, outline: '#ffffff', lid: '#0a66c2', lidRim: '#0a66c2'
-                });
-            }
-
-            // Sharp glasses with a glint sweeping across
-            ctx.lineWidth = lw * 1.5;
-            for (const s of [-1, 1]) ctx.strokeRect(cx + s * 14 * u - 10 * u, cy - 6 * u, 20 * u, 11 * u);
-            ctx.beginPath();
-            ctx.moveTo(cx - 4 * u, cy - 2 * u); ctx.lineTo(cx + 4 * u, cy - 2 * u);
-            ctx.moveTo(cx - 24 * u, cy - 3 * u); ctx.lineTo(cx - 29 * u, cy - 1 * u);
-            ctx.moveTo(cx + 24 * u, cy - 3 * u); ctx.lineTo(cx + 29 * u, cy - 1 * u);
-            ctx.stroke();
-            const sweep = ((now / 1400) % 1.6) - 0.3;
-            ctx.save();
-            ctx.beginPath();
-            for (const s of [-1, 1]) ctx.rect(cx + s * 14 * u - 10 * u, cy - 6 * u, 20 * u, 11 * u);
-            ctx.clip();
-            ctx.strokeStyle = 'rgba(255,255,255,0.7)';
-            ctx.lineWidth = 2 * u;
-            ctx.beginPath();
-            const gx = cx - 26 * u + sweep * 52 * u;
-            ctx.moveTo(gx, cy + 6 * u); ctx.lineTo(gx + 6 * u, cy - 7 * u);
-            ctx.stroke();
-            ctx.restore();
-
-            // Collar
-            ctx.lineWidth = lw;
-            ctx.beginPath();
-            ctx.moveTo(cx - 10 * u, cy + 42 * u); ctx.lineTo(cx - 10 * u, cy + 50 * u);
-            ctx.moveTo(cx + 10 * u, cy + 42 * u); ctx.lineTo(cx + 10 * u, cy + 50 * u);
-            ctx.moveTo(cx - 22 * u, cy + 54 * u); ctx.lineTo(cx, cy + 46 * u); ctx.lineTo(cx + 22 * u, cy + 54 * u);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        // Dubby, traced from the official artwork (1080×1080 coordinates)
-        const DUBBY = new Path2D('M375 843 C260 843 165 750 165 610 C165 480 262 395 380 392 C410 391 425 395 432 398 C460 300 540 235 640 232 C668 231 686 252 686 275 L686 328 L680 352 C730 280 790 232 868 232 C894 232 915 253 915 280 L915 625 C915 745 820 843 705 843 Z');
-        const DUB_BROWS = new Path2D('M248 422 Q345 370 436 422 M522 456 Q635 380 742 456');
-        const DUB_EYES = [[342, 564], [632, 564]];
-
-        function drawDubby(now) {
-            const k = 54 * u / 750;
-            const ox = cx - 540 * k, oy = cy - 538 * k;
-            const bounce = reduce ? 0 : Math.sin(now / 260) * 0.8 * u;
-            ctx.save();
-            ctx.translate(ox, oy + bounce);
-            ctx.scale(k, k);
-            const g = ctx.createLinearGradient(300, 232, 760, 843);
-            g.addColorStop(0, '#ff5a2a');
-            g.addColorStop(0.55, '#e55e2e');
-            g.addColorStop(1, '#ef942a');
-            // Shadow and cream rim so he stands out on the orange flood
-            ctx.save();
-            ctx.translate(14, 20);
-            ctx.fillStyle = 'rgba(90, 20, 0, 0.35)';
-            ctx.fill(DUBBY);
-            ctx.restore();
-            ctx.strokeStyle = '#fff3e6';
-            ctx.lineWidth = 30;
-            ctx.stroke(DUBBY);
-            ctx.fillStyle = g;
-            ctx.fill(DUBBY);
-            ctx.strokeStyle = '#d14a1a';
-            ctx.lineWidth = 10;
-            ctx.stroke(DUBBY);
-            ctx.lineCap = 'round';
-            ctx.strokeStyle = '#a02800';
-            ctx.lineWidth = 24;
-            ctx.stroke(DUB_BROWS);
-            // Side-eye: pupils slide inside the eye and get cut off by its edge
-            const open = 1 - blinkAmount(now) * 0.92;
-            const px = Math.max(-58, Math.min(58, eye0x() * 58));
-            const py = Math.max(-14, Math.min(14, eye0y() * 14));
-            for (const [ex, ey] of DUB_EYES) {
-                ctx.save();
-                ctx.beginPath();
-                ctx.ellipse(ex, ey, 104, 62 * open, 0, 0, Math.PI * 2);
-                ctx.fillStyle = '#efefef';
-                ctx.fill();
-                ctx.clip();
-                ctx.fillStyle = '#2b0a02';
-                ctx.beginPath();
-                ctx.ellipse(ex + px, ey + py, 46, 46, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-            ctx.restore();
-        }
-
-        // How far the main eyes are looking, as -1..1
-        function eye0x() { return eyes[0].lx / Math.max(1, 6 * u); }
-        function eye0y() { return eyes[0].ly / Math.max(1, 2.7 * u); }
-
-        // ── Style meter ──
-        const RANKS = [
-            [20, 'D', 'DISTANT', '#4aa3ff'],
-            [70, 'C', 'CURIOUS', '#3dd96b'],
-            [130, 'B', 'BOLD', '#ffd23d'],
-            [200, 'A', 'ANXIOUS', '#ff8a2b'],
-            [280, 'S', 'SEEN', '#ff2b2b'],
-            [360, 'SS', 'STALKED', '#ff2b2b'],
-            [440, 'SSS', 'SSSURROUNDED', '#ffd400']
-        ];
-        let style = 0, rankIdx = -1;
-        const styleEl = document.getElementById('style');
-        const letterEl = document.getElementById('styleLetter');
-        const wordEl = document.getElementById('styleWord');
-        const barEl = document.getElementById('styleBar');
-        function addStyle(n) { style = Math.min(520, style + n); }
-        function updateStyle(dt) {
-            style = Math.max(0, style - dt * 22);
-            let idx = -1;
-            RANKS.forEach((r, i) => { if (style >= r[0]) idx = i; });
-            styleEl.classList.toggle('on', idx >= 0);
-            if (idx !== rankIdx && idx >= 0) {
-                const [, letter, word, color] = RANKS[idx];
-                letterEl.textContent = letter;
-                wordEl.textContent = word;
-                letterEl.style.color = color;
-                wordEl.style.color = color;
-                barEl.style.background = color;
-                if (idx > rankIdx) { styleEl.classList.remove('bump'); void styleEl.offsetWidth; styleEl.classList.add('bump'); }
-            }
-            rankIdx = idx;
-            if (idx >= 0) {
-                const lo = RANKS[idx][0], hi = RANKS[idx + 1] ? RANKS[idx + 1][0] : 520;
-                barEl.style.width = (100 * (style - lo) / (hi - lo)) + '%';
-            }
-        }
-
         // ── Captions ──
         // Someone who climbed the tower and kept the place alive is greeted differently
         const KEPT = window.aumEnd && window.aumEnd.c === 'keep' ? String(window.aumEnd.n || '').toUpperCase().slice(0, 16) || 'TRAVELLER' : '';
         function captionFor(idleSec) {
-            if (state === 'linkedin') return 'STRICTLY BUSINESS';
-            if (state === 'dubdub') return "HI! I'M DUBBY";
             if (state === 'more') return 'WANT TO KNOW MORE?';
-            if (state === 'tbd') return 'NOT YET';
             if (KEPT && window.greeting) return idleSec > 14 ? 'STAY A WHILE' : idleSec > 6 ? `I REMEMBER YOU, ${KEPT}` : 'THE FIRE HOLDS';
             if (window.greeting && idleSec < 8) return window.greeting;
             if (idleSec > 14) return 'CLOSER';
@@ -1012,7 +620,6 @@
             const zoomTarget = !reduce && state === 'idle' && idleSec > 6 ? Math.min(1.4, 1 + (idleSec - 6) * 0.035) : 1;
             zoom += (zoomTarget - zoom) * ease(zoomTarget > zoom ? 0.6 : 15);
             grin += ((state === 'more' ? 1 : 0) - grin) * ease(state === 'more' ? 7 : 18);
-            flood.p += (flood.target - flood.p) * ease(8);
 
             // Random flicker and glitches
             if (!reduce) {
@@ -1032,20 +639,6 @@
             bg.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, cw, ch);
-
-            // Brand flood from the hovered corner
-            if (flood.p > 0.005 && flood.color) {
-                const R = Math.hypot(cw, ch) * flood.p;
-                if (flood.color === 'dub') {
-                    const g = ctx.createLinearGradient(0, 0, cw * 0.4, ch);
-                    g.addColorStop(0, '#f4632b');
-                    g.addColorStop(1, '#f7a82e');
-                    ctx.fillStyle = g;
-                } else {
-                    ctx.fillStyle = flood.color;
-                }
-                ctx.beginPath(); ctx.arc(flood.x, flood.y, R, 0, Math.PI * 2); ctx.fill();
-            }
 
             // Where to look
             let look = pointer;
@@ -1072,11 +665,7 @@
                 eye.ly += (ty - eye.ly) * k;
             }
 
-            if (state === 'linkedin' && flood.p > 0.3) {
-                drawHuman(now);
-            } else if (state === 'dubdub' && flood.p > 0.3) {
-                drawDubby(now);
-            } else {
+            {
                 // Lurkers: other eyes opening in the dark
                 if (scary && now > nextLurker && !reduce) {
                     let lx, ly, tries = 0;
@@ -1128,7 +717,7 @@
 
             // Film grain
             // Move a reusable tile instead of generating 9,216 random pixels per refresh.
-            ctx.globalAlpha = state === 'tbd' ? 0.18 : 0.09;
+            ctx.globalAlpha = 0.055;
             ctx.fillStyle = grain;
             ctx.save();
             if (!reduce) ctx.translate(Math.floor(Math.random() * 96), Math.floor(Math.random() * 96));
@@ -1155,8 +744,8 @@
                 ctx.globalCompositeOperation = 'source-over';
             }
 
-            updateStyle(dt);
-            const resting = state === 'idle' && idleSec > .45 && flood.p < .005 && grin < .02;
+
+            const resting = state === 'idle' && idleSec > .45 && grin < .02;
             const covered = !wayEl.hidden || document.querySelector('.preferences[open]');
             if (covered || resting || reduce) {
                 timer = setTimeout(queueFrame, covered ? 250 : reduce ? 200 : 52);
