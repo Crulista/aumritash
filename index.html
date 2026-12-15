@@ -327,6 +327,22 @@
     </style>
     <link rel="stylesheet" href="assets/options.css">
     <script src="assets/options.js"></script>
+    <style>
+        #resume { position:fixed; z-index:7; left:50%; transform:translateX(-50%); top:clamp(6rem,15vh,10rem); color:#ffceb3; border-color:#ac5947; }
+        #resume:hover, #resume:focus-visible { background:#ffe3c5; color:#160c0a; }
+        #caption.long { font-size:clamp(1.3rem,3.4vw,2.35rem); letter-spacing:.09em; padding:0 1rem; overflow-wrap:anywhere; }
+        .embers #screen { background:#230f04; }
+        .embers .name.identity { text-shadow:0 0 20px #f6953c; }
+        .embers .identity span { color:#ffc988; }
+        .embers #caption { color:#ffae69; text-shadow:0 0 16px #fd4e0d; }
+        @media(max-width:760px) and (orientation:portrait) {
+            #resume { top:calc(clamp(5.8rem,15vh,8rem) + 4.7rem); font-size:1rem; }
+        }
+        @media(max-height:540px) and (orientation:landscape) {
+            #resume { top:3.7rem; min-height:35px; font-size:1rem; padding:.3rem .6rem; }
+            #caption.long { font-size:1.25rem; }
+        }
+    </style>
 </head>
 <body class="state-idle">
     <noscript>
@@ -340,6 +356,8 @@
 
     <p class="name identity">AUMRITASH MAITRA<span>PRODUCT · GROWTH · GAMING</span></p>
     <nav class="site-options title-options" aria-label="Preferences"></nav>
+    <a class="btn small" id="resume" hidden></a>
+    <script src="assets/journey.js" defer></script>
     <p class="caption" id="caption">I SEE YOU</p>
 
     <div class="style" id="style" aria-hidden="true">
@@ -958,7 +976,8 @@
             if (state === 'dubdub') return "HI! I'M DUBBY";
             if (state === 'more') return 'WANT TO KNOW MORE?';
             if (state === 'tbd') return 'NOT YET';
-            if (KEPT) return idleSec > 14 ? 'STAY A WHILE' : idleSec > 6 ? `I REMEMBER YOU, ${KEPT}` : 'THE FIRE HOLDS';
+            if (KEPT && window.greeting) return idleSec > 14 ? 'STAY A WHILE' : idleSec > 6 ? `I REMEMBER YOU, ${KEPT}` : 'THE FIRE HOLDS';
+            if (window.greeting && idleSec < 8) return window.greeting;
             if (idleSec > 14) return 'CLOSER';
             if (idleSec > 6) return "DON'T MOVE";
             return 'I SEE YOU';
@@ -984,7 +1003,10 @@
             const scary = state === 'idle' || state === 'more' || state === 'tbd';
 
             const cap = captionFor(idleSec);
-            if (captionEl.textContent !== cap) captionEl.textContent = cap;
+            if (captionEl.textContent !== cap) {
+                captionEl.textContent = cap;
+                captionEl.classList.toggle('long', cap.length > 15);
+            }
 
             // The face creeps closer while you sit still
             const zoomTarget = !reduce && state === 'idle' && idleSec > 6 ? Math.min(1.4, 1 + (idleSec - 6) * 0.035) : 1;
@@ -1005,7 +1027,7 @@
             ctx.fillRect(0, 0, cw, ch);
             const pulse = reduce ? 0.22 : 0.22 + 0.1 * Math.sin(now / 700) + (state === 'more' ? 0.2 + 0.1 * Math.sin(now / 90) : 0);
             const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch) * 0.75);
-            bg.addColorStop(0, `rgba(110, 0, 8, ${pulse})`);
+            bg.addColorStop(0, document.documentElement.classList.contains('embers') ? `rgba(166, 60, 4, ${pulse})` : `rgba(110, 0, 8, ${pulse})`);
             bg.addColorStop(0.6, `rgba(40, 0, 4, ${pulse * 0.6})`);
             bg.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = bg;

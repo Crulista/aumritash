@@ -367,6 +367,12 @@
     </style>
     <link rel="stylesheet" href="../assets/options.css">
     <script src="../assets/options.js"></script>
+    <style>
+        .field-links { display:flex; gap:.7rem 1.6rem; flex-wrap:wrap; margin-top:1.3rem; }
+        .field-links a { font:1.25rem var(--pixel); text-transform:uppercase; color:#ffb29d; letter-spacing:.07em; text-underline-offset:5px; }
+        .field-links a:hover { color:white; }
+        .record-link { display:inline-block; padding:.6rem 0; margin-top:.8rem; color:#ffb29d; text-underline-offset:4px; }
+    </style>
 </head>
 <body>
     <div class="lurk lurk-work" aria-hidden="true"></div>
@@ -397,6 +403,7 @@
             </div>
         </div>
 
+        <nav class="field-links" aria-label="Explore this work"><a href="../vault/">Evidence vault ↗</a><a href="../playbook/">The Playbook ↗</a></nav>
         <!-- ═══════════ STORY I: LEAGUES ═══════════ -->
         <section class="story" id="leagues">
             <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
@@ -690,7 +697,7 @@
 
 
 
-        <div class="actions"><a href="../building/">Building this world</a><a href="../privacy/">Visitor privacy</a></div>
+        <div class="actions"><a href="../present/">The present</a><a href="../building/">Building this world</a><a href="../privacy/">Visitor privacy</a></div>
         <section class="ask" data-topic="The Work" data-prompt="Ask me anything about the work."></section>
 
         <nav class="chapter-nav">
@@ -724,6 +731,7 @@
         </div>
     </dialog>
 
+    <script src="../assets/journey.js" defer></script>
     <script src="reader.js" defer></script>
     <script src="../assets/hint.js"></script>
     <script src="../assets/mode.js"></script>

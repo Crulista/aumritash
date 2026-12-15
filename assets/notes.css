@@ -1,0 +1,40 @@
+main.wrap { overflow-wrap:anywhere; }
+main small { display:block; color:#f8ab8e; font:1.15rem/1.3 var(--pixel); text-transform:uppercase; letter-spacing:.12em; }
+.record,details { border-top:1px solid #68403a; scroll-margin:1.8rem; }
+.record { display:grid; gap:2rem; grid-template-columns:1.05fr 1fr; padding:2.6rem 0; align-items:center; }
+.record:target, details:target { border-color:#ff9272; }
+.record strong { display:block; font:clamp(3.25rem,6vw,5rem)/1 var(--pixel); color:#ff9272; margin:.25rem 0; }
+.record aside { padding:1.5rem; border-left:2px solid #b05339; background:#180e0e; }
+.record aside p { margin-top:.6rem; }
+.record .jump a, .note .jump a, main nav.jump a { font-size:1.08rem; padding:.45rem .7rem; }
+figure a { display:block; }
+main .jump a { text-align:center; }
+details { padding:0; }
+summary { cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:.5rem 1rem; align-items:center; list-style:none; padding:1.6rem .5rem; }
+summary::-webkit-details-marker { display:none; }
+summary span { font:clamp(1.7rem,3.2vw,2.25rem)/1.1 var(--pixel); grid-column:1; }
+summary::after { content:'+'; font:2.4rem var(--pixel); color:#ff9076; grid-column:2; grid-row:1/3; }
+details[open] summary::after { content:'−'; }
+summary:is(:hover,:focus-visible) span { color:#ffbea0; }
+.note { padding:.4rem 0 1.2rem 1.5rem; border-left:2px solid #813123; margin:0 0 2rem .5rem; }
+.note h2 { font:600 1.2rem/1.45 var(--sans); margin:0 0 1.2rem; }
+.last { max-width:43rem; text-align:center; margin:0 auto; padding:1rem 0; animation:kindle 1s ease-out both; }
+.last svg { filter:drop-shadow(0 0 25px #e8592c8a); }
+.last p { margin:1rem auto; max-width:49ch; font-size:1.08rem; }
+.last blockquote { font:2.5rem/1.1 var(--pixel); color:#ffac7e; margin:1.5rem auto; }
+.last .jump { justify-content:center; margin-top:2rem; }
+.last .jump a { white-space:normal; }
+.last .jump .btn { background:#471810; border-color:#f57e56; }
+.last .jump .btn:hover { color:#260e0b; background:#ffcf9f; }
+.spark { transform-origin:50% 80%; animation:waver 1.3s steps(4) infinite alternate; }
+@keyframes waver { to { transform:scale(.94,1.09) skewX(4deg); } }
+@keyframes kindle { from { opacity:0; transform:translateY(.5rem); } }
+@media(max-width:700px) {
+ .record { display:block; padding:1.6rem 0; }
+ .record aside { padding:1rem; }
+ .note { padding-left:1rem; margin-left:0; }
+ .last p { font-size:1rem; }
+}
+@media(prefers-reduced-motion:reduce){ .last,.spark { animation:none; } }
+footer { display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem 1.4rem; letter-spacing:.13em; padding-inline:1rem; }
+footer a { margin:0; padding:.65rem 0; }

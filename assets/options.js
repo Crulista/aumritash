@@ -26,7 +26,7 @@
             const dialog = document.createElement('dialog');
             dialog.className = 'preferences';
             dialog.setAttribute('aria-labelledby', 'settingsTitle');
-            dialog.innerHTML = '<h2 id="settingsTitle">SETTINGS</h2><div class="controls"></div><p>Sound applies to the game. Motion controls decorative effects across the site.</p><form method="dialog"><button class="settings-close">Done</button></form>';
+            dialog.innerHTML = '<h2 id="settingsTitle">SETTINGS</h2><div class="controls"></div><p>Sound applies to the game. Motion controls visual effects. Personalization uses this browser’s nickname and progress. Switch it off to clear reading bookmarks.</p><form method="dialog"><button class="settings-close">Done</button></form>';
             document.body.append(dialog);
             host = dialog.querySelector('.controls');
             opener.onclick = () => dialog.showModal();
@@ -53,6 +53,19 @@
                 on => save('aumritash-music', on ? 'on' : 'off'));
             addEventListener('pageshow', sound);
             addEventListener('storage', sound);
+        }
+        if (host !== nav) {
+            const personal = toggle('Personalization', () => read('aumritash-personal') !== 'off', on => {
+                save('aumritash-personal', on ? 'on' : 'off');
+                if (!on) {
+                    for (const key of ['resume','finished','visited','falls','epilogue']) {
+                        try { localStorage.removeItem('aumritash-' + key); } catch {}
+                    }
+                }
+                window.dispatchEvent(new Event('personalchange'));
+            });
+            addEventListener('storage', personal);
+            addEventListener('pageshow', personal);
         }
         const renderMotion = toggle('Motion', () => !window.reducedMotion, on => {
             save('aumritash-motion', on ? 'auto' : 'reduce');

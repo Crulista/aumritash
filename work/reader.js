@@ -34,8 +34,9 @@
         $('rdCount').textContent = (i + 1) + ' / ' + pages.length;
         prev.disabled = !i;
         next.textContent = i < pages.length - 1 ? 'Next ›' :
-            current === stories.at(-1) ? 'Done' : 'Next story ›';
+            current === stories.at(-1) ? 'Ending ›' : 'Next story ›';
         const key = current.id + '/' + (i + 1);
+        window.journey?.save(current.id, i);
         log('work_act', key);
         const url = '#' + current.id + (i ? '/' + (i + 1) : '');
         if (location.hash !== url) history.replaceState(history.state, '', url);
@@ -108,14 +109,28 @@
         const i = position + delta;
         if (i < 0) return;
         if (i < pages.length) return show(i);
+        window.journey?.complete(current.id);
         log('work_complete', current.id);
         const following = stories[stories.indexOf(current) + 1];
         if (following) open(following);
-        else close();
+        else location.assign('../present/');
     }
 
+    const records = {
+        'leagues/4':'traffic', 'leagues/5':'bot', 'leagues/8':'events',
+        'leagues/10':'partnerships', 'captainside/4':'revenue', 'captainside/6':'reddit'
+    };
     stories.forEach(story => {
         const box = story.querySelector('.story-body-inner');
+        [...box.querySelectorAll('.act')].forEach((act, i) => {
+            const record = records[story.id + '/' + (i + 1)];
+            if (!record) return;
+            const link = document.createElement('a');
+            link.className = 'record-link';
+            link.href = '../vault/#' + record;
+            link.textContent = 'View sources and context →';
+            act.querySelector('div').append(link);
+        });
         const extras = [...box.children].filter(el => !el.matches('.act'));
         if (extras.length) {
             const credits = document.createElement('div');

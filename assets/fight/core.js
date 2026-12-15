@@ -657,6 +657,9 @@ export function createFight(env) {
     // ── Falling, and getting up again ──
     function died() {
         deaths++;
+        if (env.store && env.store.get('aumritash-personal') !== 'off') {
+            env.store.set('aumritash-falls', String(1 + (Number(env.store.get('aumritash-falls')) || 0)));
+        }
         mode = 'dead'; modeT = 0;
         sfx.roar(2.4);
         score.stinger('death');
