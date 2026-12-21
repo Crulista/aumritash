@@ -63,7 +63,7 @@ body :is(.btn,.actions a,.jump a,.site-options button,.preferences button,.corne
 }
 body .btn:disabled,.preferences button:disabled { opacity:.55; cursor:default; }
 body :is(.sex-row,.reader-top) .btn[aria-pressed=true] { background:var(--ink); color:#150d0d; border-color:var(--ink); }
-.site-options .settings-open { color:#e3cfc0; gap:.55rem; border-color:#705a52; }
+.site-options .settings-open { color:#e3cfc0; width:44px; padding:0; border-color:#705a52; }
 .settings-open svg { width:18px; height:18px; fill:currentColor; flex:none; }
 .preferences { width:min(22rem,90vw); margin:auto; padding:1.25rem; border:1px solid #a17061; background:#100c0e; color:var(--ink); box-shadow:0 1rem 5rem #000; }
 .preferences::backdrop { background:#060405d9; }
@@ -101,8 +101,6 @@ body .sound { min-height:40px; }
     header.top:has(.site-options) { padding:.85rem 1rem; gap:.5rem; }
     body .name.identity { top:clamp(5.8rem,15vh,8rem); font-size:1.55rem; letter-spacing:.16em; }
     body .identity span { font-size:1rem; letter-spacing:.13em; }
-    .site-options .settings-open { width:44px; padding:0; }
-    .settings-open span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
     body .site-options.title-options { top:1rem; bottom:auto; }
     body .corner .btn { min-width:7.2rem; min-height:44px; padding:.35rem .65rem; font-size:1.2rem; }
     body .corner .sub { font-size:.85rem; letter-spacing:.12em; }

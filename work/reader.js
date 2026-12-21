@@ -177,8 +177,37 @@
         const link = e.target.closest('[data-action]');
         if (link) log('work_link', link.dataset.action);
     });
+    const projects = document.querySelector('.projects');
+    const buttons = [...projects.querySelectorAll('button')];
+    const toggle = $('postToggle');
+    const post = $('post');
+    function showPost(open) {
+        post.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Close post ↑' : 'Read my post ↓';
+        post.replaceChildren();
+        if (!open) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Aumritash Maitra on reaching 100K weekly visitors on r/CaptainSide';
+        frame.src = 'https://www.linkedin.com/embed/feed/update/urn:li:share:7438631379690676224';
+        post.append(frame);
+        post.scrollIntoView({block:'nearest'});
+    }
+    toggle.hidden = false;
+    toggle.onclick = () => showPost(post.hidden);
+    function selectProject(active) {
+        if (active !== buttons[0]) showPost(false);
+        for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(active === button));
+            $(button.getAttribute('aria-controls')).hidden = active !== button;
+        }
+    }
+    for (const button of buttons) button.onclick = () => selectProject(button);
+    selectProject(buttons[0]);
+    projects.hidden = false;
+
     document.querySelector('.results').addEventListener('click', e => {
-        const link = e.target.closest('a');
+        const link = e.target.closest('a[href^="#"]');
         if (!link || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         e.preventDefault();
         history.pushState({fromWork:true}, '', link.hash);

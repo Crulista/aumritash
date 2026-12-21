@@ -176,10 +176,8 @@
     <script src="assets/options.js"></script>
     <style>
         body .name.identity { top:clamp(2.2rem,8vh,6rem); font-size:clamp(1.25rem,2.6vw,1.8rem); letter-spacing:.21em; }
-        body .identity span { color:#c3a69b; font-size:1rem; letter-spacing:.13em; margin-top:.35rem; }
         body #caption { top:63vh !important; font-size:clamp(1.4rem,3vw,2.2rem); letter-spacing:.2em; animation:none; }
         #caption.long { font-size:clamp(1.15rem,2vw,1.7rem); letter-spacing:.07em; padding:0 .8rem; overflow-wrap:anywhere; }
-        .embers .identity span { color:#ffc988; }
         .embers #caption { color:#ffae69; text-shadow:0 0 16px #fd4e0d; }
         body #way { gap:clamp(1rem,3vh,2.25rem); background:#090607f5; }
         body #way .way-q { font-size:clamp(1.65rem,4vw,2.7rem); }
@@ -196,7 +194,6 @@
         }
         @media(max-height:500px) and (orientation:landscape) {
             body .name.identity { top:.85rem; font-size:1.15rem; }
-            body .identity span { display:none; }
             body #way { padding:.75rem; gap:.6rem; }
             body #way .way-go { display:none; }
         }
@@ -211,14 +208,11 @@
         #workLink:not(:hover,:focus-visible) { background:#461712; border-color:#e8715c; }
         body .name.identity { top:calc(clamp(1rem,3vw,2.5rem) + 2px); }
         body.state-more #caption, body.state-linkedin #caption, body.state-dubdub #caption { top:74vh !important; }
-        body:is(.state-linkedin,.state-dubdub) .identity span { color:#fff; }
         body:is(.state-linkedin,.state-dubdub) .identity { text-shadow:0 1px 5px #320b0a99; }
         .state-linkedin #linkedin,.state-dubdub #dubdub { background:#fff5e7; color:#190c0b; border-color:#fff; }
-        body.state-dubdub #caption,body.state-dubdub .identity,body.state-dubdub .identity span { color:#35150a; text-shadow:none; }
+        body.state-dubdub #caption,body.state-dubdub .identity { color:#35150a; text-shadow:none; }
         .state-linkedin #linkedin { color:#0858a6; }
         .state-dubdub #dubdub { color:#8a2f0b; }
-        #way .settings-open { width:auto; padding:.45rem .9rem; }
-        #way .settings-open span { position:static; width:auto; height:auto; clip-path:none; }
         #way .way-back { min-height:44px; }
         @media(max-width:700px) {
             .title-actions .btn { width:7.1rem; min-height:44px; font-size:1.1rem; }
@@ -235,14 +229,14 @@
 <body class="state-idle">
     <noscript>
         <h1>Aumritash Maitra</h1>
-        <p>Product and growth operator at dubdub, in Bengaluru. Before that, Partnerships &amp; Product Manager at Leagues ApS in Copenhagen (2024 to 2026), and Co-Founder &amp; COO of CaptainSide.</p>
+        <p>I work at dubdub in Bengaluru. Before that, Partnerships &amp; Product Manager at Leagues ApS in Copenhagen (2024 to 2026), and Co-Founder &amp; COO of CaptainSide.</p>
         <p><a href="work/">The Work</a> · <a href="games/">The Games</a> · <a href="stories/">The Stories</a> · <a href="https://www.linkedin.com/in/aumritashmaitra/">LinkedIn</a></p>
     </noscript>
     <script src="assets/track.js"></script>
     <link rel="prefetch" href="assets/chapter.css">
     <canvas id="screen" aria-hidden="true"></canvas>
 
-    <p class="name identity">AUMRITASH MAITRA<span>PRODUCT · GROWTH · GAMING</span></p>
+    <p class="name identity">AUMRITASH MAITRA</p>
     <script src="assets/journey.js" defer></script>
     <p class="caption" id="caption">I SEE YOU</p>
 

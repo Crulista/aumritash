@@ -299,10 +299,6 @@
         body::after { opacity:.5; }
         .chapter-head { padding:2rem 0 0; }
         .chapter-head .lede { max-width:45rem; margin-top:1rem; }
-        .results { display:flex; flex-wrap:wrap; gap:1rem 2.6rem; margin:1.4rem 0; }
-        .results a { display:grid; text-decoration:none; color:var(--dim); font-size:.92rem; }
-        .results b { font:2.35rem/.95 var(--pixel); color:var(--text); }
-        .results a:hover b { color:var(--red); }
         .actions { display:flex; align-items:center; gap:.7rem 1.4rem; flex-wrap:wrap; }
         .actions a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
         .story-body[hidden] { display:none; }
@@ -330,9 +326,6 @@
             .top { padding:1rem; flex-wrap:wrap; gap:.5rem; }
             .top .name { letter-spacing:.1em; font-size:1rem; }
             .chapter-head { padding-top:1.5rem; }
-            .results { gap:1rem; display:grid; grid-template-columns:repeat(3,1fr); }
-            .results a { display:block; font-size:.82rem; line-height:1.4; }
-            .results b { display:block; font-size:1.9rem; margin-bottom:.4rem; }
             .story { padding-top:1.8rem; }
             .story-card h2 { font-size:clamp(2rem,9vw,3rem); }
             .story-card .sub { font-size:1rem; }
@@ -354,20 +347,40 @@
         .chapter-head { position:relative; }
         .portrait { position:absolute; right:0; top:2rem; width:clamp(150px,20vw,210px); height:auto; aspect-ratio:1; object-fit:cover; border:1px solid #96615b; box-shadow:6px 6px 0 #470e10; }
         .chapter-head .lede { max-width:min(42rem, 72%); }
-        .results { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; padding:1.2rem 0; border-block:1px solid var(--line-2); }
-        .results a { display:block; line-height:1.45; }
-        .results b { display:block; margin-bottom:.4rem; }
         @media(max-width:760px) {
             .portrait { width:clamp(66px,21vw,114px); top:1.5rem; }
             .chapter-head .kicker { font-size:1.05rem; letter-spacing:.2em; }
             .chapter-head h1 { font-size:clamp(2.5rem,10vw,4rem); }
-            .chapter-head .lede { max-width:100%; margin-top:1.5rem; }
-            .results { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+            .chapter-head .lede { max-width:100%; margin-top:2rem; clear:both; }
+            .portrait { position:static; float:right; margin:0 0 .8rem 1rem; }
         }
     </style>
     <link rel="stylesheet" href="../assets/options.css">
     <script src="../assets/options.js"></script>
     <style>
+
+        .chapter-head .actions { margin-top:1rem; }
+        .showcase { padding:1.7rem 0 0; }
+        .showcase [hidden] { display:none; }
+        .projects { display:flex; gap:clamp(1rem,4vw,3rem); border-bottom:1px solid var(--line-2); }
+        .projects button { background:none; color:var(--dim); border:0; border-bottom:3px solid transparent; cursor:pointer; padding:.65rem 0; font:clamp(1.28rem,6vw,1.65rem)/1 var(--pixel); }
+        .projects button[aria-pressed=true] { color:#ffad97; border-color:#ff7457; }
+        .projects button:hover { color:white; }
+        .showcase :focus-visible { outline:2px solid #ffad97; outline-offset:3px; }
+        .results article { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; align-items:center; padding:1.6rem 0; border-bottom:1px solid var(--line-2); }
+        .results img { width:100%; height:auto; max-height:280px; object-fit:contain; }
+        .results h2 { font:clamp(2rem,3.8vw,2.65rem)/1 var(--pixel); margin:.45rem 0 .7rem; }
+        .results p { color:var(--dim); line-height:1.55; margin-bottom:.7rem; }
+        .results .credit { font:1.15rem/1.2 var(--pixel); letter-spacing:.08em; text-transform:uppercase; color:#ffad97; margin:0; }
+        .results a { color:#ffbaa5; text-underline-offset:4px; }
+        .results a:hover { color:white; }
+        .post-links { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+        #post { grid-column:1/-1; }
+        #post iframe { display:block; width:min(100%, 540px); height:min(850px,75vh); margin:auto; border:0; background:white; }
+        @media(max-width:700px) {
+            .results article { grid-template-columns:1fr; gap:1rem; padding:1rem 0; }
+            .showcase { padding-top:1rem; }
+        }
         .field-links { display:flex; gap:.7rem 1.6rem; flex-wrap:wrap; margin-top:1.3rem; }
         .field-links a { font:1.25rem var(--pixel); text-transform:uppercase; color:#ffb29d; letter-spacing:.07em; text-underline-offset:5px; }
         .field-links a:hover { color:white; }
@@ -386,16 +399,10 @@
 
     <main class="wrap">
         <div class="chapter-head">
+            <img class="portrait" src="../assets/work/portrait.webp" alt="Aumritash Maitra" width="448" height="410">
             <p class="kicker">THE WEST DOOR</p>
             <h1>THE WORK</h1>
-            <img class="portrait" src="../assets/work/portrait.webp" alt="Aumritash Maitra" width="448" height="410">
-            <p class="lede">I’m Aumritash, a product and growth operator in Bengaluru. I co-founded CaptainSide, grew gaming communities at Leagues ApS and now work on dubdub.</p>
-            <nav class="results" aria-label="Career highlights">
-                <a href="#leagues/10"><b>200K</b>Users acquired at Leagues</a>
-                <a href="#captainside/4"><b>$35K+</b>CaptainSide revenue</a>
-                <a href="#leagues/5"><b>48,900+</b>ValoTracker Discord servers</a>
-                <a href="#captainside/6"><b>500K+</b>Peak weekly active users on r/CaptainSide</a>
-            </nav>
+            <p class="lede">I co-founded CaptainSide ($35K+ in revenue), brought 200K users to Leagues through partnerships and now work on daily trivia games at dubdub.</p>
             <div class="actions">
                 <a href="mailto:aumritashmaitra@gmail.com" data-action="contact" class="btn small">Get in touch</a>
                 <a href="https://www.linkedin.com/in/aumritashmaitra/" data-action="linkedin">LinkedIn ↗</a>
@@ -403,11 +410,54 @@
             </div>
         </div>
 
+
+        <section class="showcase" aria-label="Selected projects">
+            <div class="projects" role="group" aria-label="Choose a project" hidden>
+                <button aria-pressed="true" aria-controls="community">CaptainSide</button>
+                <button aria-pressed="false" aria-controls="bot">Leagues</button>
+                <button aria-pressed="false" aria-controls="trivia">dubdub</button>
+            </div>
+            <div class="results">
+                <article id="community">
+                    <img src="../assets/work/captainside-reddit.jpg" width="1083" height="584" alt="r/CaptainSide at 107K weekly visitors and 11.5K weekly contributions, from my LinkedIn post">
+                    <div>
+                        <p class="credit">Co-founder &amp; COO · Reddit</p>
+                        <h2>100K visitors in a week</h2>
+                        <p>We posted gaming questions people kept finding through search. Sumit Dubey, Harsh Bhandary and I grew r/CaptainSide without paying for promotion.</p>
+                        <p>At its peak, the community reached <a href="#captainside/6">500K+ weekly active users</a>.</p>
+                        <div class="post-links">
+                            <button class="btn small" id="postToggle" aria-expanded="false" aria-controls="post" hidden>Read my post ↓</button>
+                            <a href="https://www.linkedin.com/posts/aumritashmaitra_a-couple-of-weeks-back-we-hit-100k-unique-activity-7438631380789624832-qxj2" target="_blank" rel="noopener">LinkedIn ↗</a>
+                        </div>
+                    </div>
+                    <div id="post" hidden></div>
+                </article>
+                <article id="bot">
+                    <img loading="lazy" src="../assets/work/valotracker.jpg" width="1200" height="675" alt="ValoTracker showing VALORANT stats inside Discord">
+                    <div>
+                        <p class="credit">Leagues ApS · Product &amp; partnerships</p>
+                        <h2>A bot in 48,900+ Discord servers</h2>
+                        <p>I ran day-to-day operations and growth for ValoTracker. Players could share their VALORANT stats right where their teammates were chatting.</p>
+                        <p>The bot reached 434,000+ players across 20 languages.</p>
+                        <a href="#leagues/5">Inside ValoTracker →</a>
+                    </div>
+                </article>
+                <article id="trivia">
+                    <img loading="lazy" src="../assets/work/dubdub-screens.png" width="1000" height="788" alt="Dubby's sunglasses and the winner’s screen in dubdub">
+                    <div>
+                        <p class="credit">dubdub · Product &amp; growth</p>
+                        <h2>What brings players back tomorrow?</h2>
+                        <p>Our launch video passed 2 million views on X. I work on the next step at dubdub, where a swipe starts a trivia round and friends can take on the same questions.</p>
+                        <a href="#dubdub">How I’d measure repeat play →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
         <nav class="field-links" aria-label="Explore this work"><a href="../vault/">Evidence vault ↗</a><a href="../playbook/">The Playbook ↗</a></nav>
         <!-- ═══════════ STORY I: LEAGUES ═══════════ -->
         <section class="story" id="leagues">
             <div class="story-card" role="button" tabindex="0" aria-expanded="false" aria-controls="reader" aria-haspopup="dialog">
-                <picture><source media="(max-width:540px)" srcset="../assets/work/leagues-small.webp"><img class="bg" fetchpriority="high" src="../assets/work/leagues-disrupt-key.jpg" srcset="../assets/work/leagues-small.webp 720w, ../assets/work/leagues-disrupt-key.jpg 1600w" sizes="(max-width: 1040px) 100vw, 976px" width="1400" height="733" alt="NLC 2025 key art: 'We don't make stories'"></picture>
+                <picture><source media="(max-width:540px)" srcset="../assets/work/leagues-small.webp"><img class="bg" loading="lazy" src="../assets/work/leagues-disrupt-key.jpg" srcset="../assets/work/leagues-small.webp 720w, ../assets/work/leagues-disrupt-key.jpg 1600w" sizes="(max-width: 1040px) 100vw, 976px" width="1400" height="733" alt="NLC 2025 key art: 'We don't make stories'"></picture>
                 <div class="inner">
                     <p class="kicker">STORY I · 2024 — 2026</p>
                     <h2>TILL THE LIGHTS WENT OUT</h2>

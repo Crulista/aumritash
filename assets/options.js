@@ -21,12 +21,13 @@
             opener.type = 'button';
             opener.className = 'settings-open';
             opener.setAttribute('aria-haspopup', 'dialog');
-            opener.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 3h4V1h4v2h10v2H8v2H4V5H0zm0 5h10V6h4v2h4v2h-4v2h-4v-2H0zm0 5h4v-2h4v2h10v2H8v2H4v-2H0z"/></svg><span>Settings</span>';
+            opener.setAttribute('aria-label', 'Preferences');
+            opener.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 3h4V1h4v2h10v2H8v2H4V5H0zm0 5h10V6h4v2h4v2h-4v2h-4v-2H0zm0 5h4v-2h4v2h10v2H8v2H4v-2H0z"/></svg>';
             nav.append(opener);
             const dialog = document.createElement('dialog');
             dialog.className = 'preferences';
             dialog.setAttribute('aria-labelledby', 'settingsTitle');
-            dialog.innerHTML = '<h2 id="settingsTitle">SETTINGS</h2><div class="controls"></div><p>Sound applies to the game. Motion controls visual effects. Personalization uses this browser’s nickname and progress. Switch it off to clear reading bookmarks.</p><form method="dialog"><button class="settings-close">Done</button></form>';
+            dialog.innerHTML = '<h2 id="settingsTitle">PREFERENCES</h2><div class="controls"></div><p>Sound applies to the game. Motion controls visual effects. Personalization uses this browser’s nickname and progress. Switch it off to clear reading bookmarks.</p><form method="dialog"><button class="settings-close">Done</button></form>';
             document.body.append(dialog);
             host = dialog.querySelector('.controls');
             opener.onclick = () => dialog.showModal();
@@ -75,7 +76,7 @@
             renderMotion();
             const button = host.lastElementChild;
             button.disabled = os.matches;
-            button.title = os.matches ? 'Reduced by device settings' : 'Toggle decorative motion';
+            button.title = os.matches ? 'Reduced by your device' : 'Toggle decorative motion';
         };
         addEventListener('motionchange', sync);
         addEventListener('pageshow', motion);
