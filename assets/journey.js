@@ -48,12 +48,10 @@
             home.textContent = 'Continue › ' + dest.label;
         }
         const name = (get('name') || '').trim().toUpperCase().slice(0,16);
-        const allSeen = list('seen',chapters).length===3;
         const cleared = window.aumEnd?.c==='keep';
         document.documentElement.classList.toggle('embers',enabled() && (cleared || done().length===3));
         window.greeting = !enabled() ? '' : cleared ? 'THE FIRE HOLDS' :
             +get('falls')>=3 && !get('rank') ? 'PERSISTENT, AREN’T YOU?' :
-            allSeen && !get('rank') ? 'ONE DOOR REMAINS' :
             done().length===3 ? 'YOU KNOW WHAT I’VE BUILT' :
             name ? 'WELCOME BACK, '+name : (returning || dest) ? 'YOU CAME BACK' : '';
     }
