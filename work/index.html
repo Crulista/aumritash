@@ -360,26 +360,23 @@
     <style>
 
         .chapter-head .actions { margin-top:1rem; }
-        .showcase { padding:1.7rem 0 0; }
-        .showcase [hidden] { display:none; }
-        .projects { display:flex; gap:clamp(1rem,4vw,3rem); border-bottom:1px solid var(--line-2); }
-        .projects button { background:none; color:var(--dim); border:0; border-bottom:3px solid transparent; cursor:pointer; padding:.65rem 0; font:clamp(1.28rem,6vw,1.65rem)/1 var(--pixel); }
-        .projects button[aria-pressed=true] { color:#ffad97; border-color:#ff7457; }
-        .projects button:hover { color:white; }
-        .showcase :focus-visible { outline:2px solid #ffad97; outline-offset:3px; }
-        .results article { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; align-items:center; padding:1.6rem 0; border-bottom:1px solid var(--line-2); }
-        .results img { width:100%; height:auto; max-height:280px; object-fit:contain; }
-        .results h2 { font:clamp(2rem,3.8vw,2.65rem)/1 var(--pixel); margin:.45rem 0 .7rem; }
-        .results p { color:var(--dim); line-height:1.55; margin-bottom:.7rem; }
-        .results .credit { font:1.15rem/1.2 var(--pixel); letter-spacing:.08em; text-transform:uppercase; color:#ffad97; margin:0; }
-        .results a { color:#ffbaa5; text-underline-offset:4px; }
-        .results a:hover { color:white; }
-        .post-links { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
-        #post { grid-column:1/-1; }
-        #post iframe { display:block; width:min(100%, 540px); height:min(850px,75vh); margin:auto; border:0; background:white; }
-        @media(max-width:700px) {
-            .results article { grid-template-columns:1fr; gap:1rem; padding:1rem 0; }
-            .showcase { padding-top:1rem; }
+
+        .highlights { padding:2rem 0 .6rem; }
+        .highlights header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+        .highlights h2 { font:2.25rem/1 var(--pixel); }
+        .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:1.15rem; }
+        .tiles a { text-decoration:none; display:block; }
+        .tiles img { width:100%; aspect-ratio:1.85; object-fit:cover; display:block; border:1px solid var(--line-2); }
+        .tiles span { font:1.15rem var(--pixel); color:#ffad97; display:block; margin:.7rem 0 .3rem; }
+        .tiles strong { font:1.7rem/1 var(--pixel); display:block; }
+        .tiles a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:4px; }
+        @media(max-width:650px) {
+            .tiles { grid-template-columns:1fr; gap:.9rem; }
+            .tiles a { display:grid; align-items:center; grid-template-columns:32% 1fr; gap:.8rem; }
+            .tiles img { aspect-ratio:1.4; }
+            .tiles span { margin:0 0 .2rem; }
+            .tiles strong { font-size:1.38rem; }
+            .highlights h2 { font-size:1.75rem; }
         }
         .field-links { display:flex; gap:.7rem 1.6rem; flex-wrap:wrap; margin-top:1.3rem; }
         .field-links a { font:1.25rem var(--pixel); text-transform:uppercase; color:#ffb29d; letter-spacing:.07em; text-underline-offset:5px; }
@@ -411,46 +408,12 @@
         </div>
 
 
-        <section class="showcase" aria-label="Selected projects">
-            <div class="projects" role="group" aria-label="Choose a project" hidden>
-                <button aria-pressed="true" aria-controls="community">CaptainSide</button>
-                <button aria-pressed="false" aria-controls="bot">Leagues</button>
-                <button aria-pressed="false" aria-controls="trivia">dubdub</button>
-            </div>
-            <div class="results">
-                <article id="community">
-                    <img src="../assets/work/captainside-reddit.jpg" width="1083" height="584" alt="r/CaptainSide at 107K weekly visitors and 11.5K weekly contributions, from my LinkedIn post">
-                    <div>
-                        <p class="credit">Co-founder &amp; COO · Reddit</p>
-                        <h2>100K visitors in a week</h2>
-                        <p>We posted gaming questions people kept finding through search. Sumit Dubey, Harsh Bhandary and I grew r/CaptainSide without paying for promotion.</p>
-                        <p>At its peak, the community reached <a href="#captainside/6">500K+ weekly active users</a>.</p>
-                        <div class="post-links">
-                            <button class="btn small" id="postToggle" aria-expanded="false" aria-controls="post" hidden>Read my post ↓</button>
-                            <a href="https://www.linkedin.com/posts/aumritashmaitra_a-couple-of-weeks-back-we-hit-100k-unique-activity-7438631380789624832-qxj2" target="_blank" rel="noopener">LinkedIn ↗</a>
-                        </div>
-                    </div>
-                    <div id="post" hidden></div>
-                </article>
-                <article id="bot">
-                    <img loading="lazy" src="../assets/work/valotracker.jpg" width="1200" height="675" alt="ValoTracker showing VALORANT stats inside Discord">
-                    <div>
-                        <p class="credit">Leagues ApS · Product &amp; partnerships</p>
-                        <h2>A bot in 48,900+ Discord servers</h2>
-                        <p>I ran day-to-day operations and growth for ValoTracker. Players could share their VALORANT stats right where their teammates were chatting.</p>
-                        <p>The bot reached 434,000+ players across 20 languages.</p>
-                        <a href="#leagues/5">Inside ValoTracker →</a>
-                    </div>
-                </article>
-                <article id="trivia">
-                    <img loading="lazy" src="../assets/work/dubdub-screens.png" width="1000" height="788" alt="Dubby's sunglasses and the winner’s screen in dubdub">
-                    <div>
-                        <p class="credit">dubdub · Product &amp; growth</p>
-                        <h2>What brings players back tomorrow?</h2>
-                        <p>Our launch video passed 2 million views on X. I work on the next step at dubdub, where a swipe starts a trivia round and friends can take on the same questions.</p>
-                        <a href="#dubdub">How I’d measure repeat play →</a>
-                    </div>
-                </article>
+        <section class="highlights" aria-labelledby="highlights">
+            <header><h2 id="highlights">Achievements</h2><a class="btn small" href="../achievements/">View all 27 →</a></header>
+            <div class="tiles">
+                <a href="../achievements/#copenhagen"><img src="../assets/work/leagues-kbhallen-crowd.jpg" alt=""><div><span>Leagues</span><strong>3,000 fans in Copenhagen</strong></div></a>
+                <a href="../achievements/#reddit"><img src="../assets/work/captainside-reddit.jpg" alt=""><div><span>CaptainSide</span><strong>500K+ weekly active users at peak</strong></div></a>
+                <a href="../achievements/#launch"><img src="../assets/work/dubdub-screens.png" alt=""><div><span>dubdub</span><strong>2M+ views on X</strong></div></a>
             </div>
         </section>
         <nav class="field-links" aria-label="Explore this work"><a href="../vault/">Evidence vault ↗</a><a href="../playbook/">The Playbook ↗</a></nav>
