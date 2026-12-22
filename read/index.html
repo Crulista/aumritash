@@ -48,10 +48,7 @@
         @keyframes jolt { 0% { transform: translate(-4px, 2px); } 50% { transform: translate(3px, -1px); } 100% { transform: none; } }
         .role { font-family: var(--pixel); font-size: clamp(1.15rem, 3.6vw, 1.6rem); letter-spacing: 0.22em; color: var(--dim); opacity: 0; animation: fade 1s 1.3s forwards; }
         .role b { color: #ff8a4a; font-weight: normal; }
-        .scroll-hint { margin-top: 1.6rem; font-family: var(--pixel); font-size: 1.15rem; letter-spacing: 0.3em; color: var(--muted); opacity: 0; animation: fade 1s 2s forwards; }
-        .scroll-hint span { display: inline-block; margin-left: 0.4em; color: var(--red); animation: bob 1.6s steps(3) infinite; }
         @keyframes fade { to { opacity: 1; } }
-        @keyframes bob { 50% { transform: translateY(4px); } }
 
         /* ── Three doors ── */
         .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 4rem; }
@@ -132,9 +129,9 @@
         }
         @media (max-width: 480px) { .door { aspect-ratio: auto; min-height: 400px; } }
         @media (prefers-reduced-motion: reduce) {
-            .hero h1 .ch, .role, .scroll-hint { animation: none; opacity: 1; transform: none; }
+            .hero h1 .ch, .role { animation: none; opacity: 1; transform: none; }
             .door { transition: none; opacity: 1; transform: none; }
-            .door .art, .door .eyes i, .scroll-hint span { transition: none; animation: none; }
+            .door .art, .door .eyes i { transition: none; animation: none; }
         }
     </style>
     <link rel="stylesheet" href="../assets/options.css">
@@ -156,7 +153,6 @@
             <canvas id="eye" width="32" height="16" aria-hidden="true"></canvas>
             <h1 id="name" data-text="AUMRITASH MAITRA">AUMRITASH MAITRA</h1>
             <p class="role">PRODUCT &amp; GROWTH · <b>DUBDUB</b> · BENGALURU</p>
-            <p class="scroll-hint">THREE DOORS. NO WALKING.<span aria-hidden="true">↓</span></p>
         </section>
 
         <nav class="doors" aria-label="The three chapters">
