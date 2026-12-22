@@ -431,6 +431,7 @@ footer {
 /* ── Something from the tower, far back behind each chapter ──
    A plain still picture: its dimness and its fade into the page's black are in the image itself, and nothing about
    it moves, so it costs nothing while the page scrolls. */
+.read-mode .lurk { display:none; background-image:none; }
 .lurk {
     position: fixed;
     inset: 0;

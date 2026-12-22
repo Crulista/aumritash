@@ -5,6 +5,7 @@
     let way = null, kindled = false;
     try { way = localStorage.getItem('aumritash-way'); kindled = localStorage.getItem('aumritash-kindled') === '1'; } catch (e) {}
     if (!(way === 'read' || (!way && !kindled))) return;
+    document.documentElement.classList.add('read-mode');
     const fix = () => document.querySelectorAll('a[href="../more/"]').forEach(a => {
         a.href = '../read/';
         a.textContent = /^\s*</.test(a.textContent) || a.classList.contains('small') ? '< All chapters' : 'All chapters >';
