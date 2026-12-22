@@ -34,7 +34,7 @@
         $('rdCount').textContent = (i + 1) + ' / ' + pages.length;
         prev.disabled = !i;
         next.textContent = i < pages.length - 1 ? 'Next ›' :
-            current === stories.at(-1) ? 'Ending ›' : 'Next story ›';
+            current === stories.at(-1) ? 'Done' : 'Next story ›';
         const key = current.id + '/' + (i + 1);
         window.journey?.save(current.id, i);
         log('work_act', key);
@@ -113,7 +113,7 @@
         log('work_complete', current.id);
         const following = stories[stories.indexOf(current) + 1];
         if (following) open(following);
-        else location.assign('../present/');
+        else close();
     }
 
     const records = {

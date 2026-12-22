@@ -25,7 +25,6 @@
             return {url:'work/#'+story+'/'+n,label:({leagues:'Leagues',captainside:'CaptainSide',dubdub:'dubdub'})[story]+' · '+n+'/'+parts[story]};
         }
         const finished = done(), seen = list('seen',chapters);
-        if (finished.length===3 && !get('epilogue')) return {url:'present/',label:'The ending'};
         if (finished.length && finished.length < 3) {
             const id = Object.keys(parts).find(s=>!finished.includes(s));
             return {url:'work/#'+id,label:'Next story'};
