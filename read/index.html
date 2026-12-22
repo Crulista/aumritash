@@ -28,44 +28,35 @@
         .hero h1 { font:clamp(2.25rem,8vw,5.7rem)/1 var(--pixel); letter-spacing:.05em; color:#f2ece4; }
         .role { font:clamp(1.05rem,3vw,1.35rem)/1.3 var(--pixel); letter-spacing:.1em; color:#cbb7aa; margin-top:.65rem; }
         .role b { color:#ff9960; font-weight:normal; }
-        .doors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; max-width:1180px; margin:auto; padding:0 1.25rem 2rem; }
-        .door { display:flex; flex-direction:column; border:1px solid #55332e; background:#100c0c; text-decoration:none; }
-        .door:hover, .door:focus-visible { border-color:#ff9376; }
-        .door:focus-visible { outline:2px solid #ffb194; outline-offset:4px; }
-        .art { display:flex; aspect-ratio:2/1; overflow:hidden; background:#171112; }
+        .chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:1.5rem; max-width:1120px; margin:auto; padding:0 1.25rem 3rem; }
+        .chapter { display:flex; flex-direction:column; padding:0; border:1px solid #55332e; background:#100c0c; }
+        .art { display:flex; aspect-ratio:2.35; overflow:hidden; background:#171112; }
+        .art a { flex:1; display:flex; min-width:0; }
         .art img { flex:1; width:0; height:100%; object-fit:cover; }
-        .title { font:clamp(2rem,3.6vw,3rem)/1 var(--pixel); letter-spacing:.06em; margin:1.25rem 1.15rem .55rem; }
-        .what { margin:0 1.15rem 1.2rem; color:#cfc2b9; line-height:1.55; }
-        .tally { display:flex; align-items:center; justify-content:space-between; margin:auto 1.15rem 0; border-top:1px solid #47322c; padding:.7rem 0; font:1.2rem/1 var(--pixel); color:#ffad97; letter-spacing:.08em; }
-        .tally i { font:1.6rem var(--pixel); }
-        .door:hover .tally { color:white; }
-
-        /* ── The short version ── */
-        .ledger { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-        .timeline { list-style: none; position: relative; margin-top: 1.6rem; }
-        .timeline::before { content: ''; position: absolute; left: 7.4rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: linear-gradient(var(--red), var(--line-2) 30%, var(--line)); }
-        .timeline li a { position: relative; display: grid; grid-template-columns: 7.4rem 1fr auto; gap: 0 2rem; align-items: baseline; padding: 1.15rem 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
-        .timeline li a::before { content: ''; position: absolute; left: calc(7.4rem - 5px); top: 1.55rem; width: 9px; height: 9px; background: #050404; border: 1px solid var(--red); transform: rotate(45deg); transition: background 0.2s; }
-        .timeline li:first-child a::before { background: var(--red); box-shadow: 0 0 12px rgba(255, 30, 20, 0.8); }
-        .timeline .when { font-family: var(--pixel); font-size: 1.1rem; letter-spacing: 0.12em; color: var(--muted); padding-right: 1rem; }
-        .timeline .who { font-family: var(--pixel); font-size: 1.9rem; letter-spacing: 0.08em; line-height: 1.1; color: #f2ece4; }
-        .timeline .job { display: block; font-size: 0.95rem; color: var(--red); letter-spacing: 0.02em; margin-top: 0.1rem; }
-        .timeline .line { display: block; color: var(--dim); font-size: 0.98rem; margin-top: 0.3rem; max-width: 60ch; }
-        .timeline .go { font-family: var(--pixel); font-size: 1.1rem; letter-spacing: 0.14em; color: var(--muted); white-space: nowrap; transition: color 0.2s, transform 0.2s; }
-        .timeline li a:hover .go, .timeline li a:focus-visible .go { color: var(--text); transform: translateX(4px); }
-        .timeline li a:hover::before, .timeline li a:focus-visible::before { background: var(--red); }
-        .timeline li a:focus-visible { outline: 1px solid var(--line-2); outline-offset: 4px; }
-
+        .art a:hover { filter:brightness(1.12); }
+        .chapter h2 { font:clamp(2.35rem,4.1vw,3.35rem)/1 var(--pixel); letter-spacing:.06em; margin:1.25rem 1.25rem .55rem; }
+        .chapter p { margin:0 1.25rem 1.2rem; color:#cfc2b9; line-height:1.55; }
+        .routes { display:grid; grid-template-columns:1fr 1fr; margin:auto 1.25rem 0; border-top:1px solid #47322c; }
+        .routes a { display:flex; align-items:center; justify-content:space-between; gap:.25rem; padding:1rem 0; font:1.36rem/1 var(--pixel); color:#ffad97; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; }
+        .routes a:first-child { padding-right:1rem; }
+        .routes a + a { padding-left:1rem; border-left:1px solid #47322c; }
+        .routes a:hover { color:white; }
+        .chapter a:focus-visible { outline:2px solid #ffb194; outline-offset:-2px; }
+        .art a:focus-visible { z-index:1; }
         footer.hub { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; justify-content: center; padding: 0 1.25rem 3.5rem; font-family: var(--pixel); font-size: 1.15rem; letter-spacing: 0.18em; }
-        footer.hub a { color: var(--muted); text-decoration: none; }
+        footer.hub a { color: #b6a69a; text-decoration: none; }
         footer.hub a:hover, footer.hub a:focus-visible { color: var(--text); }
 
-        @media (max-width: 860px) {
-            .doors { grid-template-columns:1fr; max-width:570px; gap:1.5rem; padding:0 1rem 1rem; }
-            .timeline::before { left: 0.3rem; }
-            .timeline li a { grid-template-columns: 1fr; padding-left: 1.6rem; }
-            .timeline li a::before { left: -0.05rem; }
-            .timeline .go { display: none; }
+        @media (max-width: 760px) {
+            .chapters { grid-template-columns:1fr; max-width:570px; gap:1.25rem; padding:0 1rem 2rem; }
+            .hero { padding:1rem 1rem 1.75rem; }
+        }
+        @media (max-width: 440px), (min-width:761px) and (max-width:900px) {
+            .routes { margin-inline:.9rem; grid-template-columns: 43% 57%; }
+            .routes a { font-size:1.13rem; letter-spacing:0; }
+            .routes a:first-child { padding-right:.55rem; }
+            .routes a + a { padding-left:.55rem; }
+            .chapter h2, .chapter p { margin-inline:.9rem; }
         }
     </style>
     <link rel="stylesheet" href="../assets/options.css">
@@ -77,7 +68,7 @@
     <header class="top">
         <a href="../" class="btn small">&lt; Title</a>
         <span class="name">AUMRITASH MAITRA</span>
-        <nav class="site-options" aria-label="Site preferences"><a href="../work/">View work ↗</a></nav>
+        <nav class="site-options" aria-label="Site preferences"></nav>
     </header>
 
     <main>
@@ -86,63 +77,41 @@
             <p class="role">PRODUCT &amp; GROWTH · <b>DUBDUB</b> · BENGALURU</p>
         </section>
 
-        <nav class="doors" aria-label="The three chapters">
-            <a class="door" href="../work/">
-                <span class="art">
-                    <img src="../assets/work/leagues-kbhallen-crowd.jpg" alt="">
-                </span>
-                <span class="title">THE WORK</span>
-                <span class="what">I co-founded CaptainSide, worked on esports at Leagues and now build daily trivia games at dubdub.</span>
-                <span class="tally">3 STORIES<i aria-hidden="true">→</i></span>
-            </a>
-            <a class="door" href="../games/">
-                <span class="art">
-                    <img src="../assets/games/814380.jpg" alt="">
-                    <img src="../assets/games/1245620.jpg" alt="">
-                    <img src="../assets/games/570940.jpg" alt="">
-                </span>
-                <span class="title">THE GAMES</span>
-                <span class="what">My favourite games, the ones that nearly broke me and where play turned into work.</span>
-                <span class="tally">22 GAMES<i aria-hidden="true">→</i></span>
-            </a>
-            <a class="door" href="../stories/">
-                <span class="art">
-                    <img src="../assets/covers/21.jpg" alt="">
-                    <img src="../assets/covers/136430.jpg" alt="">
-                    <img src="../assets/covers/918.jpg" alt="">
-                </span>
-                <span class="title">THE STORIES</span>
-                <span class="what">The anime, manga, shows and books that shaped me, and the lines that stayed.</span>
-                <span class="tally">5 SHELVES<i aria-hidden="true">→</i></span>
-            </a>
+        <nav class="chapters" aria-label="Work and interests">
+            <section class="chapter" aria-labelledby="work">
+                <div class="art">
+                    <a href="../work/" aria-label="Career" tabindex="-1"><img src="../assets/work/leagues-kbhallen-crowd.jpg" alt="Crowd at the Copenhagen finals"></a>
+                </div>
+                <h2 id="work">WORK</h2>
+                <p>I co-founded CaptainSide, worked on esports at Leagues and now build daily trivia games at dubdub.</p>
+                <div class="routes">
+                    <a href="../work/">Career <span aria-hidden="true">→</span></a>
+                    <a href="../vault/">Evidence vault <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
+            <section class="chapter" aria-labelledby="interests">
+                <div class="art">
+                    <a href="../games/" aria-label="Games" tabindex="-1">
+                        <img src="../assets/games/814380.jpg" alt="Sekiro">
+                        <img src="../assets/games/1245620.jpg" alt="Elden Ring">
+                    </a>
+                    <a href="../stories/" aria-label="Stories" tabindex="-1">
+                        <img src="../assets/covers/21.jpg" alt="One Piece">
+                        <img src="../assets/covers/136430.jpg" alt="Vinland Saga">
+                    </a>
+                </div>
+                <h2 id="interests">INTERESTS</h2>
+                <p>The games I keep coming back to and the stories that stayed with me, from anime and manga to books and shows.</p>
+                <div class="routes">
+                    <a href="../games/">Games <span aria-hidden="true">→</span></a>
+                    <a href="../stories/">Stories <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
         </nav>
-
-        <section class="ledger" aria-labelledby="short">
-            <h2 class="section-title" id="short">The short version</h2>
-            <div class="links" style="margin-bottom:2rem"><a href="../vault/">Evidence vault</a><a href="../reddit/">Reddit growth</a><a href="../building/">Building this world</a></div>
-            <ol class="timeline">
-                <li><a href="../work/#dubdub">
-                    <span class="when">2026 — NOW</span>
-                    <span><span class="who">DUBDUB</span><span class="job">Product &amp; growth · Bengaluru</span><span class="line">A swipe-based trivia and puzzle app, and the next chapter.</span></span>
-                    <span class="go">READ ›</span>
-                </a></li>
-                <li><a href="../work/#leagues">
-                    <span class="when">2024 — 2026</span>
-                    <span><span class="who">LEAGUES APS</span><span class="job">Partnerships &amp; Product Manager · Copenhagen</span><span class="line">A small Danish team running a gaming platform, a media house and the UK &amp; Nordics League of Legends championship. From the first week to the very last day.</span></span>
-                    <span class="go">READ ›</span>
-                </a></li>
-                <li><a href="../work/#captainside">
-                    <span class="when">2020 — 2026</span>
-                    <span><span class="who">CAPTAINSIDE</span><span class="job">Co-Founder &amp; COO · Bengaluru</span><span class="line">Two Iron-ranked friends, one Discord server, and six years later a company helping players find their next game.</span></span>
-                    <span class="go">READ ›</span>
-                </a></li>
-            </ol>
-        </section>
-
     </main>
 
     <footer class="hub">
-        <a id="play" href="../more/">PLAY</a>
+        <a id="playLink" href="../more/">PLAY</a>
         <a href="../privacy/">PRIVACY</a>
         <a href="https://www.linkedin.com/in/aumritashmaitra/" target="_blank" rel="noopener">LINKEDIN</a>
         <a href="https://dubdub.app.link/aumweb" target="_blank" rel="noopener">DUBDUB</a>
@@ -154,12 +123,12 @@
         const store = { set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
         store.set('aumritash-way', 'read');
 
-        document.querySelectorAll('.door').forEach(link => link.addEventListener('click', () => {
+        document.querySelectorAll('.chapters a').forEach(link => link.addEventListener('click', () => {
             window.track?.('door', link.getAttribute('href').split('/')[1]);
         }));
 
         // ── Play instead: remember it, and go to the flame ──
-        document.getElementById('play').addEventListener('click', () => {
+        document.getElementById('playLink').addEventListener('click', () => {
             store.set('aumritash-way', 'play');
             try { window.track && window.track('way', 'play (from read)'); } catch (er) {}
         });
